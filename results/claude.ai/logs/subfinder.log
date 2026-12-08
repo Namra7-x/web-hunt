@@ -1,0 +1,2 @@
+$ subfinder -d claude.ai -silent -o results/claude.ai/subfinder.txt
+exit=0
