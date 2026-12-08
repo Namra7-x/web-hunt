@@ -1,0 +1,606 @@
+{
+  "target": "https://chatgpt.com/",
+  "host": "chatgpt.com",
+  "generated_at": "2026-12-08T09:00:33Z",
+  "duration_seconds": 34.9,
+  "summary": {
+    "tier1_live_feeds": 0,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 143,
+    "subdomains": 59,
+    "chunks_downloaded": 7
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://chatgpt.com/100chats",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ar/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/100chats-project",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/api/share/og/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/assets/favicon",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ask/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/codex",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/am/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/bg-BG/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/api/public_content/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/auth/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/bs-BA/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/bn-BD/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/auth/logout",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/apps",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/business-hub/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/?ref=dotcom",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/contact-sales",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ca-ES/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/business-hub",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/cs-CZ/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/features",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/da-DK/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/college-students",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/business",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/fr-CA/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/dots",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/et-EE/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/download",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/es-419/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/de-DE/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/fr-FR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/futures",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/fa-IR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/get-dot$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/g/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/hr-HR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/es-ES/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/el-GR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/football",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/finances",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/he-IL/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/get-dot",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/gpts$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/fi-FI/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/health$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/gu-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/get-dot/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/gg/v/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/images",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/hi-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ja-JP/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/it-IT/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/hu-HU/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/images/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/is-IS/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/hy-AM/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/id-ID/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ka-GE/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/lv-LV/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/import-to-chatgpt",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/merchants",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/library",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/kk/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/lt/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/plugins",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/learn",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/m/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/marketing-sitemap.xml",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ms-MY/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/mn/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/nb-NO/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/plans",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ko-KR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/nl-NL/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/overview",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/kn-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ml/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/pa/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/parent-resources",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/maps/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/maps$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/mr-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/mk-MK/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/pl-PL/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/my-MM/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/pt-BR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/pricing",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/redeem/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/redeem$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sq-AL/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ro-RO/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ru-RU/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/redeem",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/pt-PT/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/share/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/remote",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/s/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/so-SO/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/search$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/space",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/students",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sv-SE/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sl-SI/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/shopping",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sitemap.xml",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sr-RS/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/shopping/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/students/2026",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sw-TZ/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/students/2026/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sk-SK/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/sites",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/te-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ta-IN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-marathi/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/tl/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-hindi/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-french/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/th-TH/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-tamil/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-portuguese/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/tr-TR/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/voice$",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-urdu/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/vi-VN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/ur/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/writing",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/hindi-to-english/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/use-cases",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/english-to-tagalog/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/writing-tools-sitemap.xml",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/spanish-to-english/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/work",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/writing/paraphrase/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/zh-TW/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/zh-CN/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/translate/tagalog-to-english/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/zh-HK/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/uk-UA/",
+        "status_code": 403
+      },
+      {
+        "url": "https://chatgpt.com/unauth-mweb/assets/",
+        "status_code": 403
+      }
+    ],
+    "interesting_subdomains": [
+      "api.chatgpt.com",
+      "privacy-pass-issuer.api.chatgpt.com"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+$ dnsx -l results/chatgpt.com/subdomains_all.txt -silent -a -json -o results/chatgpt.com/dnsx.jsonl
+exit=0

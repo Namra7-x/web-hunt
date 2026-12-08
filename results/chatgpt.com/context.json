@@ -1,0 +1,56 @@
+{
+  "target": "https://chatgpt.com/",
+  "host": "chatgpt.com",
+  "scope_apex": "chatgpt.com",
+  "duration_seconds": 34.9,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 32.274923554000004,
+    "Stage 2 (Chunks + AST)": 1.1944301730000007,
+    "Stage 3 (Active Prober)": 1.389933243999991,
+    "Stage 4 (Rank & Save)": 2.5140000019518993e-06
+  },
+  "stats": {
+    "collected": 150,
+    "live200": 0,
+    "liveother": 143,
+    "subdomains": 59,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 0,
+    "nuclei": 0,
+    "duration_seconds": 34.9
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.6,
+      "detail": "chunks=7 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 13.0,
+      "detail": "scripts=7 xhr_json=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 32.3,
+      "detail": "161 found -> 59 live"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=4 routes=0 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "downloaded=7 public_maps=0"
+    }
+  ]
+}
