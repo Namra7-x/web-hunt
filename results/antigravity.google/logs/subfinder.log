@@ -1,0 +1,2 @@
+$ subfinder -d antigravity.google -silent -o results/antigravity.google/subfinder.txt
+exit=0

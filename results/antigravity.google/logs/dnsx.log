@@ -1,0 +1,2 @@
+$ dnsx -l results/antigravity.google/subdomains_all.txt -silent -a -json -o results/antigravity.google/dnsx.jsonl
+exit=0

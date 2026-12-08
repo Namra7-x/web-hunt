@@ -1,0 +1,50 @@
+{
+  "target": "https://antigravity.google/",
+  "host": "antigravity.google",
+  "generated_at": "2026-12-08T09:00:43Z",
+  "duration_seconds": 46.0,
+  "summary": {
+    "tier1_live_feeds": 2,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 1,
+    "subdomains": 1,
+    "chunks_downloaded": 64
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        }
+      },
+      {
+        "url": "https://antigravity.google/sitemap.xml",
+        "status_code": 200,
+        "bytes": 25423,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n  <url>\n    <loc>https://antigravity.google/</loc>\n    <lastmod>2026-12-08</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/</loc>\n    <lastmod>2026-12-08</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/antigravity-enterprise/</loc>\n    <lastmod>2026-08-20</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/antigravity-for-knowledge-work/</loc>\n    <lastmod>2026-11-09</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/antigravity-ide-extensions/</loc>\n    <lastmod>2026-08-20</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/antigravity-voice-mode/</loc>\n    <lastmod>2026-11-06</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork/</loc>\n    <lastmod>2026-12-03</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/changes-to-antigravity-plans/</loc>\n    <lastmod>2026-05-19</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/custom-agents-in-google-plugins/</loc>\n    <lastmod>2026-09-28</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/gemini-3-1-pro-in-google-antigravity/</loc>\n    <lastmod>2026-02-19</lastmod>\n  </url>\n  <url>\n    <loc>https://antigravity.google/blog/gemini-3-5-flash-in-google-antigravity/</loc>\n    <lastmod>2026-05-19</las"
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://antigravity.google/api/newsletter/subscribe",
+        "status_code": 405
+      }
+    ],
+    "interesting_subdomains": []
+  }
+}
