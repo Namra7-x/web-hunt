@@ -1,0 +1,56 @@
+{
+  "target": "https://openai.com/",
+  "host": "openai.com",
+  "scope_apex": "openai.com",
+  "duration_seconds": 55.3,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 39.127516892,
+    "Stage 2 (Chunks + AST)": 0.41503490499999884,
+    "Stage 3 (Active Prober)": 15.757173108000003,
+    "Stage 4 (Rank & Save)": 2.2440000009282812e-06
+  },
+  "stats": {
+    "collected": 48,
+    "live200": 2,
+    "liveother": 2,
+    "subdomains": 370,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 2,
+    "nuclei": 0,
+    "duration_seconds": 55.3
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.5,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 11.4,
+      "detail": "scripts=0 xhr_json=1"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 39.1,
+      "detail": "1000 found -> 370 live"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=0 routes=0 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "downloaded=0 public_maps=0"
+    }
+  ]
+}
