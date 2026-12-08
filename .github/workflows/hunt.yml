@@ -1,8 +1,7 @@
 name: Web Hunt Pipeline
 
-# Concurrent 4-wave hunt pipeline (10-12 min max per target URL).
-# Supports multiple targets from urls.txt or ad-hoc urls_inline,
-# multiple concurrent workflow_dispatch triggers, and runtime-only caching.
+# Fast 4-Stage Automated Reverse-Engineering Pipeline (1-4 min per target URL).
+# Parallel matrix jobs upload results as artifacts; a single publish job commits & pushes.
 
 on:
   workflow_dispatch:
@@ -22,7 +21,7 @@ on:
       time_budget_minutes:
         description: "Hard hunt budget per URL in minutes"
         required: false
-        default: "11"
+        default: "4"
 
 permissions:
   contents: write
@@ -86,56 +85,31 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Cache runtime toolchain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cache v2 runtime toolchain
         id: cache
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v4
-            ~/go/bin
+            ~/.cache/hunt-tools-ready-v5
             ~/.local
-            ~/tools/bin
+            ~/tools
             ~/.cache/ms-playwright
-            ~/.cache/patchright
-            ~/.cache/camoufox
-            ~/.cache/chrome-headless-shell
-            ~/nuclei-templates
-          key: hunt-tools-v4-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v5-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v4-${{ runner.os }}-
+            hunt-tools-v5-${{ runner.os }}-
 
-      - name: Setup Go (builder only on cache miss)
-        if: steps.cache.outputs.cache-hit != 'true'
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.26"
-          cache: false
-
-      - name: Setup Node (builder only on cache miss)
-        if: steps.cache.outputs.cache-hit != 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Cache Go build modules (builder only)
-        if: steps.cache.outputs.cache-hit != 'true'
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: go-build-cache-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
-          restore-keys: |
-            go-build-cache-${{ runner.os }}-
-
-      - name: Verify or build tool cache
+      - name: Verify or build v2 tool cache
         run: bash scripts/install_tools.sh
 
   hunt:
     needs: [prepare, tools]
     if: needs.prepare.outputs.count != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.max_parallel) }}
@@ -147,22 +121,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Restore runtime toolchain
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore v2 runtime toolchain
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v4
-            ~/go/bin
+            ~/.cache/hunt-tools-ready-v5
             ~/.local
-            ~/tools/bin
+            ~/tools
             ~/.cache/ms-playwright
-            ~/.cache/patchright
-            ~/.cache/camoufox
-            ~/.cache/chrome-headless-shell
-            ~/nuclei-templates
-          key: hunt-tools-v4-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v5-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v4-${{ runner.os }}-
+            hunt-tools-v5-${{ runner.os }}-
 
       - name: Activate cached toolchain
         run: bash scripts/install_tools.sh
@@ -171,51 +144,25 @@ jobs:
         env:
           BUDGET_MIN: ${{ inputs.time_budget_minutes }}
         run: |
-          HARD_CAP=$(python3 -c 'import os; print(max(60, int(float(os.environ.get("BUDGET_MIN") or 11) * 60 + 45)))')
-          timeout --preserve-status --signal=TERM --kill-after=30 "$HARD_CAP" \
+          HARD_CAP=$(python3 -c 'import os; print(max(60, int(float(os.environ.get("BUDGET_MIN") or 4) * 60 + 30)))')
+          timeout --preserve-status --signal=TERM --kill-after=20 "$HARD_CAP" \
             python3 scripts/hunt.py \
               --url "${{ matrix.target }}" \
               --out results \
               --settings config/settings.json \
               --budget-min "${{ inputs.time_budget_minutes }}"
 
-      - name: Push this target's results (race-safe)
+      - name: Prepare slim artifact directory
         if: always()
         env:
           TARGET_URL: ${{ matrix.target }}
         run: |
           HOST=$(python3 -c 'import os, urllib.parse as u; print((u.urlparse(os.environ["TARGET_URL"]).netloc.split(":")[0] or "target").replace("/", "_"))')
-          TARGET_DIR="results/$HOST"
-          if [ ! -d "$TARGET_DIR" ]; then
-            echo "No results directory for $TARGET_DIR"
-            exit 0
+          mkdir -p "artifact_out/$HOST"
+          if [ -d "results/$HOST" ]; then
+            cp -a "results/$HOST/." "artifact_out/$HOST/"
+            rm -rf "artifact_out/$HOST/chunks_unique"
           fi
-          git config user.name "hunt-bot"
-          git config user.email "hunt-bot@users.noreply.github.com"
-          find "$TARGET_DIR" -type f \
-            ! -path "*/chunks/*" \
-            ! -path "*/chunks_unique/*" \
-            ! -path "*/jscope_stage/*" \
-            ! -path "*/sourcemaps/*" \
-            ! -path "*/waymore_responses/*" \
-            ! -name "datastore.db" \
-            -print0 | xargs -0 -r git add -f
-          if git diff --cached --quiet; then
-            echo "Nothing to commit for $TARGET_DIR"
-            exit 0
-          fi
-          git commit -m "Hunt results $HOST $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
-          sleep $((RANDOM % 7))
-          for i in 1 2 3 4 5 6 7 8; do
-            if git push; then
-              echo "Pushed $TARGET_DIR on attempt $i"
-              exit 0
-            fi
-            echo "Push rejected for $TARGET_DIR, rebasing (attempt $i/8)"
-            git pull --rebase --autostash origin main || true
-            sleep $((RANDOM % 5 + 1))
-          done
-          echo "::warning::Could not push $TARGET_DIR after 8 attempts; preserved in workflow artifact."
 
       - name: Artifact name
         id: meta
@@ -224,23 +171,23 @@ jobs:
           NAME=$(echo "${{ matrix.target }}" | sed -E 's#https?://##; s#[^A-Za-z0-9._-]#_#g')
           echo "name=hunt-$NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Upload this target's artifact (backup)
+      - name: Upload target results artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.meta.outputs.name }}
-          path: results/
+          path: artifact_out/
           retention-days: 30
           if-no-files-found: warn
 
       - name: Job summary
         if: always()
         run: |
-          for f in results/*/REPORT.md; do
+          for f in results/*/LEAKS.md; do
             [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
 
-  index:
+  publish:
     needs: hunt
     if: always()
     runs-on: ubuntu-latest
@@ -249,26 +196,37 @@ jobs:
         with:
           ref: main
 
-      - name: Pull latest results and rebuild INDEX.md and SUMMARY.md
-        run: |
-          git pull --rebase --autostash origin main || true
-          python3 scripts/make_index.py results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Commit index
+      - name: Download all target artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: hunt-*
+          merge-multiple: true
+          path: results/
+
+      - name: Rebuild INDEX.md and SUMMARY.md
+        run: python3 scripts/make_index.py results
+
+      - name: Commit and push all results (single race-free push)
         run: |
           git config user.name "hunt-bot"
           git config user.email "hunt-bot@users.noreply.github.com"
-          git add -f results/INDEX.md results/SUMMARY.md || true
+          git add -f results/
           if git diff --cached --quiet; then
-            echo "Index unchanged"
+            echo "No new results to publish"
             exit 0
           fi
-          git commit -m "Update hunt index $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
-          for i in 1 2 3 4 5 6; do
+          git commit -m "Hunt results batch $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3 4 5; do
             if git push; then
-              echo "Index pushed on attempt $i"
+              echo "Published all results on attempt $i"
               exit 0
             fi
             git pull --rebase --autostash origin main || true
-            sleep $((RANDOM % 4 + 1))
+            sleep 2
           done
+          echo "::error::Failed to push results after 5 attempts"
+          exit 1
