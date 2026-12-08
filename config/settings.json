@@ -1,10 +1,10 @@
 {
-  "target_budget_seconds": 210,
-  "save_reserve_seconds": 25,
-  "stage1_budget_seconds": 45,
-  "stage2_budget_seconds": 60,
-  "stage3_budget_seconds": 60,
-  "stage4_budget_seconds": 20,
+  "target_budget_seconds": 1200,
+  "save_reserve_seconds": 45,
+  "stage1_budget_seconds": 180,
+  "stage2_budget_seconds": 420,
+  "stage3_budget_seconds": 480,
+  "stage4_budget_seconds": 45,
 
   "enable_cdp": true,
   "enable_subdomains": true,
@@ -12,15 +12,16 @@
   "enable_host_swaps": true,
   "enable_sourcemaps": true,
 
-  "cdp_wait_seconds": 10,
-  "max_chunks": 400,
+  "cdp_wait_seconds": 12,
+  "max_chunks": 1500,
   "chunk_concurrency": 50,
   "probe_concurrency": 30,
+  "max_probe_routes": 800,
   "request_timeout": 8,
 
-  "subfinder_timeout": 20,
-  "dnsx_timeout": 10,
-  "max_subdomains": 400,
-  "max_child_rss_mb": 2000,
+  "subfinder_timeout": 45,
+  "dnsx_timeout": 20,
+  "max_subdomains": 1000,
+  "max_child_rss_mb": 2200,
   "ast_max_file_bytes": 4194304
 }

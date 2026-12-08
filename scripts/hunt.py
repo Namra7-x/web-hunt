@@ -479,7 +479,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
         rc, _ = hu.run_cmd(
             ["node", str(ast_script), str(self.chunks_dir), str(ast_out), "--max-bytes", max_bytes],
             self.logs_dir / "ast_extract.log",
-            timeout=self.timer.cap(25, deadline),
+            timeout=self.timer.cap(60, deadline),
             stop_event=self.timer.stop_event,
             read_stdout=False,
             max_rss_mb=1800,
@@ -500,7 +500,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
 
     def _stage2_chunks_and_ast(self, deadline: float) -> tuple[dict[str, Any], list[str]]:
         t0 = time.monotonic()
-        max_chunks = int(self.settings.get("max_chunks", 400))
+        max_chunks = int(self.settings.get("max_chunks", 1500))
         seen_hashes: dict[str, Path] = {}
         downloaded: set[str] = set()
 
@@ -536,10 +536,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 norm = hu.normalize_url(str(sm), self.base_url)
                 if norm:
                     map_candidates.append(norm)
-            for cu in sorted(downloaded)[:40]:
+            for cu in sorted(downloaded)[:120]:
                 if cu.endswith(".js"):
                     map_candidates.append(cu + ".map")
-            map_candidates = sorted(set(map_candidates))[:30]
+            map_candidates = sorted(set(map_candidates))[:100]
             for mu in map_candidates:
                 if time.monotonic() >= deadline or self.timer.stopped():
                     break
@@ -673,7 +673,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     swap_hosts.add(sub)
 
             swap_urls = []
-            for sh in sorted(swap_hosts)[:25]:
+            for sh in sorted(swap_hosts)[:40]:
                 for p in ("/models", "/api/models", "/rest/models/config/v2", "/config", "/"):
                     swap_urls.append(f"https://{sh}{p}")
 
@@ -701,8 +701,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     pool.shutdown(wait=False)
 
         # 2. Static GET routes & data_urls without auth
+        max_probe = int(self.settings.get("max_probe_routes", 800))
         probe_list = sorted(set(self.discovered_routes) | set(self.data_urls))
-        probe_list = hu.prioritize_probe_urls({}, probe_list, max_probe=250)
+        probe_list = hu.prioritize_probe_urls({}, probe_list, max_probe=max_probe)
         if probe_list and not self.timer.stopped():
             pool = ThreadPoolExecutor(max_workers=int(self.settings.get("probe_concurrency", 30)))
             try:
@@ -907,7 +908,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
             # STAGE 1
             if not self.timer.stopped():
                 s1_t0 = time.monotonic()
-                s1_dl = self.timer.wave_deadline(self.settings.get("stage1_budget_seconds", 45))
+                s1_dl = self.timer.wave_deadline(self.settings.get("stage1_budget_seconds", 180))
                 hu.log(f"STAGE 1 (CDP + RSC + Subdomains) starting for {self.base_url}")
                 pool = ThreadPoolExecutor(max_workers=3)
                 try:
@@ -925,19 +926,21 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     except TypeError:
                         pool.shutdown(wait=False)
                 stage_timings["Stage 1 (CDP + RSC)"] = time.monotonic() - s1_t0
+                self._write_outputs(self.timer.elapsed(), stage_timings, ast_data, public_maps, flag_replays, live_json_hits, auth_gated_routes, host_swap_hits)
 
             # STAGE 2
             if not self.timer.stopped():
                 s2_t0 = time.monotonic()
-                s2_dl = self.timer.wave_deadline(self.settings.get("stage2_budget_seconds", 60))
+                s2_dl = self.timer.wave_deadline(self.settings.get("stage2_budget_seconds", 420))
                 hu.log(f"STAGE 2 (Chunk Graph + Node acorn AST) on {len(self.chunk_urls)} seed chunks")
                 ast_data, public_maps = self._stage2_chunks_and_ast(s2_dl)
                 stage_timings["Stage 2 (Chunks + AST)"] = time.monotonic() - s2_t0
+                self._write_outputs(self.timer.elapsed(), stage_timings, ast_data, public_maps, flag_replays, live_json_hits, auth_gated_routes, host_swap_hits)
 
             # STAGE 3
             if not self.timer.stopped():
                 s3_t0 = time.monotonic()
-                s3_dl = self.timer.wave_deadline(self.settings.get("stage3_budget_seconds", 60))
+                s3_dl = self.timer.wave_deadline(self.settings.get("stage3_budget_seconds", 480))
                 hu.log(f"STAGE 3 (Active Smart Prober) on {len(self.discovered_routes)} routes")
                 self._detect_soft_404()
                 flag_replays = self._stage3_replay_flag_sdks(ast_data, s3_dl)

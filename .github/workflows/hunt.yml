@@ -1,7 +1,7 @@
 name: Web Hunt Pipeline
 
-# Fast 4-Stage Automated Reverse-Engineering Pipeline (1-4 min per target URL).
-# Parallel matrix jobs upload results as artifacts; a single publish job commits & pushes.
+# Fast 4-Stage Automated Reverse-Engineering Pipeline.
+# Fast targets finish in ~1-3m and push immediately; big targets get up to 20m by default.
 
 on:
   workflow_dispatch:
@@ -19,9 +19,9 @@ on:
         required: false
         default: "10"
       time_budget_minutes:
-        description: "Hard hunt budget per URL in minutes"
+        description: "Max hunt budget per URL in minutes (finishes early when done)"
         required: false
-        default: "4"
+        default: "20"
 
 permissions:
   contents: write
@@ -109,7 +109,7 @@ jobs:
     needs: [prepare, tools]
     if: needs.prepare.outputs.count != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.max_parallel) }}
@@ -144,13 +144,44 @@ jobs:
         env:
           BUDGET_MIN: ${{ inputs.time_budget_minutes }}
         run: |
-          HARD_CAP=$(python3 -c 'import os; print(max(60, int(float(os.environ.get("BUDGET_MIN") or 4) * 60 + 30)))')
+          HARD_CAP=$(python3 -c 'import os; print(max(60, int(float(os.environ.get("BUDGET_MIN") or 20) * 60 + 45)))')
           timeout --preserve-status --signal=TERM --kill-after=20 "$HARD_CAP" \
             python3 scripts/hunt.py \
               --url "${{ matrix.target }}" \
               --out results \
               --settings config/settings.json \
               --budget-min "${{ inputs.time_budget_minutes }}"
+
+      - name: Push this target's results immediately (race-safe)
+        if: always()
+        env:
+          TARGET_URL: ${{ matrix.target }}
+        run: |
+          HOST=$(python3 -c 'import os, urllib.parse as u; print((u.urlparse(os.environ["TARGET_URL"]).netloc.split(":")[0] or "target").replace("/", "_"))')
+          TARGET_DIR="results/$HOST"
+          if [ ! -d "$TARGET_DIR" ]; then
+            echo "No results directory for $TARGET_DIR"
+            exit 0
+          fi
+          git config user.name "hunt-bot"
+          git config user.email "hunt-bot@users.noreply.github.com"
+          find "$TARGET_DIR" -type f ! -path "*/chunks_unique/*" -print0 | xargs -0 -r git add -f
+          if git diff --cached --quiet; then
+            echo "Nothing to commit for $TARGET_DIR"
+            exit 0
+          fi
+          git commit -m "Hunt results $HOST $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
+          sleep $((RANDOM % 5))
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if git push; then
+              echo "Pushed $TARGET_DIR immediately on attempt $i"
+              exit 0
+            fi
+            echo "Push rejected for $TARGET_DIR, rebasing (attempt $i/10)"
+            git pull --rebase --autostash origin main || true
+            sleep $((RANDOM % 4 + 1))
+          done
+          echo "::warning::Could not push $TARGET_DIR after 10 attempts; preserved in artifact."
 
       - name: Prepare slim artifact directory
         if: always()
@@ -171,7 +202,7 @@ jobs:
           NAME=$(echo "${{ matrix.target }}" | sed -E 's#https?://##; s#[^A-Za-z0-9._-]#_#g')
           echo "name=hunt-$NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Upload target results artifact
+      - name: Upload target results artifact (backup)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -187,7 +218,7 @@ jobs:
             [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
 
-  publish:
+  index:
     needs: hunt
     if: always()
     runs-on: ubuntu-latest
@@ -200,33 +231,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download all target artifacts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: hunt-*
-          merge-multiple: true
-          path: results/
+      - name: Pull latest results and rebuild INDEX.md and SUMMARY.md
+        run: |
+          git pull --rebase --autostash origin main || true
+          python3 scripts/make_index.py results
 
-      - name: Rebuild INDEX.md and SUMMARY.md
-        run: python3 scripts/make_index.py results
-
-      - name: Commit and push all results (single race-free push)
+      - name: Commit and push index
         run: |
           git config user.name "hunt-bot"
           git config user.email "hunt-bot@users.noreply.github.com"
-          git add -f results/
+          git add -f results/INDEX.md results/SUMMARY.md || true
           if git diff --cached --quiet; then
-            echo "No new results to publish"
+            echo "Index unchanged"
             exit 0
           fi
-          git commit -m "Hunt results batch $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "Update hunt index $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
           for i in 1 2 3 4 5; do
             if git push; then
-              echo "Published all results on attempt $i"
+              echo "Index pushed on attempt $i"
               exit 0
             fi
             git pull --rebase --autostash origin main || true
             sleep 2
           done
-          echo "::error::Failed to push results after 5 attempts"
-          exit 1
