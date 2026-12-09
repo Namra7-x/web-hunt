@@ -1,0 +1,2 @@
+$ dnsx -l results/deepseek.com/subdomains_all.txt -silent -a -json -o results/deepseek.com/dnsx.jsonl
+exit=0
