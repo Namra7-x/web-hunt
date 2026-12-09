@@ -1,0 +1,392 @@
+{
+  "target": "https://artificialanalysis.ai/",
+  "host": "artificialanalysis.ai",
+  "generated_at": "2026-12-09T14:50:45Z",
+  "duration_seconds": 55.1,
+  "summary": {
+    "tier1_live_feeds": 10,
+    "tier1_flag_replays": 1,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 4,
+    "subdomains": 0,
+    "chunks_downloaded": 96,
+    "inline_chunks": 30,
+    "top_chunks": 20,
+    "agent_context_bytes": 27320,
+    "cloudflare_challenged": false
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://artificialanalysis.ai/api/geo",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "country": "US"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "country"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/togshop/flags/?v=2",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "errorsWhileComputingFlags": false,
+          "flags": {},
+          "requestId": "c3654507-8bbc-423a-95e9-3776e2605648",
+          "evaluatedAt": 1796827791183,
+          "config": {
+            "enable_collect_everything": true
+          },
+          "isAuthenticated": false,
+          "supportedCompression": [
+            "gzip",
+            "gzip-js"
+          ],
+          "toolbarParams": {},
+          "sessionRecording": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "errorsWhileComputingFlags",
+            "flags",
+            "requestId",
+            "evaluatedAt",
+            "config",
+            "isAuthenticated",
+            "supportedCompression",
+            "toolbarParams",
+            "sessionRecording"
+          ],
+          "model_ids": [],
+          "flag_names": [
+            "errorsWhileComputingFlags"
+          ],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://analytics.ahrefs.com/api/event",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          "Ok",
+          null
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=2>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/data/889f3e00d74fd926.txt",
+        "status_code": 200,
+        "bytes": 14438,
+        "preview": "c]5����U/k\u001bVQ��\u001b�\u0018�HQ{,l]\u001e�N�\u001bZ\u0006y9��\u0019a�\\\u0007rb�1�\u0005\t;e�\u0005�d\u0010CV~\u0005��\u0019�SKG����\u0003;G\u001b�-��\u000f��(�H����Z\u0019�O]*��ǻ�d�i<\u0015o*!Лi���CE!��o����x���P�\u0001\u0016�-�f��Z��}��AO�5�JUe�\u0014��`�,o��.�|��\u001a^�A��6�Ş��(<L\u0007�=�\u001b�ˏ�u��H�\u000e��b\u0012�u�6/���\u001c����dX[�\u0012o�4r0�J�1�\u001a\u0018\\h/��v��<�\u000e�;��\f\u000f���O��\n\\c�L�f��۹\u0017���3L���\"�0�ǃ}�\b\u0016b�!IgF�1a?�\b��4���]\u0000C��ߒ/Na�;\u001a��m��dD�\u0019S�\u000f�!�kCo���>\u0013\u0015\u001b�E\fu�.A\"�}�\u0014�����a���\u0001��</�ᾆ�xhd�E0J\u0011�`\u0019�ѡy#Y\t��\u001f�D\r-�!��M&��6��Hu�Lo\u0011/��Rn��(,r��4�\u001a\u001a)Pt\no�����Վ�\u0013�\u0002h�9O����Y\u000b�\t��^��P��GK|�\u001e�\u0015���4�i:����u%\u0004^�\f\u0018˳�*�;�\u0001^�\u001c�r�e���\u001cݴ���=�6�\u0017\u0017l7�\n�\u0017�������\u0010���nY�T~ݘ\u0019�}�����U���Qy�&�s,o\u0003���/+\u0007���mu�`u�\u0019gf��O4c�\u00059�����_�\u001b�x�����FL���\u000e,^�\u0012\u0015��`B|��\u0010Li\ne���=^8Nf�\\��6E��\u001b�\"�J���~ \f�'���2�P��d\u001b\u000b�X���\u001d�d�3\u00040,gBD��,\b��X�\u0002D�>�Ґ9>���;C�\rʦ]\fV�~�שk�<�O��\u001d�\u0005�:��)�&A�z���v#�,�b\u0012�\u0000E��kg�޹K�Ȅ�R�I(�d�^��Cf�]�ɥ�\u001a�\u000b\u0000�a@R̃��!��\u0014����<OHͦ�����\u0007�a\u0004�\u001e��\u000f�cE���=����@u�����}\t*z��B\u001eń���;c|�\b^���<*��\u001c�a��@X��s\u000b.��\u001e����\b������i\u0006_|H7\u0002n˓��A��ż'�'O\u0007v�\u0019}F'�HY��\u0011�\u001b��6�u�\n\\�\u0010�ƈo3s��v�$���Mڋ\u0006H/R���`|a\u0014��zV�\u0006ū@6]�²\u001fLթ�q\u0019\u0004�O�S�\u001f\t4��h\u0019�b�b���(\u0015r��e��\u000fL�;�)Nݢ\u0017����Y��4\bX;1aH�\u001b\u0013��`ڰ�H`���}�}�)Q�p�\u0018@�\u000e\u0012�h��Q9{k����\u0006=rެ�g�`�\u001d\b�\u0003[�\u0001�\u0013�\u0002�R�ヨF?�X\u0006l\u000e�t9�k�-�+���+&�\u0016� ?򜧐|T�\u0018 \\�P���\u0000F�,�!�\b�|�%�OlE��{S���/L󹄂63�\r��^\u001fD\u001e�}wouo-��\u0017�R{n\u001e�7�`��x9}�x!wX�-\t2��[>��(�*a�\u001e�\u001fc�?i�G�z�BL?[v��RZ�{Ę0�~\u0005\u0000)��:\u0010�[뫮�@�μ45�ѡL1ųN{�\u001e\u000f'�'d\\�k\u0019�l���<�K����5���V�\u001a�Y�\u0001{\u0003\u0005�olE�p��x�\u0006\u0000]h\u0002��� ��\u0016��{\r�bK��\u001b_�Q��k\u001b�{:�\u0012���2�K\u001fꬃ��%ܢb�\u0000����c<ml\u001c�����%��\\X\f��^/SY)H`L����\u000b��\u0019!d�)�˗)��)#\u000b���\u0011Ӗ��0�#�H�C(F\u0017h���\fKac.kV�\u0006\f`0c2��\u0013�",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/data/8bcfe416eb9bf19e.txt",
+        "status_code": 200,
+        "bytes": 408408,
+        "preview": "�\u0017\u0010Zz}�<h��`\u0018\u000ev\u0015ޓ��\u001c�E�\u0016�\u0001�=��Km+$�I���c�\u000b\u0016��\u0003!��ñ\r��.�s\u0007�g~<\rξ5��a2)\u0014\u0003pW,<�;q��g:\u0001\u0007�����8�~��\u0007T����s��n\u0019qe|d����կ\u0013\u0007\u001c����f�!��^V3ۋ�\u001aG��KO.�>L\\\\�Kc ���d\b:��x�_8\u001e�R�p8Oa �\u0014Ī�t��q�Mđh������F�D���ّn��\u0002ll4O\u0002�sP7|��ɴ<\u0004�,��Ÿ�- �a��+Jy\u000f\t�[�|3�{����X�|�S�s��E��\u0002�<���J��ɹ�ͯٻ���;��f�X���1���-n?WI�Pɼ\u001b����� \u0013sF\u001c٦�vđ��8��\u000bipa�C<�s����q���@ʵ£��Fa��~��2\u000e��\"�\u0012��\u001dّ\u0002_B;*B�����HO\u0012$N��\u0013���\u0010��V\u001e�201����r��\u0011�Ox��_Ħ�ɀXx\u0017�\u0004ɳ\u0016�l�?Dƒ�K$M\u0011L���#�\u0004\u001c\u0018eI�\n���$3�梣�!��9��\u0003_Ni���\u000f��H�|�٨���\u0000�p\u0018�\u0003p�\u001b���:\b�\b/*�c�!\ro\u0007� ��9%�!��1=�\u000e\u0012\u001a�\\��#�\u0010�G�7D��&k�q@u]������v&�:C#�p\u0016WD�O󡷠 y&h�=�_�/Dq\n\u0004}��(�C�\u000f��ow��ӧ�\t>d^L��ow��6�Ă�\u0006�n�-UM�\u00044��|��@a��n\u0000Rv�M\u0013\u000ed�\u0015]v4��\u000e\t�����;Q��4F�\u0019�n�\f�ë�\"L�,\u0004P�\u001f�1�\u0007�˺\r�\u0006�~�*��_@d6m\u001fճ�bn[�6\u0007��i]�E�J��0\u000b�e\u0014;י��-�\t���|��b���6�\u00028d���`\u0007�A�Ά���3���*\u000b\u000f��\u0017;_i`�\r�\u0005H���1�=�\u0005�\u001e���Z)����\u001c5ܳ�И\"�na1����\u0013\u0003��?��׌\u001d�f�.\u001e\u000b�g%��\bE\f\u0002���K��}�{�S\r�\r�++���u\\_�\u000f��f���1[%%�E�(Z�d�\u0006d��Ă�F\\��-��4]Y�{1�\u00151��������J?w]�\u0016�G��\u001b�~��\u0004��i\fI܍ͣ5��3�o�J��1�\u001a�0@\u0018��ɗ`\u0017\\p�X�C�\u0011C�@\u0012�\n����f�KY\u0004cM;���+C)�*g7%R����x�4�\u0012�B�R�����@�~���x��.�5*\u001a{#���\b\rЋe��Ni��?\n�z��\u0002�\r�d�j\u0019��4E�\u001f��nx�I)f# ��7E\u000b8��\u001f��\u0015���'c\u0010̘\\\u000f\\\u001fu����T�Lg��\u001e��|�\u0001q@��\u000b!k@�M�\u001c��s�tIT�m~�\u0017�\nbng0)ȴ\u00053?\u001cё��{\u0013Wδ��s2��꘷�\u001e��\u000bE\u00014�V��P��d�\u0011F�\u001bq'PW�]-\u001dM*OC'��v���\u000b������\u0012�,�=���\u0002n\f�\r�\u0001-�\u001d0@8J\r�\u0014��<f*�Qd��0�߯ж�g��N.t\u0015I�m/7I�q�6�2E��\u0006_!g\u001e˻Ǵ�wx�a\u0003���\u00003MJ��Ļ?��h�Y��<^�O!t\u000e��^��e�+�ߨc��\u0007�GJ\u0017D+c�Q����6\u0007\u0000�����\u0000�\u000b��5����\u001aqȼp���T\u0000晸\u000e��\"��\u0002)�U��͈\b\u001av�\b�Ҳ\u0014�2�����\u0012���]�.��4�]�\t\nF\u000b�0��\u0011.q���p\u0004��ܥy�\u0001%\u0018`���S",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/api/auth/get-session",
+        "status_code": 200,
+        "bytes": 4,
+        "sample": null,
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/data/28b3772a495c094f.txt",
+        "status_code": 200,
+        "bytes": 11418,
+        "preview": "\u000e�\u0012\b��u��$��\u0007���\f\u0005(�Ғ���\u00184\u0017N�gy(V��6x���\u000f$�\u0001�\f\u0005YU�V\u0002�G]��{L�fTq���\u0011姖#.{$�JR,\u0012K�o^��-4%V~Y���\u0012̌\u000e�)2͐*eYNnɴ��AL��\u001b7$̸Fu��T6̷o\f!�?���uC'�\u0015�rvv��-�N\u0001h���\tҼG�ꭥ$��\u0003W}�~�|\u000f�>�Odw��#\u001b\u0018����\u0012��r�\u001d���K?\u0018�f�q�q��[�؞\"�&��a_]}+�\tj���\u0015��\u0006�6\u0011��\u0016�Ni�?�:�)���\u0015�&\u0005f\u0003�\u0007WP!��\u0012\u000e}\u0006#\u0012�iifQK�W�v�\u0007�<h�\u000f�\u0006��K`h\u0014�I_��Y\u001f%���p1�ū�,�����\u0011�B{��7a����Xc�����\u0000�0�%���T�\u0015�p�!maß��-f~�R�����7y�VI\u001fH>\u0007�u싀\u0012&4@!B��S%��[��anu�\u001b�v�\u0015�K:��PyA �fɧ5C�׽J�ܴ� S\b53�Z��Y^Ȥ a'��u+��Jn�\u001e�\u001e�v}��\u001d\u0019���+�FmL��Ζ�ۺ�Kv�\u001f\u001bk�~ѻ_(\u0018�?\u0005�#yJ��-5�\u0007�O`t`��@Mx�}%W\u001a��EV�y0\u001a\\�S|v\u001b\u0010V��L1�\f@�R}��Qс0G�\u000f�˼`1��4��@�<\fa�_�?���\\k%f�Gpu\u001c|\u001fkO,���A\u0013���ES�T�7.J�>_\u0005�W��.˾���2\t\u0014�\n�-.w��b�@kS�S��f)U�\u0004�T�\u0011ߔ0��7�l\u0012\\\b���\u0011��]�c��S*>�=:>mB(\u0005-SV�\u0007\u0001\u0004��\b�\"\u0014$~��G�+y`!8\u0018PQZ\\꼤\t@3w%\u0016�<��0�4�$���C>�'s0�\"\u0005�\u0019�\u0010I�l��~`��F�c�R��OJ+�7\u0006c,Ȑ�X9&\u001cz�{���\u001cqN��\u0014*��fD����\tٳ�f\u0004T��g�\u0018U�G���8�\u0003�f\u001dQY}^\u0005:=�Iݶ�a����\u0005�w:r��D-D���\\��t7�ye�\u0007�\u0011_=F\u0002\u0019N��v\u0010�T\bX�\u001a3\r�̠�����)G\u000f�{\u0017 '\bJLn�\"p���ݕ�M+s^�}ơo�S|�\u0007��s���1����\u0010\u0012��B�����uY�\u000e�G7�\u0000rg��\u0010o��)\"1�:K��'�௷���x#�>�`�<C�X�Q�L�\u0005�U�����lv�}���4���_`r��>c��q���6RVY���9\u001dM\"7X\r�\u001a6\u0011C�B�t\u0001-{\u00185�f�ٚ�zJ��'�\u000b2dP�\u001d\r�\u001b�f���$]��5'���\u001f8Б�:\u001f��c�lP0\n%*Y��ݠme�\u0006���Q�Ň�hVw\u001aM����bE'\u0018@��W�\u000f\"\u001f��\u0004�\t2�\u0010㘞�T�Si��is�)��[W@�e���\u000ftFE\u0019`&����\r�jq���P�����t~�(|\u0006}�UKU�W�Hzodv&҇1\u0011�r��\u001f�[_�v�IK����P;�\u0006��g[\u0007�9\u001dS6Ǩ�k���]����{�P+�h�C3Y��4�}\u001a�\b�\u0010w�A\u0000��!#��e\\� ��\t��K\u000b��Ƃ�\b=�I\u0014H�\u0018ljl��\u0007[�c�gcXq}����zm\u0000}t�B\nuN4^q��i�hW��0�;ς���[S9}p�\u0000a΍�W8;Ř�����\u0011�;=\u001b��!ԡ�B%F\"�\u001a�Ļo��G3X����K*\u000f�ɐ;ud��z9\u0019Z��U�nǢ ���a��.\u0004Z����?��G��V\u00039 ��o:')",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/api/me/plan",
+        "status_code": 200,
+        "bytes": 44,
+        "sample": {
+          "plan": "free",
+          "hasSeatOpportunities": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "plan",
+            "hasSeatOpportunities"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "plan=free"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/data/dea506e970de3f87.txt",
+        "status_code": 200,
+        "bytes": 32389,
+        "preview": "�S\u0010o-�\u0013ʼ��xc�����\u0005�\u001e���S͟�/��Fk\u0007��\u0006��V�m�\u001d9N�\u0007\u0001�P��~�\t�s��/���[�7S�\u0007*\u0015k��TC��<���Y��=��i�\u0013�/z��J�4\u0010��;�G$���m�i\\�\u0000�ho�t�R�Ygi�p���x���c\u0010��\u001cw�+�]BbT�Ȣ\u0000\u0001�����cO�BPgC�#;k~(��\t��bQFE��\u001f\n��}��q?�(A9\u0013Ȭ\u0017\u0014t\u001b�6z`�\u0012}1[H+���͌D�T���2?���\u001a\u000f�\u0015{��9�P]א�/��O�[b�%��}-�MT�q8}F@\u0018�\u001b�#U��T^�\n�\u001bwW�P@�P�1|{���6 �\u001d�'�#�PMl���y\u0003\u001f��`�\u0018��^�&�\\XF�W��>.��!0\f�\u0015*vù�Ѝ,ɚQjG�Q\u000f:�a���Q5 �h�\u0002\u000e\u001f�\rM;@+sy�)lW�\u000b-��y[\u001b\u001fG�HDlE\u0019;��~,�\u000b\u001f�7���U*�\u0004$̔a��`\u001b�kh�\u0003�+���%�\u0012�\b����\u0016\u0005[��@-�E(�G�3�G\t�Aִ�=-x\u001b��Z\\>\u001c?��&�\f�yy��1��&��\t���}J$\u0013���\u0007N\u0012���+;A+��\u0007�R�\b\u0015\u0005�.�s\u0015��{1\u000e�(��\u0018����c�\n�\u000e�\u0011\u0005a�_�\u0018�U\u000b�g\u0004Z���\\�\u0012���*.a���\u001dX~C�l�zJ�A�e��$��\u0012�e AP9|��)�M<ֻ���g\u00036�b�Ӯ����Z,�z�\u001b�5Y��AfY_ύ�\u001c�������[f��k�\u0011\t���x5���\fh�0���ɀ\u0019x��б6(y?'�D��J�n܆7�Q\u000ex��O�B�J64�\r����\u001c�2\u0000\u0012�lz$\u001e�\u0003$�[�co�V����/��=S1�\u001e>�\\�~LA��S\u0018'3��\u001fy�#��S�T��B�Be�n@�R�S���\u001d��-�L�-��x�\u00051[ˁQ�^�Q��\u000f\u0003�^�C\u0007;\u001c\u000f��\u0000U\r;\u000f�|[ۤ6\u0015\u0004��\u0014�ۋ�U���q�徃;x>�ܫ8��=B����\u001af��*��\u000e*����\u001c�w*uYu���b1}|��\fm����\"U:L�L���~�\u001c����$�#&]��ڸ��VΎ;��<.�h\t6��q$�����GY�2m>��\u001c\u0014��%[r����ug\u001f�\u0013\u0002��C^L#խp��\u0014�dr�50!�=\"˼\u0014b~�W玽\u000f��\nù��V�-�Y��Uc��#�r>��8\u0016W��\u000b��ޥY�x\u001f\b-\u001aZ֞�TZ��U�Я_h\u001e�7Z5\u001cf�\\C<��B�M\u001b�\u0012�\u0018t~��$�cV�\u001b�>>HG<k@K*88�\u000bC��$O\u0006�6W\u001a\u0005#0.P�7�L-«4�냋e��\r\u001aaq�QڳM��\\�5��g�l�,�.���<M�0\u001dm��\u0017\"�\u001f���^^��0\u0018�{㓬S\u0010\u001f�[\u0002i����X$�n��C\u000b��I��*|F��\u0012��;\u001e�btΆ�&�l��\u0005�B\u0018�78\u0013��⟚��)\b^�KjYϸk����Z�����\u0001�\\�0�Q�e1#��^�m�P\u0012l�x�~8�W��O�iM�\u001d+e�\u0015�hb4P�k1K�:��{��p9t>-d�,f��=\"\f%��\tY�`�ͧ�=��\u0000]` �IFtǧ��{�9�a\\\u0011��\u0004Y�uTu�ؼ�p}�\u001ch��\u0005]\fR\u00112�k�\u000b*4\r����\f@\u0005\u0011\u0006�nq7`�\u001aC� v�*θd�\u0018a\n�\u0014����ڹ�3��P����>�P\u001d\u000e�����\u00074EUV\n�U&~�K;{,�X�",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://artificialanalysis.ai/data/b2ca3023f67eb50f.txt",
+        "status_code": 200,
+        "bytes": 254413,
+        "preview": "=$%�v.VgK'Co\u001d��?ܻ(�w�G�¦\\\u0018����\u0004DɖF\u0007 \u000b��<�Gu\u000f�\u000ba��ڣ��&@�$�\u000b��\r��s>�M\u001b�OC��\u00053,�Yu�\u0014\u00167\u0003D*�l��\u00160x�R\u0012x�\u0010L/��\u0014Sd�%/�g\u0017��'�V�B�\u0017�d:��aآD�ȝ���F�5�B4!��Զ���;�\\!s ��\u0004CU%\u0002����\n��\u0007\f }�J\u0019;\u0016����Lk��� R��CO\t\u000f�������>��u@Ͼ>y0�*�h,�w*@�Ί\u001d���������M�7�[�W�;��6\u0005\u0013� H>�k�b3\u0014o\u0007N#\u001a��\n\u0017����\u001ag\u0004��޸B�(�J|<�a�����\u001d�7�ONgQ�i\b\u001f�xuA�s;\u000f\r+��rl�Ky��֣���\u001a�=l2$\u000f�ʠ;\u000b.{R��\u0015zB��`�����ï�����\u0001-ʗ���<\u0001i�_��= �Y��\u000e��a��\u0015���S]��t\u0014t�~G��\u0004h��\u001c�f�x�R0n����}�s�S\u001byIAX��U�Q�\u000f23���d\u0017�\u0000\t���OV\\\u0005�ֳo\u0018�'�[¤LFr��\u000eP\u0012\u0007�,)�^ �\u001c\u000f\t3Z�SO>l\u001ap�S�&Gv�հ��`��eą�I���m�qvS|��yE~{р�h��Z7\nтח���t �c�\u0019����\u0010ޘ�v����&\u000e\u001c�<��o4\u0002Ru�C�e�{ѭ�\b�)\nw�Z/�\"�XXd\u0017�z��h\u000f_TĔX��-���\\3b�� \u0018m���s����H�/�Ĺi�t�od�o̞�F��Ǹ����S�n\u0015ۻ\u0015Z���9\u0017�xۅ\u0000��H��\u001e\u001f\u000bK\u0016G`2L'��\u0016�\u0015N4��7�6�\u0007���p]Bj�?�_g��\t`G���&��\u0016�����v��\u001e@H_�Ws\u0000\u0012�nm�\u0003�h�*\u0000\u0016XUo\u001d��?`胲O}��\u0004�����Ip0�e>��� {V\u001f<�:Ż�W{tvh�=\u001a�\u000e�y�d��\n��aT\n���\u0010g��<�\u001c\u001bc�%���U��3Pj��Ӟ�Nغi\u00051e�-���f�C�_�۞p�\rc�Jc�%ߕ����~{��\u0010Lh-����Wl�B�A\u001eeD7\u001c�ȿfd\u001f���,Z\u0019��.Oڐ\u0001���0��riK!A]��\u0010\u0014\\�@C��\u0012����br�SV>��D��CA�h�`��;>\u0000��\u001bd���,Y\u0007��\u0006\u0012�J�%{��`����\u001c�E\n��aI&��k�\u0017��fa!n��欛~'�?�F��f�:\u0006�m�f�Y\u0012� �8(vR�D\u0017:��b{2�J����\u0016��H�M\u0012��Iv���cX��\u0006��P\u001fv\u0002�Q\u000b\u0016\u0017*��T��<�\b�h2QS�\u0006�tJ�Veǀ@�Y��B�э�,�?���HAOK\u000f�N�[\u0014��5\u0019����\u00052\t'wM��������\u00113<o}j�\f��>�]\u0004l��1Z�|\u0005��\u0005�U��B:+��*�B)O�b�K��5�(w�cLz`$��$�U�\u0019��/�����<���\r�Z?����v\u0010.�6�9�<�r��闸�UK���9\u0007LXlfyx=`�\u0016\u0017b��\u001f�Dڶ��F,c�\u0015�m\fY��<۪\u001fݰ�J�D�\u001fҀ�-Ԙ�H�\u001f�7k\u0013�\u0013#�M\"�[�y�\b\ny[&f%�\ff)\u000f�%��pw�\u0007;��\u00106�7�b4s\u0019�;\u0013��QiY�/��I��ce�M\\�}���E&�4��G\u001b�0�V\u0005�\\\u00190�f�f�_�u\u0019z\t�5�\u001d�(\u000fg[��p���-v�\u001ao!V\b�uF̓�\u0007��]#\u001cX�ҾQ)",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [
+      {
+        "provider": "posthog",
+        "endpoint": "https://us.i.posthog.com/decide?v=3",
+        "key": "phc_MV...W3WK",
+        "data": {
+          "errorsWhileComputingFlags": false,
+          "featureFlags": {},
+          "featureFlagPayloads": {},
+          "requestId": "294c291e-84a0-4aa6-906a-724c54670383",
+          "evaluatedAt": 1796827839532,
+          "supportedCompression": [
+            "gzip",
+            "gzip-js"
+          ],
+          "isAuthenticated": false,
+          "toolbarParams": {},
+          "config": {
+            "enable_collect_everything": true
+          },
+          "sessionRecording": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "errorsWhileComputingFlags",
+            "featureFlags",
+            "featureFlagPayloads",
+            "requestId",
+            "evaluatedAt",
+            "supportedCompression",
+            "isAuthenticated",
+            "toolbarParams",
+            "config",
+            "sessionRecording"
+          ],
+          "model_ids": [],
+          "flag_names": [
+            "errorsWhileComputingFlags"
+          ],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [
+      {
+        "provider": "posthog",
+        "key": "phc_MVUgx37bFCuwyoHNRLDy5Oo6zokReNWkFEx9Ei8W3WK",
+        "file": "12c5aaf367951a76_config.js"
+      }
+    ],
+    "peer_arrays": [
+      {
+        "file": "06425bf1b7cbe7f2_0iw5bz6aej43p.js",
+        "items": [
+          "Share of highlighted English spans that human reviewers judged as pronounced correctly. Each model is measured with a si",
+          " ",
+          ". Prompts are sent to each model as written, with no normalization on our side. Where a model offers a text normalizatio"
+        ]
+      },
+      {
+        "file": "06425bf1b7cbe7f2_0iw5bz6aej43p.js",
+        "items": [
+          "Relative Elo score of the models as determined by responses from users in ",
+          "'",
+          " ",
+          ". Some models may not be shown due to not yet having enough votes."
+        ]
+      },
+      {
+        "file": "06425bf1b7cbe7f2_0iw5bz6aej43p.js",
+        "items": [
+          "Relative Elo score of the models as determined by responses from users in ",
+          "'",
+          " ",
+          ". Some models may not be shown due to not yet having enough votes. For further details, see our ",
+          "."
+        ]
+      },
+      {
+        "file": "3ddbc1fd516880f5_0bvf9llpx1yvj.js",
+        "items": [
+          "/leaderboards/models",
+          "/leaderboards/providers",
+          "/evaluations",
+          "/models/recommend",
+          "/microevals",
+          "/image/arena",
+          "/video/arena",
+          "/text-to-speech/arena",
+          "/music/arena"
+        ]
+      },
+      {
+        "file": "5da868a32a3c48fc_1gvpezxtw-87-.js",
+        "items": [
+          "analytics",
+          "llm",
+          "AI",
+          "benchmark",
+          "model",
+          "gpt",
+          "claude"
+        ]
+      },
+      {
+        "file": "6971fb19541ddb4d_35alpza7wgil2.js",
+        "items": [
+          "LanguageModelSelector",
+          "LanguageOpennessModelSelector",
+          "LanguagePersonalityBenchCommunicationModelSelector",
+          "LanguagePersonalityBenchModelSelector"
+        ]
+      }
+    ],
+    "api_calls": [
+      {
+        "file": "0f0405a4a1c7efd8_3dxvgwcd9pzfs.js",
+        "method": "POST",
+        "url": "/api/article-alerts/subscribe",
+        "body_keys": [
+          "email"
+        ]
+      },
+      {
+        "file": "e236203fe1b001d6_0o3am1py1t0on.js",
+        "method": "PUT",
+        "url": "/api/organizations/${e}/org-subscription",
+        "body_keys": [
+          "action",
+          "plan"
+        ]
+      },
+      {
+        "file": "e236203fe1b001d6_0o3am1py1t0on.js",
+        "method": "POST",
+        "url": "/api/organizations/${e}/org-subscription/setup",
+        "body_keys": [
+          "plan",
+          "billingInterval",
+          "seats"
+        ]
+      },
+      {
+        "file": "e236203fe1b001d6_0o3am1py1t0on.js",
+        "method": "POST",
+        "url": "/api/organizations/${e}/org-subscription/checkout",
+        "body_keys": [
+          "plan",
+          "billingInterval",
+          "seats"
+        ]
+      },
+      {
+        "file": "e236203fe1b001d6_0o3am1py1t0on.js",
+        "method": "PUT",
+        "url": "/api/organizations/${e}/org-subscription/seats",
+        "body_keys": [
+          "plan",
+          "seats"
+        ]
+      }
+    ],
+    "proxy_hosts": [],
+    "template_urls": [
+      "https://www.googletagmanager.com/gtag/js?id=${t}"
+    ],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://artificialanalysis.ai/api/auth/organization/get-full-organization",
+        "status_code": 401
+      },
+      {
+        "url": "https://artificialanalysis.ai/api/saved-model-sets",
+        "status_code": 401
+      },
+      {
+        "url": "https://artificialanalysis.ai/api/models/output-speed-over-time",
+        "status_code": 405
+      },
+      {
+        "url": "https://artificialanalysis.ai/api/article-alerts/subscribe",
+        "status_code": 405
+      }
+    ],
+    "interesting_subdomains": []
+  }
+}
