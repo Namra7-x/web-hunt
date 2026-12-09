@@ -1,0 +1,35 @@
+{
+  "files_parsed": 9,
+  "files_failed": 0,
+  "chunk_refs": [
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/mcp_servers-_9sXXz4r.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/mcp_servers-x2NOblEu.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/mcp_tools-alv7CSY6.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/mcp_tools-xIRtNAcK.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/translation-B8yQ1-7C.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/translation-Mq2HZ8tm.js"
+  ],
+  "sourcemap_urls": [],
+  "inline_sourcemaps": 0,
+  "routes": [
+    "/api/config",
+    "/api/models",
+    "/api/v1/auths/",
+    "/api/v1/auths/refresh",
+    "/api/v1/users/user/settings",
+    "/v2/browser-sdk.js"
+  ],
+  "data_urls": [
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/translation-B8yQ1-7C.js",
+    "https://z-cdn.chatglm.cn/z-ai/frontend/prod-fe-1.2.84/assets/translation-Mq2HZ8tm.js"
+  ],
+  "flag_sdks": [],
+  "env_maps": [],
+  "structural_maps": [],
+  "switch_maps": [],
+  "template_urls": [],
+  "peer_arrays": [],
+  "api_calls": [],
+  "proxy_hosts": [],
+  "resolved_env_urls": []
+}

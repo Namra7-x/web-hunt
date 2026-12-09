@@ -1,0 +1,65 @@
+{
+  "target": "https://chat.z.ai/",
+  "host": "chat.z.ai",
+  "scope_apex": "z.ai",
+  "duration_seconds": 42.9,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 40.336581616000004,
+    "Stage 2 (Chunks + AST)": 0.40764600900000403,
+    "Stage 3 (Active Prober)": 2.115734395000004,
+    "Stage 4 (Rank & Save)": 1.8730000022060267e-06
+  },
+  "stats": {
+    "collected": 9,
+    "live200": 8,
+    "liveother": 1,
+    "subdomains": 0,
+    "js_endpoints": 6,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 8,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 1,
+    "nuclei": 0,
+    "duration_seconds": 42.9
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 2.2,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 14.1,
+      "detail": "scripts=0 xhr_json=6"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 27.5,
+      "detail": "0 found -> 0 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 12.9,
+      "detail": "mode=camoufox scripts=0 xhr_json=11"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=9 routes=6 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "downloaded=9 public_maps=0"
+    }
+  ]
+}
