@@ -1,0 +1,65 @@
+{
+  "target": "https://arena.ai/",
+  "host": "arena.ai",
+  "scope_apex": "arena.ai",
+  "duration_seconds": 30.8,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 20.925983941,
+    "Stage 2 (Chunks + AST)": 6.1696927870000025,
+    "Stage 3 (Active Prober)": 3.6111306049999996,
+    "Stage 4 (Rank & Save)": 2.163000004884452e-06
+  },
+  "stats": {
+    "collected": 139,
+    "live200": 7,
+    "liveother": 0,
+    "subdomains": 27,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 9,
+    "peer_arrays": 0,
+    "api_calls": 1,
+    "top_chunks": 20,
+    "nuclei": 0,
+    "duration_seconds": 30.8
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.7,
+      "detail": "chunks=74 rsc=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 8.1,
+      "detail": "104 found -> 27 live"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 10.9,
+      "detail": "scripts=74 xhr_json=1"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 10.1,
+      "detail": "mode=camoufox scripts=89 xhr_json=4"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "parsed=41 routes=0 sdks=0 maps=2"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 6.2,
+      "detail": "downloaded=104 public_maps=0"
+    }
+  ]
+}

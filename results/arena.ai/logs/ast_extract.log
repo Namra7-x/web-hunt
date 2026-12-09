@@ -1,0 +1,2 @@
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/arena.ai/chunks_unique results/arena.ai/ast_findings.json --max-bytes 4194304
+exit=0

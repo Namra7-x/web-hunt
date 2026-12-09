@@ -1,0 +1,2 @@
+$ dnsx -l results/arena.ai/subdomains_all.txt -silent -a -json -o results/arena.ai/dnsx.jsonl
+exit=0
