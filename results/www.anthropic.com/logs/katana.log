@@ -1,0 +1,2 @@
+$ katana -u https://www.anthropic.com/,https://a-api.anthropic.com/,https://a-cdn.anthropic.com/,https://a.anthropic.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.anthropic.com/katana_urls.txt
+TIMEOUT after 90s
