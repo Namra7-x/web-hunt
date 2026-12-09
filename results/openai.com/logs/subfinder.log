@@ -1,2 +1,0 @@
-$ subfinder -d openai.com -silent -o results/openai.com/subfinder.txt
-exit=0

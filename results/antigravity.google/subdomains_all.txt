@@ -1,7 +1,0 @@
-api.antigravity.google
-dev.antigravity.google
-dns.antigravity.google
-files.antigravity.google
-v1.antigravity.google
-ww2.antigravity.google
-www.antigravity.google
