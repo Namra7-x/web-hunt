@@ -1,10 +1,9 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://aistudio.google.com/
-https://flow.google.com/
-https://notebook.google.com/
-https://epoch.ai/eci
-https://epoch.ai/
-https://cognition.com/frontiercode
-https://cognition.com/
-https://cursor.com/cursorbench
-https://cursor.com/
+https://deepmind.google/
+https://www.volcengine.com/
+https://deepseek.com/
+https://api-docs.deepseek.com
+https://www.kimi.ai/
+https://chat.z.ai/
+https://www.kimi.com/en/docs
+https://docs.z.ai/
