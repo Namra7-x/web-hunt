@@ -1,0 +1,4 @@
+$ katana -u https://antigravity.google/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/antigravity.google/katana_urls.txt
+exit=0
+[2m5:31PM[0m [93mWRN[0m Too many consecutive failures, stopping crawl [2mfailures=[0m10 [2mmax_allowed=[0m10 [2mremaining_actions=[0m93
+

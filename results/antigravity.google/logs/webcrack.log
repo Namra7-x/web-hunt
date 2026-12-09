@@ -1,0 +1,756 @@
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/a0ac65617b128296_marketing.BEpLdWb-.js -o results/antigravity.google/webcrack_out/a0ac65617b128296_marketing.BEpLdWb-
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10574)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10574, index: 10574 },
+  pos: 10574,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/9ee9f9f2a1268115_marketing.CJ32jSNh.js -o results/antigravity.google/webcrack_out/9ee9f9f2a1268115_marketing.CJ32jSNh
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:11442)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 11442, index: 11442 },
+  pos: 11442,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/77921f583f0f5ad2_marketing.D1T-3qpV.js -o results/antigravity.google/webcrack_out/77921f583f0f5ad2_marketing.D1T-3qpV
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10576)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10576, index: 10576 },
+  pos: 10576,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/c6ead90c0e3e0220_marketing.DNwYlSmW.js -o results/antigravity.google/webcrack_out/c6ead90c0e3e0220_marketing.DNwYlSmW
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10576)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10576, index: 10576 },
+  pos: 10576,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/2e4448fa6cc4a3e2_ModelSelector.astro_astro_type_script_index_0_lang.lmblBk1X.js -o results/antigravity.google/webcrack_out/2e4448fa6cc4a3e2_ModelSelector.astro_astro_type_script_index_0_lang.lmblBk1X
+exit=0
+2026-12-09T17:31:18.863Z webcrack:transforms prepare: started
+2026-12-09T17:31:18.896Z webcrack:transforms prepare: finished with 69 changes
+2026-12-09T17:31:18.896Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:18.942Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:18.942Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:18.942Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:18.984Z webcrack:transforms transpile, unminify: finished with 158 changes
+2026-12-09T17:31:18.984Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:18.993Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:18.993Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:19.004Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/2918eaa513f31e1e_docs.BE4Flxzf.js -o results/antigravity.google/webcrack_out/2918eaa513f31e1e_docs.BE4Flxzf
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/f5bb3455284fcd4f_previewGate.C-f0C-R5.js -o results/antigravity.google/webcrack_out/f5bb3455284fcd4f_previewGate.C-f0C-R5
+exit=0
+2026-12-09T17:31:20.085Z webcrack:transforms prepare: started
+2026-12-09T17:31:20.101Z webcrack:transforms prepare: finished with 44 changes
+2026-12-09T17:31:20.101Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:20.132Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:20.132Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:20.132Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:20.170Z webcrack:transforms transpile, unminify: finished with 75 changes
+2026-12-09T17:31:20.170Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:20.176Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:20.176Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:20.183Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/bfc651bb62f75879_ui.D_X78O7m.js -o results/antigravity.google/webcrack_out/bfc651bb62f75879_ui.D_X78O7m
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:24653)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 24653, index: 24653 },
+  pos: 24653,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/3ce7184150a2938b_webmcp-registry.DFHQ2Ofo.js -o results/antigravity.google/webcrack_out/3ce7184150a2938b_webmcp-registry.DFHQ2Ofo
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (5:21450)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 5, column: 21450, index: 23798 },
+  pos: 23798,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/0bda9a1d2cbc23d9_marketing.CYjs7-gn.js -o results/antigravity.google/webcrack_out/0bda9a1d2cbc23d9_marketing.CYjs7-gn
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:11101)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 11101, index: 11101 },
+  pos: 11101,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/13b127e286e77e3b_search-modal-controller.BB1FPukr.js -o results/antigravity.google/webcrack_out/13b127e286e77e3b_search-modal-controller.BB1FPukr
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (2:11561)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parsePropertyName (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:9018:18)
+    at JSXParserMixin.parsePropertyDefinition (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8883:10)
+    at JSXParserMixin.parseObjectLike (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8829:21)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8331:23)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 2, column: 11561, index: 11751 },
+  pos: 11751,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/346b3e3291549d7e_marketing.zdfl9s_t.js -o results/antigravity.google/webcrack_out/346b3e3291549d7e_marketing.zdfl9s_t
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10931)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10931, index: 10931 },
+  pos: 10931,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/4ea91f529ccf7f74_marketing.BiQUZ_ux.js -o results/antigravity.google/webcrack_out/4ea91f529ccf7f74_marketing.BiQUZ_ux
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10611)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10611, index: 10611 },
+  pos: 10611,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/5d9335af67ed58fa_marketing.BMrEiq-v.js -o results/antigravity.google/webcrack_out/5d9335af67ed58fa_marketing.BMrEiq-v
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated string constant. (1:10938)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5644:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readString (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6511:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6241:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedString',
+  loc: Position { line: 1, column: 10938, index: 10938 },
+  pos: 10938,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/68f5dc252056406f_marketing.CEaufw3b.js -o results/antigravity.google/webcrack_out/68f5dc252056406f_marketing.CEaufw3b
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated string constant. (1:6964)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5644:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readString (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6511:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6241:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedString',
+  loc: Position { line: 1, column: 6964, index: 6964 },
+  pos: 6964,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/733f260663b213fc_marketing.BCQsPxaQ.js -o results/antigravity.google/webcrack_out/733f260663b213fc_marketing.BCQsPxaQ
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:9830)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 9830, index: 9830 },
+  pos: 9830,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/7d3513b0387e3a8d_marketing.BdvPRCCH.js -o results/antigravity.google/webcrack_out/7d3513b0387e3a8d_marketing.BdvPRCCH
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:11008)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 11008, index: 11008 },
+  pos: 11008,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/7f64f22fdb949651_marketing.BUwneI2G.js -o results/antigravity.google/webcrack_out/7f64f22fdb949651_marketing.BUwneI2G
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:11068)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 11068, index: 11068 },
+  pos: 11068,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/84265f3ac9612aa9_marketing.BYzBsKGd.js -o results/antigravity.google/webcrack_out/84265f3ac9612aa9_marketing.BYzBsKGd
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated string constant. (1:6926)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5644:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readString (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6511:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6241:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedString',
+  loc: Position { line: 1, column: 6926, index: 6926 },
+  pos: 6926,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/8d0ad3387a263009_marketing.DqxhbRkR.js -o results/antigravity.google/webcrack_out/8d0ad3387a263009_marketing.DqxhbRkR
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:10117)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 10117, index: 10117 },
+  pos: 10117,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/be37408952b74b82_marketing.DiplSV6S.js -o results/antigravity.google/webcrack_out/be37408952b74b82_marketing.DiplSV6S
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/ec272effcae90a80_marketing.CNyLRuBm.js -o results/antigravity.google/webcrack_out/ec272effcae90a80_marketing.CNyLRuBm
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated string constant. (1:7282)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5644:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readString (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6511:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6241:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedString',
+  loc: Position { line: 1, column: 7282, index: 7282 },
+  pos: 7282,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/ff121e97eda2578f_marketing.CjR0WsQO.js -o results/antigravity.google/webcrack_out/ff121e97eda2578f_marketing.CjR0WsQO
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:7017)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 7017, index: 7017 },
+  pos: 7017,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/592a54645af97d9c_docs.CRqlDqKm.js -o results/antigravity.google/webcrack_out/592a54645af97d9c_docs.CRqlDqKm
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/c6fea5dc68ddffc0_ui.fCpxXdSg.js -o results/antigravity.google/webcrack_out/c6fea5dc68ddffc0_ui.fCpxXdSg
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:4351)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 4351, index: 4351 },
+  pos: 4351,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/bcac2aa76eec3a92_blog.BWEWdNjW.js -o results/antigravity.google/webcrack_out/bcac2aa76eec3a92_blog.BWEWdNjW
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:15732)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 15732, index: 15732 },
+  pos: 15732,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/92308cf1636c50f4_docs.D69LugDR.js -o results/antigravity.google/webcrack_out/92308cf1636c50f4_docs.D69LugDR
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/fdb95a460ca46ecb_docs.BVY9YLP3.js -o results/antigravity.google/webcrack_out/fdb95a460ca46ecb_docs.BVY9YLP3
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/f40273bd6a580402_ui.DZWrlvxI.js -o results/antigravity.google/webcrack_out/f40273bd6a580402_ui.DZWrlvxI
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:4120)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 4120, index: 4120 },
+  pos: 4120,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/antigravity.google/chunks_unique/817bbe3b9b9bd74b_docs.BnqIWk4t.js -o results/antigravity.google/webcrack_out/817bbe3b9b9bd74b_docs.BnqIWk4t
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:18)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 18, index: 18 },
+  pos: 18,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
