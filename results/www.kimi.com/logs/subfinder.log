@@ -1,0 +1,2 @@
+$ subfinder -d kimi.com -silent -max-time 1 -timeout 5 -o results/www.kimi.com/subfinder.txt
+exit=0
