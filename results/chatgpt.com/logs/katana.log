@@ -1,0 +1,2 @@
+$ katana -u https://chatgpt.com/,https://ab.chatgpt.com/,https://ads.chatgpt.com/,https://amb-staging.chatgpt.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/chatgpt.com/katana_urls.txt
+TIMEOUT after 90s

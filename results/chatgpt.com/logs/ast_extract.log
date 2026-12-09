@@ -1,0 +1,6 @@
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/chatgpt.com/chunks_unique results/chatgpt.com/ast_findings.json --max-bytes 4194304
+exit=0
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/chatgpt.com/chunks_unique results/chatgpt.com/ast_findings.json --max-bytes 4194304
+exit=0
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/chatgpt.com/chunks_unique results/chatgpt.com/ast_findings.json --max-bytes 4194304
+exit=0
