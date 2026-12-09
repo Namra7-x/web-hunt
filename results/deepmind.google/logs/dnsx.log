@@ -1,0 +1,2 @@
+$ dnsx -l results/deepmind.google/subdomains_all.txt -silent -a -json -o results/deepmind.google/dnsx.jsonl
+exit=0

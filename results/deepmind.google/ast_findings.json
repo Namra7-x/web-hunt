@@ -1,0 +1,18 @@
+{
+  "files_parsed": 4,
+  "files_failed": 6,
+  "chunk_refs": [],
+  "sourcemap_urls": [],
+  "inline_sourcemaps": 0,
+  "routes": [],
+  "data_urls": [],
+  "flag_sdks": [],
+  "env_maps": [],
+  "structural_maps": [],
+  "switch_maps": [],
+  "template_urls": [],
+  "peer_arrays": [],
+  "api_calls": [],
+  "proxy_hosts": [],
+  "resolved_env_urls": []
+}

@@ -1,0 +1,93 @@
+{
+  "target": "https://deepmind.google/",
+  "host": "deepmind.google",
+  "generated_at": "2026-12-09T15:52:48Z",
+  "duration_seconds": 31.8,
+  "summary": {
+    "tier1_live_feeds": 3,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 2,
+    "chunks_downloaded": 10,
+    "inline_chunks": 9,
+    "top_chunks": 0,
+    "agent_context_bytes": 1373,
+    "cloudflare_challenged": false
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          "Vl1cyV8+xL9FiHUmwgBrSrPoZxhzwm6ktlA8bqU+Hkxb0gkm66/OsHB9Gl4rb9vJNXfgsRdjO6fS3Rmz/QwSX41ZAg==",
+          43200,
+          100
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=3>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://www.youtube.com/youtubei/v1/log_event?alt=json",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "responseContext": {}
+        },
+        "inside_summary": {
+          "top_keys": [
+            "responseContext"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": []
+  }
+}
