@@ -62,3 +62,17 @@
    - Full `200 OK` JSON payloads (compact), all PostHog/StatSig/`staging` flags, all genuine `401`/`405` auth-gated routes, all `env_maps` + template substitutions, all AST model/flag arrays & `switch_maps`, live subdomains, and chunk-to-finding mappings.
 3. **`top_chunks/` (compact raw JS subset):**
    - Save the top ~15–20 chunks with the highest model/flag/API hit density into `results/<host>/top_chunks/` (under workflow limits) so an AI agent can read raw JS context directly without needing the full 700-chunk dump.
+
+---
+
+## 4. v4 Deep-Dig Addendum (implemented — owner-directed)
+
+> **Date:** 2026-12-09 · **Constraints:** GitHub-Actions-only execution; workflow inputs stay operator-dynamic (`urls_file`/`urls_inline`, `max_parallel`, `time_budget_minutes` — defaults unchanged: 10 parallel / 20 min); **no Wayback, no diff engine**; no-fail/no-skip/no-miss robustness (optional tools degrade, checkpoints always save, per-URL push retries).
+
+- **Stage 1:** HAR-lite response-body capture + service-worker harvest in Patchright *and* Camoufox capture scripts; **Katana** shallow headless crawl (`-d 2 -jc -jsl -kf all`, apex scope, 90 s cap) seeded with target + live subdomains.
+- **Stage 2:** chunk-graph **BFS loop (4 hops)** — download → extract URLs inside chunks → fetch them (raw-saved) → repeat; provenance per fetch in `chunk_manifest.jsonl`. **Source-map unpacking** (confirmed maps + inline base64 maps → originals copied into chunk set, final AST re-run). **webcrack** pass on top-30 clue-scored chunks. **TruffleHog** offline filesystem scan (redacted, capped).
+- **Stage 3:** **httpx** bulk status pass (optional) before replay/probe; 200 JSON/manifest bodies raw-saved with provenance.
+- **Stage 4:** `chunk_manifest.jsonl` always written; deep-dig counts in `leaks.json`/`LEAKS.md`/`context.json` (katana URLs, unpacked sources, webcrack outputs, trufflehog findings, httpx live).
+- **Workflow:** cache `hunt-tools-v7` (+ Katana cache dir); git push excludes `chunks_unique/`, `raw_responses/`, `sourcemaps_unpacked/`, `webcrack_out/`; artifact keeps the full raw pack for agents.
+- **Pinned tools:** subfinder v2.17.0 · dnsx v1.3.1 · katana v1.9.0 · httpx v1.13.1 · trufflehog v3.100.1 · webcrack 2.16.0. Core-required stays Python/Node/Chromium only.
+- **Verified locally:** `py_compile`, `bash -n`, sourcemap unit tests, localhost BFS smoke (chunk→linked chunk+data hops, inline-map unpack, graceful degradation with all optional tools absent).

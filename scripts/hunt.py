@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """
-Web-Hunt v3 — 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
+Web-Hunt v4 — Deep-Dig 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
 
 Stage 1: Stealth Fetch (curl_cffi) + Next.js RSC Hydration + inline <script> capture +
-         Patchright CDP -> Camoufox/Scrapling fallback on Cloudflare/low chunks + Fast Subdomains (crt.sh + capped subfinder)
-Stage 2: Full SPA Chunk Graph + Concurrent Downloader + Node acorn AST Decompiler
-         (template literals, env-hash resolution, peer arrays, api_calls, proxy hosts) + Sourcemap Check
+         Patchright CDP (HAR-lite bodies + service-worker harvest) -> Camoufox/Scrapling fallback
+         on Cloudflare/low chunks + Katana shallow JS crawl + Fast Subdomains (crt.sh + capped subfinder)
+Stage 2: Chunk Graph BFS (chunk -> URLs inside -> fetch -> new chunks, 4 hops, provenance manifest)
+         + Node acorn AST Decompiler (template literals, env-hash resolution, peer arrays, api_calls,
+         proxy hosts) + Sourcemap Unpack (original sources) + webcrack Unpack/Deobfuscate (top chunks)
+         + TruffleHog offline secret scan + httpx bulk verification (Stage 3 entry)
 Stage 3: Active Smart Prober (Flag SDK Replay incl. custom proxy hosts, apex-aware host swaps,
-         zero-slop gate, static GET routes, subdomains)
-Stage 4: Inside-Out Ranker -> LEAKS.md (JSON-summarized) + leaks.json + agent_context.json + top_chunks/ + REPORT.md + context.json
+         zero-slop gate, static GET routes with raw-body saving, subdomains)
+Stage 4: Inside-Out Ranker -> LEAKS.md (JSON-summarized) + leaks.json + agent_context.json + top_chunks/
+         + chunk_manifest.jsonl (provenance graph) + raw_responses/ (artifact pack) + REPORT.md + context.json
+
+Rules: GitHub-Actions-first, every optional tool degrades instead of failing, checkpoint save
+after every stage, no Wayback, no diff engine.
 """
 from __future__ import annotations
 
@@ -64,9 +71,13 @@ class HuntV2Runner:
         self.target_dir = out_root / self.exact_host
         self.logs_dir = self.target_dir / "logs"
         self.chunks_dir = self.target_dir / "chunks_unique"
+        self.raw_dir = self.target_dir / "raw_responses"
+        self.maps_dir = self.target_dir / "sourcemaps_unpacked"
         self.target_dir.mkdir(parents=True, exist_ok=True)
         self.logs_dir.mkdir(parents=True, exist_ok=True)
         self.chunks_dir.mkdir(parents=True, exist_ok=True)
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+        self.maps_dir.mkdir(parents=True, exist_ok=True)
 
         self.settings = settings
         budget_sec = int(budget_min * 60) if budget_min else int(settings.get("target_budget_seconds", 210))
@@ -89,6 +100,12 @@ class HuntV2Runner:
         self.inline_files: list[Path] = []
         self._inline_by_digest: dict[str, Path] = {}
         self._top_chunks_cache: tuple[Any, list[dict[str, Any]]] | None = None
+        self.manifest: list[dict[str, Any]] = []
+        self.katana_urls: list[str] = []
+        self.trufflehog_findings: list[dict[str, Any]] = []
+        self.httpx_live: list[dict[str, Any]] = []
+        self.unpacked_count: int = 0
+        self.webcrack_count: int = 0
 
     def enabled(self, key: str) -> bool:
         return bool(self.settings.get(key, True))
@@ -186,6 +203,52 @@ class HuntV2Runner:
         self.inline_files.append(dst)
         return dst
 
+    def _save_raw(self, url: str, status: int, body: bytes, parent: str, hop: int, content_type: str = "") -> Path | None:
+        """Save a fetched body under raw_responses/ with a provenance manifest entry."""
+        if not body:
+            return None
+        cap = max(1024, int(self.settings.get("raw_response_max_bytes", 1048576)))
+        data = bytes(body[:cap])
+        digest = hu.sha256_bytes(data)
+        name_part = Path(urlparse(url).path).name or "response"
+        if not re.search(r'\.[A-Za-z0-9]{2,5}$', name_part):
+            name_part += ".txt"
+        dst = self.raw_dir / f"{digest[:12]}_{hu.safe_filename(name_part)}"
+        try:
+            if not dst.exists():
+                dst.write_bytes(data)
+        except OSError:
+            return None
+        with self._lock:
+            self.manifest.append({
+                "url": url, "parent": parent, "hop": hop, "status": int(status),
+                "content_type": content_type[:80], "bytes": len(data), "sha256": digest,
+                "file": f"raw_responses/{dst.name}",
+            })
+        return dst
+
+    def _follow_urls_from_texts(self, texts: list[str]) -> tuple[set[str], set[str]]:
+        """Extract fetchable chunk/data URLs from JS/JSON text (BFS expansion)."""
+        chunk_urls: set[str] = set()
+        data_urls: set[str] = set()
+        follow_re = re.compile(r'https?://[^\s"\'`<>\\]+|["\'`](/(?:[A-Za-z0-9._\-]+/)*[A-Za-z0-9._\-]+\.(?:js|mjs|cjs|json|map|txt|csv|xml|yml|yaml))["\'`]')
+        for text in texts:
+            for m in follow_re.finditer(text or ""):
+                raw = m.group(0).strip("\"'`")
+                is_abs = raw.startswith("http")
+                norm = hu.normalize_url(raw, self.base_url)
+                if not norm or hu.is_noise_url(norm):
+                    continue
+                low = norm.lower().split("?", 1)[0]
+                if low.endswith((".js", ".mjs", ".cjs", ".map")):
+                    if hu.is_first_party(norm, self.exact_host, self.scope_apex):
+                        chunk_urls.add(norm)
+                elif low.endswith((".json", ".txt", ".csv", ".xml", ".yml", ".yaml")):
+                    if is_abs and not hu.is_first_party(norm, self.exact_host, self.scope_apex):
+                        continue
+                    data_urls.add(norm)
+        return chunk_urls, data_urls
+
     def _ingest_browser_capture(self, data: dict[str, Any], source: str) -> None:
         if data.get("user_agent"):
             self.user_agent = str(data["user_agent"])
@@ -209,6 +272,35 @@ class HuntV2Runner:
         for b in data.get("inline_scripts") or []:
             if isinstance(b, str):
                 self._save_inline_script(b, source)
+        # HAR-lite bodies: save raw responses; JSON bodies join tier-1 feeds if new
+        seen_feed_urls = {str(x.get("url") or "") for x in self.cdp_json_hits}
+        for hit in data.get("bodies") or []:
+            u = str(hit.get("url") or "")
+            body_text = hit.get("body") if isinstance(hit.get("body"), str) else ""
+            if not u or not body_text:
+                continue
+            raw = body_text.encode("utf-8", "replace")
+            self._save_raw(u, int(hit.get("status_code") or 200), raw, source, 0, str(hit.get("content_type") or ""))
+            if u not in seen_feed_urls and ("json" in str(hit.get("content_type") or "") or body_text.lstrip()[:1] in ("{", "[")):
+                try:
+                    parsed = json.loads(body_text)
+                    self.cdp_json_hits.append({"url": u, "status_code": int(hit.get("status_code") or 200), "source": f"{source}_body", "sample": parsed})
+                    seen_feed_urls.add(u)
+                except Exception:  # noqa: BLE001
+                    pass
+        # Service workers: script text becomes inline chunks for AST
+        for sw in data.get("service_workers") or []:
+            if isinstance(sw, dict) and isinstance(sw.get("text"), str) and sw.get("text"):
+                saved = self._save_inline_script(str(sw["text"]), "sw")
+                if saved is not None:
+                    with self._lock:
+                        self.manifest.append({
+                            "url": str(sw.get("script_url") or ""), "parent": source, "hop": 0,
+                            "status": 200, "content_type": "service-worker",
+                            "bytes": len(str(sw["text"]).encode("utf-8", "replace")),
+                            "sha256": hu.sha256_bytes(str(sw["text"]).encode("utf-8", "replace")),
+                            "file": f"chunks_unique/{saved.name}", "scope": str(sw.get("scope") or "")[:200],
+                        })
 
     # ------------------------------------------------------------------
     # STAGE 1: Stealth Fetch + RSC Hydration + CDP Interceptor + Fast Subdomains
@@ -304,6 +396,8 @@ import json, sys, time
 from urllib.parse import urlparse
 
 target, wait_sec, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+body_cap = int(sys.argv[4]) if len(sys.argv) > 4 else 262144
+max_bodies = int(sys.argv[5]) if len(sys.argv) > 5 else 120
 try:
     from patchright.sync_api import sync_playwright
 except Exception:
@@ -320,6 +414,9 @@ cookies_dict = {}
 ua_str = ""
 inline_scripts = []
 cf_challenged = False
+bodies = []
+seen_body = set()
+service_workers = []
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"])
@@ -347,6 +444,14 @@ with sync_playwright() as p:
                         except Exception:
                             sample = None
                     xhr_hits.append({"url": u, "method": resp.request.method, "status_code": resp.status, "content_type": ct, "sample": sample})
+                if req_type in ("xhr", "fetch") and resp.status < 500 and u not in seen_body and len(bodies) < max_bodies:
+                    seen_body.add(u)
+                    try:
+                        b = resp.body()
+                        if b:
+                            bodies.append({"url": u, "status_code": resp.status, "content_type": ct, "body": b[:body_cap].decode("utf-8", "replace")})
+                    except Exception:
+                        pass
         except Exception:
             pass
 
@@ -376,6 +481,19 @@ with sync_playwright() as p:
             inline_scripts = page.evaluate("() => Array.from(document.querySelectorAll('script:not([src])')).map(s => s.textContent || '').filter(t => t.trim().length >= 20).slice(0, 40)") or []
         except Exception:
             inline_scripts = []
+        try:
+            sws = page.evaluate("async () => { const regs = await navigator.serviceWorker.getRegistrations(); const out = []; for (const r of regs) { const w = r.active || r.waiting || r.installing; if (w) out.push({script_url: w.scriptURL, scope: r.scope}); } return out.slice(0, 5); }") or []
+        except Exception:
+            sws = []
+        for sw in sws:
+            sw_text = ""
+            try:
+                resp2 = context.request.get(str(sw.get("script_url") or ""))
+                if resp2.ok:
+                    sw_text = resp2.text()[:1048576]
+            except Exception:
+                pass
+            service_workers.append({"script_url": str(sw.get("script_url") or ""), "scope": str(sw.get("scope") or ""), "text": sw_text})
         for ck in context.cookies():
             cookies_dict[ck["name"]] = ck["value"]
     except Exception as exc:
@@ -384,10 +502,14 @@ with sync_playwright() as p:
         browser.close()
 
 with open(out_path, "w", encoding="utf-8") as fh:
-    json.dump({"scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged}, fh)
+    json.dump({"scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged, "bodies": bodies, "service_workers": service_workers}, fh)
 '''
         rc, _ = hu.run_cmd(
-            [sys.executable, "-c", cdp_script, self.base_url, str(wait_sec), str(out_json)],
+            [
+                sys.executable, "-c", cdp_script, self.base_url, str(wait_sec), str(out_json),
+                str(int(self.settings.get("capture_body_cap_bytes", 262144))),
+                str(int(self.settings.get("capture_max_bodies", 120))),
+            ],
             self.logs_dir / "cdp.log",
             timeout=cap,
             stop_event=self.timer.stop_event,
@@ -419,6 +541,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
 import json, re, sys
 
 target, wait_sec, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+body_cap = int(sys.argv[4]) if len(sys.argv) > 4 else 262144
+max_bodies = int(sys.argv[5]) if len(sys.argv) > 5 else 120
 scripts = set()
 inline_scripts = []
 xhr_hits = []
@@ -426,6 +550,9 @@ seen_xhr = set()
 cookies_dict = {}
 ua_str = ""
 cf_challenged = False
+bodies = []
+seen_body = set()
+service_workers = []
 mode = "camoufox"
 
 def harvest_html(html):
@@ -484,6 +611,14 @@ else:
                             except Exception:
                                 sample = None
                         xhr_hits.append({"url": u, "method": resp.request.method, "status_code": resp.status, "content_type": ct, "sample": sample})
+                if req_type in ("xhr", "fetch") and resp.status < 500 and u not in seen_body and len(bodies) < max_bodies:
+                    seen_body.add(u)
+                    try:
+                        b = resp.body()
+                        if b:
+                            bodies.append({"url": u, "status_code": resp.status, "content_type": ct, "body": b[:body_cap].decode("utf-8", "replace")})
+                    except Exception:
+                        pass
             except Exception:
                 pass
         page.on("response", on_response)
@@ -503,6 +638,19 @@ else:
             except Exception:
                 inline_scripts = []
             try:
+                sws = page.evaluate("async () => { const regs = await navigator.serviceWorker.getRegistrations(); const out = []; for (const r of regs) { const w = r.active || r.waiting || r.installing; if (w) out.push({script_url: w.scriptURL, scope: r.scope}); } return out.slice(0, 5); }") or []
+            except Exception:
+                sws = []
+            for sw in sws:
+                sw_text = ""
+                try:
+                    resp2 = page.context.request.get(str(sw.get("script_url") or ""))
+                    if resp2.ok:
+                        sw_text = resp2.text()[:1048576]
+                except Exception:
+                    pass
+                service_workers.append({"script_url": str(sw.get("script_url") or ""), "scope": str(sw.get("scope") or ""), "text": sw_text})
+            try:
                 for ctx in browser.contexts:
                     for ck in ctx.cookies():
                         cookies_dict[ck["name"]] = ck["value"]
@@ -512,10 +660,14 @@ else:
             print(f"camoufox nav error: {exc}", file=sys.stderr)
 
 with open(out_path, "w", encoding="utf-8") as fh:
-    json.dump({"mode": mode, "scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged}, fh)
+    json.dump({"mode": mode, "scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged, "bodies": bodies, "service_workers": service_workers}, fh)
 '''
         rc, _ = hu.run_cmd(
-            [sys.executable, "-c", cf_script, self.base_url, str(int(self.settings.get("cdp_wait_seconds", 10))), str(out_json)],
+            [
+                sys.executable, "-c", cf_script, self.base_url, str(int(self.settings.get("cdp_wait_seconds", 10))), str(out_json),
+                str(int(self.settings.get("capture_body_cap_bytes", 262144))),
+                str(int(self.settings.get("capture_max_bodies", 120))),
+            ],
             self.logs_dir / "camoufox.log",
             timeout=cap,
             stop_event=self.timer.stop_event,
@@ -531,6 +683,46 @@ with open(out_path, "w", encoding="utf-8") as fh:
             except Exception:  # noqa: BLE001
                 pass
         self.record_status("stage1_camoufox", rc, time.monotonic() - t0, f"mode={mode_str} scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
+
+    def _stage1_katana(self, deadline: float) -> None:
+        """Shallow headless crawl (depth-capped) to discover linked routes/chunks beyond the shell."""
+        if not self.enabled("enable_katana") or not hu.which("katana") or self.timer.stopped():
+            self.record_status("stage1_katana", 0, 0.0, "disabled" if not self.enabled("enable_katana") else "katana missing")
+            return
+        t0 = time.monotonic()
+        if deadline - time.monotonic() < 10:
+            self.record_status("stage1_katana", 0, 0.0, "skipped: no stage1 time left")
+            return
+        out_txt = self.target_dir / "katana_urls.txt"
+        depth = max(1, min(4, int(self.settings.get("katana_depth", 2))))
+        seeds = [self.base_url]
+        for sub in self.live_subdomains[:3]:
+            seeds.append(f"https://{sub}/")
+        rc, _ = hu.run_cmd(
+            [
+                "katana", "-u", ",".join(seeds), "-headless", "-d", str(depth),
+                "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
+                "-fs", "rdn", "-o", str(out_txt),
+            ],
+            self.logs_dir / "katana.log",
+            timeout=self.timer.cap(self.settings.get("katana_timeout", 90), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1800,
+        )
+        found = 0
+        if out_txt.is_file():
+            seen_urls: set[str] = set()
+            for line in out_txt.read_text(encoding="utf-8", errors="replace").splitlines()[:3000]:
+                u = line.strip()
+                if not u or u in seen_urls:
+                    continue
+                seen_urls.add(u)
+                self.katana_urls.append(u)
+                self._add_chunk_url(u)
+                self._add_route(u)
+                found += 1
+        self.record_status("stage1_katana", rc, time.monotonic() - t0, f"urls={found} chunks={len(self.chunk_urls)}")
 
     def _stage1_subdomains(self, deadline: float) -> None:
         if not self.enabled("enable_subdomains") or self.timer.stopped():
@@ -648,7 +840,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     pass
         return results
 
-    def _download_chunks_batch(self, urls: list[str], seen_hashes: dict[str, Path], downloaded: set[str], deadline: float) -> int:
+    def _download_chunks_batch(
+        self, urls: list[str], seen_hashes: dict[str, Path], downloaded: set[str], deadline: float,
+        parent: str = "seed", hop: int = 0,
+    ) -> int:
         if not urls or self.timer.stopped():
             return 0
         rows: list[tuple[str, int, bytes]] = []
@@ -682,7 +877,219 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 dst.write_bytes(body)
                 seen_hashes[digest] = dst
                 saved += 1
+                with self._lock:
+                    self.manifest.append({
+                        "url": u, "parent": parent, "hop": hop, "status": int(sc),
+                        "content_type": "", "bytes": len(body), "sha256": digest,
+                        "file": f"chunks_unique/{dst.name}",
+                    })
         return saved
+
+    def _fetch_followup_urls(self, urls: list[str], deadline: float, hop: int) -> dict[str, str]:
+        """Fetch discovered data/URL targets (raw-saved); return url->text for small text bodies."""
+        texts: dict[str, str] = {}
+        todo = [u for u in sorted(set(urls)) if not hu.is_noise_url(u)][:150]
+        if not todo or self.timer.stopped():
+            return texts
+        pool = ThreadPoolExecutor(max_workers=min(12, len(todo)))
+        try:
+            futs = [pool.submit(lambda u: (u, *self._http_req(u, timeout=6)), u) for u in todo]
+            for fut in as_completed(futs, timeout=max(1.0, deadline - time.monotonic())):
+                if time.monotonic() >= deadline or self.timer.stopped():
+                    break
+                try:
+                    u, sc, hdrs, body = fut.result()
+                except Exception:  # noqa: BLE001
+                    continue
+                if sc != 200 or not body:
+                    continue
+                ct = str(hdrs.get("Content-Type") or hdrs.get("content-type") or "").lower()
+                self._save_raw(u, sc, body, f"followup-hop{hop}", hop, ct)
+                if len(body) <= 512 * 1024 and ("json" in ct or "text" in ct or "xml" in ct or body.lstrip()[:1] in (b"{", b"[", b"<")):
+                    texts[u] = body.decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            pass
+        finally:
+            try:
+                pool.shutdown(wait=False, cancel_futures=True)
+            except TypeError:
+                pool.shutdown(wait=False)
+        return texts
+
+    def _stage2_unpack_sourcemaps(self, public_maps: list[str], deadline: float) -> int:
+        """Download confirmed maps + inline maps; unpack originals into chunks_dir for AST. Returns files added."""
+        if not self.enabled("enable_sourcemap_unpack"):
+            return 0
+        added = 0
+        seen_hashes_local: set[str] = set()
+        out_root = self.maps_dir
+
+        def ingest_map(map_obj: dict[str, Any], tag: str) -> int:
+            nonlocal added
+            try:
+                written = hu.unpack_sourcemap_payload(
+                    map_obj, out_root / tag,
+                    max_files=int(self.settings.get("sourcemap_unpack_max_files", 200)),
+                )
+            except Exception:  # noqa: BLE001
+                return 0
+            n = 0
+            for src in written:
+                if added >= 300:
+                    break
+                try:
+                    blob = src.read_bytes()
+                except OSError:
+                    continue
+                digest = hu.sha256_bytes(blob)
+                if digest in seen_hashes_local:
+                    continue
+                seen_hashes_local.add(digest)
+                dst = self.chunks_dir / f"sm_{digest[:10]}_{hu.safe_filename(src.name)}"
+                try:
+                    dst.write_bytes(blob)
+                except OSError:
+                    continue
+                n += 1
+                added += 1
+                with self._lock:
+                    self.manifest.append({
+                        "url": f"sourcemap:{tag}/{src.name}", "parent": "sourcemap_unpack", "hop": 0,
+                        "status": 200, "content_type": "application/json", "bytes": len(blob),
+                        "sha256": digest, "file": f"chunks_unique/{dst.name}",
+                    })
+            return n
+
+        for mu in public_maps[:20]:
+            if time.monotonic() >= deadline or self.timer.stopped():
+                break
+            sc, _h, body = self._http_req(mu, timeout=8)
+            if sc != 200 or not body:
+                continue
+            try:
+                map_obj = json.loads(body.decode("utf-8", "replace"))
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(map_obj, dict):
+                ingest_map(map_obj, hu.sha256_bytes(mu.encode("utf-8", "replace"))[:10])
+
+        # Inline base64 maps inside downloaded chunks
+        scanned = 0
+        for p in sorted(self.chunks_dir.glob("*.js")):
+            if scanned >= 250 or time.monotonic() >= deadline or self.timer.stopped():
+                break
+            scanned += 1
+            try:
+                text = p.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if "sourceMappingURL=data:" not in text:
+                continue
+            for map_obj in hu.extract_inline_sourcemaps(text):
+                ingest_map(map_obj, hu.sha256_bytes(p.name.encode("utf-8", "replace"))[:10])
+
+        self.unpacked_count = added
+        return added
+
+    def _stage2_webcrack(self, deadline: float) -> int:
+        """Unminify/unpack highest-density chunks with webcrack (optional; degrades to skip)."""
+        if not self.enabled("enable_webcrack"):
+            self.record_status("stage2_webcrack", 0, 0.0, "disabled")
+            return 0
+        bin_path = hu.which("webcrack") or str(Path.home() / "tools" / "node" / "node_modules" / ".bin" / "webcrack")
+        if not Path(bin_path).is_file() and not hu.which("webcrack"):
+            self.record_status("stage2_webcrack", 0, 0.0, "webcrack missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        scored: list[tuple[int, str, Path]] = []
+        for p in sorted(self.chunks_dir.glob("*.js")):
+            try:
+                head = p.read_bytes()[:512 * 1024]
+            except OSError:
+                continue
+            score = len(CHUNK_CLUE_RE.findall(head))
+            if score > 0:
+                scored.append((score, p.name, p))
+        scored.sort(key=lambda t: (-t[0], t[1]))
+        top_n = max(1, int(self.settings.get("webcrack_top_files", 30)))
+        per_file_to = max(5, int(self.settings.get("webcrack_per_file_timeout", 25)))
+        added = 0
+        seen_digests: set[str] = set()
+        for _score, _name, src in scored[:top_n]:
+            if time.monotonic() >= deadline or self.timer.stopped() or added >= 100:
+                break
+            out_dir = self.target_dir / "webcrack_out" / src.stem
+            rc, _ = hu.run_cmd(
+                [bin_path, str(src), "-o", str(out_dir)],
+                self.logs_dir / "webcrack.log",
+                timeout=min(per_file_to, max(5, int(deadline - time.monotonic()))),
+                stop_event=self.timer.stop_event,
+                read_stdout=False,
+                max_rss_mb=1500,
+            )
+            if rc != 0 or not out_dir.is_dir():
+                continue
+            for op in sorted(out_dir.rglob("*.js"))[:10]:
+                if added >= 100:
+                    break
+                try:
+                    blob = op.read_bytes()
+                except OSError:
+                    continue
+                digest = hu.sha256_bytes(blob)
+                if digest in seen_digests:
+                    continue
+                seen_digests.add(digest)
+                dst = self.chunks_dir / f"wc_{digest[:10]}_{hu.safe_filename(op.name)}"
+                try:
+                    dst.write_bytes(blob)
+                except OSError:
+                    continue
+                added += 1
+                with self._lock:
+                    self.manifest.append({
+                        "url": f"webcrack:{src.name}/{op.name}", "parent": "webcrack", "hop": 0,
+                        "status": 200, "content_type": "text/javascript", "bytes": len(blob),
+                        "sha256": digest, "file": f"chunks_unique/{dst.name}",
+                    })
+        self.webcrack_count = added
+        self.record_status("stage2_webcrack", 0, time.monotonic() - t0, f"outputs={added}")
+        return added
+
+    def _stage2_trufflehog(self, deadline: float) -> int:
+        """Offline secret scan over local chunks only (redacted output; never validates keys)."""
+        if not self.enabled("enable_trufflehog") or not hu.which("trufflehog"):
+            self.record_status("stage2_trufflehog", 0, 0.0, "disabled" if not self.enabled("enable_trufflehog") else "trufflehog missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        rc, out_text = hu.run_cmd(
+            ["trufflehog", "filesystem", str(self.chunks_dir), "--no-update", "--json"],
+            self.logs_dir / "trufflehog.log",
+            timeout=self.timer.cap(self.settings.get("trufflehog_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=True,
+            max_rss_mb=1800,
+        )
+        findings: list[dict[str, Any]] = []
+        for line in (out_text or "").splitlines():
+            s = line.strip()
+            if not s.startswith("{"):
+                continue
+            try:
+                obj = json.loads(s)
+            except Exception:  # noqa: BLE001
+                continue
+            raw = str(obj.get("Raw") or obj.get("raw") or "")
+            findings.append({
+                "detector": str(obj.get("DetectorName") or obj.get("Detector") or "unknown"),
+                "file": str((obj.get("SourceMetadata") or {}).get("Data", {}).get("Filesystem", {}).get("file", ""))[:200],
+                "redacted": hu.redact_secret(raw) if raw else "***",
+            })
+            if len(findings) >= 50:
+                break
+        self.trufflehog_findings = findings
+        self.record_status("stage2_trufflehog", rc, time.monotonic() - t0, f"findings={len(findings)}")
+        return len(findings)
 
     def _run_ast_extract(self, deadline: float) -> dict[str, Any]:
         ast_out = self.target_dir / "ast_findings.json"
@@ -726,22 +1133,59 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 pass
         downloaded: set[str] = set()
 
-        # Round 1: initial chunks from HTML + CDP
-        pending1 = sorted(self.chunk_urls)[:max_chunks]
-        self._download_chunks_batch(pending1, seen_hashes, downloaded, deadline)
+        # BFS chunk graph: download -> extract URLs inside -> follow them -> repeat (deep dig)
+        hops = max(1, min(6, int(self.settings.get("chunk_bfs_hops", 4))))
+        ast_data: dict[str, Any] = {}
+        seen_chunk_files: set[Path] = set()
+        for hop in range(hops + 1):
+            if self.timer.stopped() or time.monotonic() >= deadline:
+                break
+            pending = [u for u in sorted(self.chunk_urls) if u not in downloaded][:max(0, max_chunks - len(downloaded))]
+            added = self._download_chunks_batch(pending, seen_hashes, downloaded, deadline, parent=f"hop{hop}", hop=hop) if pending else 0
 
-        # AST Pass 1 to discover lazy-loaded chunk_refs
-        ast_data = self._run_ast_extract(deadline)
-        for ref in ast_data.get("chunk_refs") or []:
-            self._add_chunk_url(str(ref))
+            # Follow data URLs discovered so far (json/txt/csv manifests, APIs data files)
+            data_pending = [u for u in sorted(self.data_urls) if u not in downloaded][:150]
+            follow_texts: list[str] = []
+            if data_pending and hop < hops:
+                fetched = self._fetch_followup_urls(data_pending, deadline, hop)
+                downloaded.update(data_pending)
+                follow_texts.extend(fetched.values())
 
-        # Round 2: lazy-loaded chunks discovered by AST
-        if not self.timer.stopped() and time.monotonic() < deadline:
-            pending2 = [u for u in sorted(self.chunk_urls) if u not in downloaded][:max(0, max_chunks - len(downloaded))]
-            if pending2:
-                added = self._download_chunks_batch(pending2, seen_hashes, downloaded, deadline)
-                if added > 0 and not self.timer.stopped():
-                    ast_data = self._run_ast_extract(deadline)
+            # AST on the current chunk set to discover lazy chunk_refs / routes / data_urls
+            new_files = [p for p in sorted(self.chunks_dir.glob("*.js")) if p not in seen_chunk_files]
+            if added > 0 or new_files:
+                ast_data = self._run_ast_extract(deadline)
+                seen_chunk_files = set(self.chunks_dir.glob("*.js"))
+            for ref in ast_data.get("chunk_refs") or []:
+                self._add_chunk_url(str(ref))
+            for du in ast_data.get("data_urls") or []:
+                norm = hu.normalize_url(str(du), self.base_url)
+                if norm and not hu.is_noise_url(norm):
+                    self.data_urls.add(norm)
+            for tpl in ast_data.get("template_urls") or []:
+                if "${" in str(tpl):
+                    continue
+                norm = hu.normalize_url(str(tpl), self.base_url)
+                if norm and not hu.is_noise_url(norm):
+                    self.data_urls.add(norm)
+
+            # Regex follow-expansion over newly downloaded chunk texts + fetched data texts
+            fresh_texts: list[str] = []
+            for p in new_files:
+                try:
+                    fresh_texts.append(p.read_text(encoding="utf-8", errors="replace"))
+                except OSError:
+                    pass
+            fresh_texts.extend(follow_texts)
+            new_chunks, new_data = self._follow_urls_from_texts(fresh_texts)
+            for u in new_chunks:
+                self._add_chunk_url(u)
+            self.data_urls.update(new_data)
+
+            next_pending = [u for u in self.chunk_urls if u not in downloaded]
+            next_data = [u for u in self.data_urls if u not in downloaded]
+            if hop >= hops or (not next_pending and not next_data):
+                break
 
         for r in ast_data.get("routes") or []:
             self._add_route(str(r))
@@ -772,8 +1216,28 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 if time.monotonic() >= deadline or self.timer.stopped():
                     break
                 sc, _h, body = self._http_req(mu, timeout=4)
-                if sc == 200 and body and b'"mappings"' in body[:4096]:
+                is_real_map = False
+                if sc == 200 and body:
+                    try:
+                        _mo = json.loads(body.decode("utf-8", "replace"))
+                        is_real_map = isinstance(_mo, dict) and "sources" in _mo and "mappings" in _mo
+                    except Exception:  # noqa: BLE001
+                        is_real_map = b'"mappings"' in body[:8192]
+                if is_real_map:
                     public_maps.append(mu)
+
+        # Unpack original sources + deobfuscate top chunks, then re-run AST on the enriched set
+        unpacked_added = self._stage2_unpack_sourcemaps(public_maps, deadline)
+        webcrack_added = self._stage2_webcrack(deadline)
+        if (unpacked_added or webcrack_added) and not self.timer.stopped() and time.monotonic() < deadline:
+            ast_data = self._run_ast_extract(deadline)
+            for r in ast_data.get("routes") or []:
+                self._add_route(str(r))
+            for du in ast_data.get("data_urls") or []:
+                norm = hu.normalize_url(str(du), self.base_url)
+                if norm and not hu.is_noise_url(norm):
+                    self.data_urls.add(norm)
+        self._stage2_trufflehog(deadline)
 
         self.record_status("stage2_chunks", 0, time.monotonic() - t0, f"downloaded={len(seen_hashes)} public_maps={len(public_maps)}")
         return ast_data, public_maps
@@ -809,6 +1273,44 @@ with open(out_path, "w", encoding="utf-8") as fh:
             if abs(len(body) - sig["length"]) <= tol and (not sig["title"] or r_title == sig["title"]):
                 return True
         return False
+
+    def _stage3_httpx(self, deadline: float) -> None:
+        """Bulk live-status pass over discovered URLs (optional; own prober still fetches bodies)."""
+        if not self.enabled("enable_httpx") or not hu.which("httpx"):
+            self.record_status("stage3_httpx", 0, 0.0, "disabled" if not self.enabled("enable_httpx") else "httpx missing (optional)")
+            return
+        t0 = time.monotonic()
+        candidates = [
+            u for u in sorted(set(self.discovered_routes) | set(self.data_urls))
+            if not hu.is_noise_url(u) and hu.is_first_party(u, self.exact_host, self.scope_apex)
+        ][:800]
+        if not candidates:
+            self.record_status("stage3_httpx", 0, 0.0, "no candidates")
+            return
+        list_file = self.target_dir / "httpx_candidates.txt"
+        list_file.write_text("\n".join(candidates) + "\n", encoding="utf-8")
+        out_jsonl = self.target_dir / "httpx.jsonl"
+        rc, _ = hu.run_cmd(
+            [
+                "httpx", "-l", str(list_file), "-silent", "-status-code", "-content-length",
+                "-json", "-o", str(out_jsonl), "-timeout", "5", "-threads", "25", "-retries", "0",
+            ],
+            self.logs_dir / "httpx.log",
+            timeout=self.timer.cap(self.settings.get("httpx_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1500,
+        )
+        live: list[dict[str, Any]] = []
+        for row in hu.read_jsonl(out_jsonl):
+            try:
+                sc = int(row.get("status_code") or 0)
+            except Exception:  # noqa: BLE001
+                sc = 0
+            if sc in hu.STATUS_WIN and row.get("url"):
+                live.append({"url": str(row["url"]), "status_code": sc, "content_length": row.get("content_length")})
+        self.httpx_live = live
+        self.record_status("stage3_httpx", rc, time.monotonic() - t0, f"candidates={len(candidates)} live200={len(live)}")
 
     def _custom_proxy_endpoints(self, ast_data: dict[str, Any]) -> tuple[list[str], list[str]]:
         """First-party PostHog/StatSig proxy endpoints from AST proxy_hosts + CDP/JS routes."""
@@ -1008,6 +1510,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     if sc == 200 and body and not self._is_soft_404(u, sc, body, ct):
                         is_json_like = "json" in ct or body.lstrip()[:1] in (b"{", b"[")
                         is_manifest = any(u.lower().endswith(ext) for ext in (".json", ".yml", ".yaml", ".xml", ".txt"))
+                        if (is_json_like or is_manifest) and len(self.manifest) < 2500:
+                            self._save_raw(u, sc, body, "stage3_probe", 0, ct)
                         if is_json_like:
                             try:
                                 parsed = json.loads(body.decode("utf-8", "replace"))
@@ -1209,6 +1713,15 @@ with open(out_path, "w", encoding="utf-8") as fh:
         auth_gated_routes: list[dict[str, Any]],
         host_swap_hits: list[dict[str, Any]],
     ) -> None:
+        # Provenance graph (chunk -> URL -> chunk edges for agent deep-dives)
+        try:
+            (self.target_dir / "chunk_manifest.jsonl").write_text(
+                "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in self.manifest),
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
+
         # Deduplicate Tier 1 live JSON feeds
         tier1_feeds: list[dict[str, Any]] = []
         seen_t1: set[str] = set()
@@ -1256,6 +1769,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "resolved_env_urls": (ast_data.get("resolved_env_urls") or [])[:50],
             "auth_gated_routes": auth_gated_routes[:150],
             "interesting_subdomains": [s for s in self.live_subdomains if INTERESTING_SUB_RE.search(s)][:80],
+            "katana_urls": self.katana_urls[:100],
+            "sourcemaps_unpacked": self.unpacked_count,
+            "webcrack_outputs": self.webcrack_count,
+            "trufflehog_findings": self.trufflehog_findings[:50],
+            "httpx_live": self.httpx_live[:100],
         }
 
         leaks_payload = {
@@ -1276,6 +1794,12 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 "top_chunks": len(top_chunks),
                 "agent_context_bytes": agent_bytes,
                 "cloudflare_challenged": bool(self.cf_challenged),
+                "katana_urls": len(self.katana_urls),
+                "sourcemaps_unpacked": self.unpacked_count,
+                "webcrack_outputs": self.webcrack_count,
+                "trufflehog_findings": len(self.trufflehog_findings),
+                "httpx_live": len(self.httpx_live),
+                "manifest_entries": len(self.manifest),
             },
             "tier1_elite": tier1,
             "tier2_high": tier2,
@@ -1369,6 +1893,23 @@ with open(out_path, "w", encoding="utf-8") as fh:
             for pm in public_maps[:20]:
                 lines.append(f"- `{pm}`")
 
+        deep_lines: list[str] = []
+        if self.katana_urls:
+            deep_lines.append(f"- Katana crawl candidates: `{len(self.katana_urls)}` URLs (`katana_urls.txt`)")
+        if self.unpacked_count:
+            deep_lines.append(f"- Sourcemap-unpacked original sources: `{self.unpacked_count}` files (`sourcemaps_unpacked/`, copied into chunks for AST)")
+        if self.webcrack_count:
+            deep_lines.append(f"- webcrack unpacked/deobfuscated outputs: `{self.webcrack_count}` files (in chunks as `wc_*.js`)")
+        if self.trufflehog_findings:
+            detectors = ", ".join(sorted({str(f.get('detector')) for f in self.trufflehog_findings}))
+            deep_lines.append(f"- TruffleHog offline scan ({len(self.trufflehog_findings)} findings, redacted; detectors: {detectors})")
+        if self.httpx_live:
+            deep_lines.append(f"- httpx live-200 verified: `{len(self.httpx_live)}` URLs (`httpx.jsonl`)")
+        if self.manifest:
+            deep_lines.append(f"- Provenance/raw graph: `{len(self.manifest)}` entries (`chunk_manifest.jsonl`, `raw_responses/` in artifact)")
+        if deep_lines:
+            lines += ["", "### Deep-Dig Tool Outputs", ""] + deep_lines
+
         if tier2["structural_ast_maps"]:
             lines += ["", "### Structural AST Model/Codename Maps", ""]
             for sm in tier2["structural_ast_maps"][:25]:
@@ -1409,6 +1950,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "peer_arrays": len(ast_data.get("peer_arrays") or []),
             "api_calls": len(ast_data.get("api_calls") or []),
             "top_chunks": len(top_chunks),
+            "katana_urls": len(self.katana_urls),
+            "unpacked_sources": self.unpacked_count,
+            "webcrack_outputs": self.webcrack_count,
+            "trufflehog_findings": len(self.trufflehog_findings),
             "nuclei": 0,
             "duration_seconds": round(total_duration, 1),
         }
@@ -1469,6 +2014,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 if (len(self.chunk_urls) < min_chunks or self.cf_challenged) and time.monotonic() < s1_dl and not self.timer.stopped():
                     hu.log(f"STAGE 1 fallback (Camoufox) chunks={len(self.chunk_urls)} cf={self.cf_challenged}")
                     self._stage1_camoufox(s1_dl)
+                if time.monotonic() < s1_dl and not self.timer.stopped():
+                    self._stage1_katana(s1_dl)
                 stage_timings["Stage 1 (CDP + RSC)"] = time.monotonic() - s1_t0
                 self._write_outputs(self.timer.elapsed(), stage_timings, ast_data, public_maps, flag_replays, live_json_hits, auth_gated_routes, host_swap_hits)
 
@@ -1487,6 +2034,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 s3_dl = self.timer.wave_deadline(self.settings.get("stage3_budget_seconds", 480))
                 hu.log(f"STAGE 3 (Active Smart Prober) on {len(self.discovered_routes)} routes")
                 self._detect_soft_404()
+                self._stage3_httpx(s3_dl)
                 flag_replays = self._stage3_replay_flag_sdks(ast_data, s3_dl)
                 live_json_hits, auth_gated_routes, host_swap_hits = self._stage3_probe_swaps_and_routes(s3_dl)
                 stage_timings["Stage 3 (Active Prober)"] = time.monotonic() - s3_t0
