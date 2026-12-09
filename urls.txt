@@ -1,6 +1,7 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://claude.ai/
-https://chatgpt.com/
-https://higgsfield.ai/
-https://antigravity.google/
-https://openai.com/
+https://www.perplexity.ai/
+https://devin.ai/
+https://www.anthropic.com/
+https://fal.ai/
+https://artificialanalysis.ai/
+https://arena.ai/
