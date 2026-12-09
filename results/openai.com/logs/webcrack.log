@@ -1,0 +1,457 @@
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/e8b21d98b811eae4_22ymd4y1mmnqs.js -o results/openai.com/webcrack_out/e8b21d98b811eae4_22ymd4y1mmnqs
+exit=0
+2026-12-09T17:31:08.213Z webcrack:transforms prepare: started
+2026-12-09T17:31:08.248Z webcrack:transforms prepare: finished with 155 changes
+2026-12-09T17:31:08.248Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:08.294Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:08.294Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:08.294Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:08.363Z webcrack:transforms transpile, unminify: finished with 4585 changes
+2026-12-09T17:31:08.363Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:08.371Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:08.372Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:08.389Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/9d193bc0e4c1eaee_40bxc0whtdu4p.js -o results/openai.com/webcrack_out/9d193bc0e4c1eaee_40bxc0whtdu4p
+exit=0
+2026-12-09T17:31:09.024Z webcrack:transforms prepare: started
+2026-12-09T17:31:09.176Z webcrack:transforms prepare: finished with 871 changes
+2026-12-09T17:31:09.176Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:09.324Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:09.324Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:09.324Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:09.553Z webcrack:transforms transpile, unminify: finished with 4046 changes
+2026-12-09T17:31:09.553Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:09.596Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:09.596Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:09.713Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+2026-12-09T17:31:09.897Z webcrack:unpack Bundle: webpack, modules: 11, entry id: 
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/903361cfe0ede01e_2kuc9br_3m5ww.js -o results/openai.com/webcrack_out/903361cfe0ede01e_2kuc9br_3m5ww
+exit=0
+2026-12-09T17:31:10.597Z webcrack:transforms prepare: started
+2026-12-09T17:31:10.630Z webcrack:transforms prepare: finished with 29 changes
+2026-12-09T17:31:10.630Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:10.677Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:10.678Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:10.678Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:10.706Z webcrack:transforms transpile, unminify: finished with 2296 changes
+2026-12-09T17:31:10.706Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:10.777Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 627 changes
+2026-12-09T17:31:10.777Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:10.790Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/0241f606e59bbf34_2llhqh2rh5a5_.js -o results/openai.com/webcrack_out/0241f606e59bbf34_2llhqh2rh5a5_
+exit=0
+2026-12-09T17:31:11.452Z webcrack:transforms prepare: started
+2026-12-09T17:31:11.538Z webcrack:transforms prepare: finished with 542 changes
+2026-12-09T17:31:11.538Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:11.677Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:11.677Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:11.677Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:11.820Z webcrack:transforms transpile, unminify: finished with 6854 changes
+2026-12-09T17:31:11.820Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:11.928Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 348 changes
+2026-12-09T17:31:11.928Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:12.027Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/bcafc634949d06b8_2ch6z0tdlb6yx.js -o results/openai.com/webcrack_out/bcafc634949d06b8_2ch6z0tdlb6yx
+exit=0
+2026-12-09T17:31:12.660Z webcrack:transforms prepare: started
+2026-12-09T17:31:12.743Z webcrack:transforms prepare: finished with 526 changes
+2026-12-09T17:31:12.743Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:12.872Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:12.872Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:12.872Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:13.016Z webcrack:transforms transpile, unminify: finished with 6655 changes
+2026-12-09T17:31:13.016Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:13.125Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 326 changes
+2026-12-09T17:31:13.125Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:13.223Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/c7356902565dcc88_03yqg9qcbmn39.js -o results/openai.com/webcrack_out/c7356902565dcc88_03yqg9qcbmn39
+exit=0
+2026-12-09T17:31:13.872Z webcrack:transforms prepare: started
+2026-12-09T17:31:13.989Z webcrack:transforms prepare: finished with 892 changes
+2026-12-09T17:31:13.989Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:14.149Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:14.149Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:14.149Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:14.310Z webcrack:transforms transpile, unminify: finished with 3754 changes
+2026-12-09T17:31:14.310Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:14.418Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 2 changes
+2026-12-09T17:31:14.419Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:14.538Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/df4e6bd5101f0728_26noh0_kvsbjg.js -o results/openai.com/webcrack_out/df4e6bd5101f0728_26noh0_kvsbjg
+exit=0
+2026-12-09T17:31:15.006Z webcrack:transforms prepare: started
+2026-12-09T17:31:15.033Z webcrack:transforms prepare: finished with 70 changes
+2026-12-09T17:31:15.033Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:15.074Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:15.074Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:15.074Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:15.116Z webcrack:transforms transpile, unminify: finished with 1183 changes
+2026-12-09T17:31:15.116Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:15.174Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 122 changes
+2026-12-09T17:31:15.174Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:15.186Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/42a63fdbf8a5e8fe_2052r9ylb6eoa.js -o results/openai.com/webcrack_out/42a63fdbf8a5e8fe_2052r9ylb6eoa
+exit=0
+2026-12-09T17:31:15.852Z webcrack:transforms prepare: started
+2026-12-09T17:31:15.890Z webcrack:transforms prepare: finished with 69 changes
+2026-12-09T17:31:15.890Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:15.944Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:15.944Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:15.944Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:15.993Z webcrack:transforms transpile, unminify: finished with 3000 changes
+2026-12-09T17:31:15.993Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:16.000Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:16.001Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:16.019Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/inline_camoufox_4885b370d6.js -o results/openai.com/webcrack_out/inline_camoufox_4885b370d6
+exit=0
+2026-12-09T17:31:16.596Z webcrack:transforms prepare: started
+2026-12-09T17:31:16.598Z webcrack:transforms prepare: finished with 0 changes
+2026-12-09T17:31:16.598Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:16.600Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:16.600Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:16.600Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:16.604Z webcrack:transforms transpile, unminify: finished with 2 changes
+2026-12-09T17:31:16.604Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:16.605Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:16.605Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:16.605Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/inline_camoufox_388dfc4266.js -o results/openai.com/webcrack_out/inline_camoufox_388dfc4266
+exit=0
+2026-12-09T17:31:16.999Z webcrack:transforms prepare: started
+2026-12-09T17:31:17.001Z webcrack:transforms prepare: finished with 0 changes
+2026-12-09T17:31:17.001Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:17.002Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:17.002Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:17.002Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:17.006Z webcrack:transforms transpile, unminify: finished with 2 changes
+2026-12-09T17:31:17.006Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:17.007Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:17.007Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:17.007Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/c235f4970b3af94c_3bt8ww955i1dr.js -o results/openai.com/webcrack_out/c235f4970b3af94c_3bt8ww955i1dr
+exit=0
+2026-12-09T17:31:17.455Z webcrack:transforms prepare: started
+2026-12-09T17:31:17.508Z webcrack:transforms prepare: finished with 185 changes
+2026-12-09T17:31:17.508Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:17.571Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:17.571Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:17.571Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:17.621Z webcrack:transforms transpile, unminify: finished with 1856 changes
+2026-12-09T17:31:17.621Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:17.883Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 133 changes
+2026-12-09T17:31:17.883Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:17.920Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/a09575cc536b6d9d_3sp-ak58efi80.js -o results/openai.com/webcrack_out/a09575cc536b6d9d_3sp-ak58efi80
+exit=0
+2026-12-09T17:31:18.704Z webcrack:transforms prepare: started
+2026-12-09T17:31:18.774Z webcrack:transforms prepare: finished with 130 changes
+2026-12-09T17:31:18.775Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:18.850Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:18.850Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:18.850Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:18.926Z webcrack:transforms transpile, unminify: finished with 2896 changes
+2026-12-09T17:31:18.926Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:18.955Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 60 changes
+2026-12-09T17:31:18.955Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:18.994Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/402ba1cd1ac2002c_26u6rhfm1-d2g.js -o results/openai.com/webcrack_out/402ba1cd1ac2002c_26u6rhfm1-d2g
+exit=0
+2026-12-09T17:31:19.523Z webcrack:transforms prepare: started
+2026-12-09T17:31:19.597Z webcrack:transforms prepare: finished with 376 changes
+2026-12-09T17:31:19.598Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:19.706Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:19.706Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:19.706Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:19.790Z webcrack:transforms transpile, unminify: finished with 3586 changes
+2026-12-09T17:31:19.790Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:19.833Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 117 changes
+2026-12-09T17:31:19.833Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:19.904Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/9f92671d3521bad4_2b2xsdcm2g3d0.js -o results/openai.com/webcrack_out/9f92671d3521bad4_2b2xsdcm2g3d0
+exit=0
+2026-12-09T17:31:20.316Z webcrack:transforms prepare: started
+2026-12-09T17:31:20.369Z webcrack:transforms prepare: finished with 142 changes
+2026-12-09T17:31:20.369Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:20.426Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:20.426Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:20.426Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:20.475Z webcrack:transforms transpile, unminify: finished with 1619 changes
+2026-12-09T17:31:20.475Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:20.505Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 62 changes
+2026-12-09T17:31:20.505Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:20.528Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/68ffb8eeb8ad368e_3acmqda1jkqd-.js -o results/openai.com/webcrack_out/68ffb8eeb8ad368e_3acmqda1jkqd-
+exit=0
+2026-12-09T17:31:21.080Z webcrack:transforms prepare: started
+2026-12-09T17:31:21.091Z webcrack:transforms prepare: finished with 11 changes
+2026-12-09T17:31:21.091Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:21.116Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:21.116Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:21.116Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:21.208Z webcrack:transforms transpile, unminify: finished with 10930 changes
+2026-12-09T17:31:21.208Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:21.216Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 3 changes
+2026-12-09T17:31:21.217Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:21.233Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/2e39a0786914b018_1b_sesj2n-2gb.js -o results/openai.com/webcrack_out/2e39a0786914b018_1b_sesj2n-2gb
+exit=0
+2026-12-09T17:31:21.918Z webcrack:transforms prepare: started
+2026-12-09T17:31:21.972Z webcrack:transforms prepare: finished with 201 changes
+2026-12-09T17:31:21.972Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:22.040Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:22.040Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:22.040Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:22.108Z webcrack:transforms transpile, unminify: finished with 3195 changes
+2026-12-09T17:31:22.108Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:22.164Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 221 changes
+2026-12-09T17:31:22.164Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:22.207Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/cd1ac232fabeea5f_36rny6n82lt1a.js -o results/openai.com/webcrack_out/cd1ac232fabeea5f_36rny6n82lt1a
+exit=0
+2026-12-09T17:31:22.736Z webcrack:transforms prepare: started
+2026-12-09T17:31:22.799Z webcrack:transforms prepare: finished with 304 changes
+2026-12-09T17:31:22.800Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:22.884Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:22.885Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:22.885Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:22.965Z webcrack:transforms transpile, unminify: finished with 3349 changes
+2026-12-09T17:31:22.965Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:23.101Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 321 changes
+2026-12-09T17:31:23.101Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:23.165Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/f15053b156b6c0a8_39u0x4e3h2c_3.js -o results/openai.com/webcrack_out/f15053b156b6c0a8_39u0x4e3h2c_3
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:187441)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8436:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 187441, index: 187441 },
+  pos: 187441,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/4401d49f3187e0b2_0v89gmmxsqj_0.js -o results/openai.com/webcrack_out/4401d49f3187e0b2_0v89gmmxsqj_0
+exit=0
+2026-12-09T17:31:24.334Z webcrack:transforms prepare: started
+2026-12-09T17:31:24.413Z webcrack:transforms prepare: finished with 399 changes
+2026-12-09T17:31:24.414Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:24.498Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:24.498Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:24.499Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:24.588Z webcrack:transforms transpile, unminify: finished with 2750 changes
+2026-12-09T17:31:24.588Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:24.792Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 217 changes
+2026-12-09T17:31:24.793Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:24.847Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/fc8e172cc6fbd921_41md3sodaxto-.js -o results/openai.com/webcrack_out/fc8e172cc6fbd921_41md3sodaxto-
+exit=0
+2026-12-09T17:31:25.537Z webcrack:transforms prepare: started
+2026-12-09T17:31:25.569Z webcrack:transforms prepare: finished with 97 changes
+2026-12-09T17:31:25.569Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:25.621Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:25.621Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:25.621Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:25.658Z webcrack:transforms transpile, unminify: finished with 1263 changes
+2026-12-09T17:31:25.659Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:25.693Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 107 changes
+2026-12-09T17:31:25.693Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:25.714Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/inline_camoufox_052185b3d2.js -o results/openai.com/webcrack_out/inline_camoufox_052185b3d2
+exit=0
+2026-12-09T17:31:26.310Z webcrack:transforms prepare: started
+2026-12-09T17:31:26.312Z webcrack:transforms prepare: finished with 0 changes
+2026-12-09T17:31:26.312Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:26.313Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:26.313Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:26.313Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:26.317Z webcrack:transforms transpile, unminify: finished with 2 changes
+2026-12-09T17:31:26.317Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:26.318Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:26.318Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:26.319Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/ae0586712b85422d_2y0a-w30i4_mh.js -o results/openai.com/webcrack_out/ae0586712b85422d_2y0a-w30i4_mh
+exit=0
+2026-12-09T17:31:26.808Z webcrack:transforms prepare: started
+2026-12-09T17:31:26.892Z webcrack:transforms prepare: finished with 988 changes
+2026-12-09T17:31:26.892Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:27.064Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:27.064Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:27.064Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:27.266Z webcrack:transforms transpile, unminify: finished with 5223 changes
+2026-12-09T17:31:27.267Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:27.311Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:27.311Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:27.444Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/1f8b54d05c9b75f6_0p1joh2c8lmah.js -o results/openai.com/webcrack_out/1f8b54d05c9b75f6_0p1joh2c8lmah
+exit=0
+2026-12-09T17:31:27.992Z webcrack:transforms prepare: started
+2026-12-09T17:31:28.040Z webcrack:transforms prepare: finished with 114 changes
+2026-12-09T17:31:28.040Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:28.099Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:28.100Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:28.100Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:28.137Z webcrack:transforms transpile, unminify: finished with 1439 changes
+2026-12-09T17:31:28.137Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:28.208Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 159 changes
+2026-12-09T17:31:28.208Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:28.234Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/f2a065ed5438b420_0vwoo0431l8d6.js -o results/openai.com/webcrack_out/f2a065ed5438b420_0vwoo0431l8d6
+exit=0
+2026-12-09T17:31:28.770Z webcrack:transforms prepare: started
+2026-12-09T17:31:28.825Z webcrack:transforms prepare: finished with 215 changes
+2026-12-09T17:31:28.825Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:28.891Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:28.891Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:28.891Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:28.947Z webcrack:transforms transpile, unminify: finished with 1316 changes
+2026-12-09T17:31:28.947Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:28.990Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 42 changes
+2026-12-09T17:31:28.990Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:29.024Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/70eaec6bfa658640_0srqjs4pu_-cf.js -o results/openai.com/webcrack_out/70eaec6bfa658640_0srqjs4pu_-cf
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (217:17906)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8436:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 217, column: 17906, index: 77716 },
+  pos: 77716,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/7f75756f5a98d4cb_1ge5kfccl9y6s.js -o results/openai.com/webcrack_out/7f75756f5a98d4cb_1ge5kfccl9y6s
+exit=0
+2026-12-09T17:31:29.998Z webcrack:transforms prepare: started
+2026-12-09T17:31:30.076Z webcrack:transforms prepare: finished with 378 changes
+2026-12-09T17:31:30.076Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:30.161Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:30.161Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:30.162Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:30.242Z webcrack:transforms transpile, unminify: finished with 2590 changes
+2026-12-09T17:31:30.242Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:30.543Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 71 changes
+2026-12-09T17:31:30.544Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:30.598Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/1d9686fce47b916a_13ti8gtxiqxyi.js -o results/openai.com/webcrack_out/1d9686fce47b916a_13ti8gtxiqxyi
+exit=0
+2026-12-09T17:31:31.185Z webcrack:transforms prepare: started
+2026-12-09T17:31:31.223Z webcrack:transforms prepare: finished with 166 changes
+2026-12-09T17:31:31.224Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:31.277Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:31.277Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:31.277Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:31.328Z webcrack:transforms transpile, unminify: finished with 1073 changes
+2026-12-09T17:31:31.328Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:31.336Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:31.337Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:31.359Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/74f136faf8249723_0_gu-d66i9fxk.js -o results/openai.com/webcrack_out/74f136faf8249723_0_gu-d66i9fxk
+exit=0
+2026-12-09T17:31:31.980Z webcrack:transforms prepare: started
+2026-12-09T17:31:32.014Z webcrack:transforms prepare: finished with 113 changes
+2026-12-09T17:31:32.014Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:32.067Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:32.067Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:32.067Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:32.122Z webcrack:transforms transpile, unminify: finished with 1494 changes
+2026-12-09T17:31:32.122Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:32.416Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 126 changes
+2026-12-09T17:31:32.417Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:32.434Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/f2f6fc43532779d4_36i5kxwv1tfg4.js -o results/openai.com/webcrack_out/f2f6fc43532779d4_36i5kxwv1tfg4
+exit=0
+2026-12-09T17:31:32.798Z webcrack:transforms prepare: started
+2026-12-09T17:31:32.838Z webcrack:transforms prepare: finished with 126 changes
+2026-12-09T17:31:32.838Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:32.884Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:32.884Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:32.884Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:32.926Z webcrack:transforms transpile, unminify: finished with 1110 changes
+2026-12-09T17:31:32.926Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:32.962Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 33 changes
+2026-12-09T17:31:32.962Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:32.977Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/openai.com/chunks_unique/55005c9132d820e8_0g-_ylpxdhe-9.js -o results/openai.com/webcrack_out/55005c9132d820e8_0g-_ylpxdhe-9
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token, expected "," (1:258188)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.expect (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6953:12)
+    at JSXParserMixin.parseCallExpressionArguments (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8230:14)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8169:29)
+    at JSXParserMixin.parseSubscript (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8097:19)
+    at JSXParserMixin.parseSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8071:19)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8062:17)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 258188, index: 258188 },
+  pos: 258188,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+

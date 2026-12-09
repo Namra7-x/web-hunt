@@ -1,0 +1,105 @@
+{
+  "target": "https://openai.com/",
+  "host": "openai.com",
+  "scope_apex": "openai.com",
+  "duration_seconds": 98.5,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 35.17557535900001,
+    "Stage 2 (Chunks + AST)": 56.462388610999994,
+    "Stage 3 (Active Prober)": 5.858491123999983,
+    "Stage 4 (Rank & Save)": 2.4140000220995717e-06
+  },
+  "stats": {
+    "collected": 76,
+    "live200": 9,
+    "liveother": 3,
+    "subdomains": 0,
+    "js_endpoints": 13,
+    "secrets": 0,
+    "flags": 1,
+    "ai_endpoints": 9,
+    "peer_arrays": 9,
+    "api_calls": 15,
+    "top_chunks": 20,
+    "katana_urls": 5,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 36,
+    "trufflehog_findings": 1,
+    "nuclei": 0,
+    "duration_seconds": 98.5
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 10.9,
+      "detail": "scripts=0 xhr_json=1"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 15.7,
+      "detail": "0 found -> 0 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 10.1,
+      "detail": "mode=camoufox scripts=119 xhr_json=8"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 0,
+      "duration_s": 9.4,
+      "detail": "urls=5 chunks=119"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "parsed=101 routes=12 sdks=1 maps=0"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "parsed=102 routes=12 sdks=1 maps=0"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 26.9,
+      "detail": "outputs=36"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "parsed=119 routes=13 sdks=1 maps=0"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "findings=1"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 56.5,
+      "detail": "downloaded=132 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 2,
+      "duration_s": 0.4,
+      "detail": "candidates=77 live200=0"
+    }
+  ]
+}
