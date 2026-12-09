@@ -1,0 +1,88 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 -c 
+import json, sys, time
+from urllib.parse import urlparse
+
+target, wait_sec, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+try:
+    from patchright.sync_api import sync_playwright
+except Exception:
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:
+        print(f"cdp import failed: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+scripts = set()
+xhr_hits = []
+seen_xhr = set()
+cookies_dict = {}
+ua_str = ""
+inline_scripts = []
+cf_challenged = False
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"])
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = context.new_page()
+
+    def on_response(resp):
+        try:
+            u = resp.url
+            if "/cdn-cgi/" in u:
+                return
+            req_type = resp.request.resource_type
+            ct = (resp.headers.get("content-type") or "").lower()
+            if req_type == "script" or u.split("?", 1)[0].lower().endswith((".js", ".mjs")):
+                scripts.add(u)
+            if req_type in ("xhr", "fetch") or ("json" in ct and resp.status == 200):
+                if u not in seen_xhr and len(xhr_hits) < 120:
+                    seen_xhr.add(u)
+                    sample = None
+                    if resp.status == 200 and "json" in ct:
+                        try:
+                            body = resp.body()
+                            if body and len(body) <= 512 * 1024:
+                                sample = json.loads(body.decode("utf-8", "replace"))
+                        except Exception:
+                            sample = None
+                    xhr_hits.append({"url": u, "method": resp.request.method, "status_code": resp.status, "content_type": ct, "sample": sample})
+        except Exception:
+            pass
+
+    page.on("response", on_response)
+    try:
+        page.goto(target, wait_until="domcontentloaded", timeout=20000)
+        page.wait_for_timeout(min(5000, wait_sec * 500))
+        # Trigger lazy chunks/tabs safely
+        for sel in ("nav button", "[role='tab']", "a[href*='pricing']", "a[href*='model']", "a[href*='api']"):
+            try:
+                loc = page.locator(sel).first
+                if loc.count() > 0 and loc.is_visible(timeout=500):
+                    loc.click(timeout=1500)
+                    page.wait_for_timeout(800)
+            except Exception:
+                pass
+        page.wait_for_timeout(max(1000, wait_sec * 400))
+        ua_str = page.evaluate("() => navigator.userAgent") or ""
+        try:
+            cf_challenged = "just a moment" in ((page.title() or "").lower())
+        except Exception:
+            pass
+        for tag_src in page.evaluate("() => Array.from(document.querySelectorAll('script[src]')).map(s => s.src)") or []:
+            if isinstance(tag_src, str) and tag_src:
+                scripts.add(tag_src)
+        try:
+            inline_scripts = page.evaluate("() => Array.from(document.querySelectorAll('script:not([src])')).map(s => s.textContent || '').filter(t => t.trim().length >= 20).slice(0, 40)") or []
+        except Exception:
+            inline_scripts = []
+        for ck in context.cookies():
+            cookies_dict[ck["name"]] = ck["value"]
+    except Exception as exc:
+        print(f"cdp nav error: {exc}", file=sys.stderr)
+    finally:
+        browser.close()
+
+with open(out_path, "w", encoding="utf-8") as fh:
+    json.dump({"scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged}, fh)
+ https://cursor.com/cursorbench 12 results/cursor.com/cdp_capture.json
+exit=0
