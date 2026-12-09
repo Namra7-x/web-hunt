@@ -89,21 +89,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Cache v3 runtime toolchain
+      - name: Cache v4 runtime toolchain
         id: cache
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v6
+            ~/.cache/hunt-tools-ready-v7
             ~/.cache/camoufox
+            ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v6-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v7-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v6-${{ runner.os }}-
+            hunt-tools-v7-${{ runner.os }}-
 
-      - name: Verify or build v3 tool cache
+      - name: Verify or build v4 tool cache
         run: bash scripts/install_tools.sh
 
   hunt:
@@ -126,18 +127,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Restore v3 runtime toolchain
+      - name: Restore v4 runtime toolchain
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v6
+            ~/.cache/hunt-tools-ready-v7
             ~/.cache/camoufox
+            ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v6-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v7-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v6-${{ runner.os }}-
+            hunt-tools-v7-${{ runner.os }}-
 
       - name: Activate cached toolchain
         run: bash scripts/install_tools.sh
@@ -167,7 +169,7 @@ jobs:
           fi
           git config user.name "hunt-bot"
           git config user.email "hunt-bot@users.noreply.github.com"
-          find "$TARGET_DIR" -type f ! -path "*/chunks_unique/*" -print0 | xargs -0 -r git add -f
+          find "$TARGET_DIR" -type f ! -path "*/chunks_unique/*" ! -path "*/raw_responses/*" ! -path "*/sourcemaps_unpacked/*" ! -path "*/webcrack_out/*" -print0 | xargs -0 -r git add -f
           if git diff --cached --quiet; then
             echo "Nothing to commit for $TARGET_DIR"
             exit 0
@@ -194,7 +196,8 @@ jobs:
           mkdir -p "artifact_out/$HOST"
           if [ -d "results/$HOST" ]; then
             cp -a "results/$HOST/." "artifact_out/$HOST/"
-            rm -rf "artifact_out/$HOST/chunks_unique"
+            # Raw deep-dig pack (chunks + raw responses + provenance) stays in the artifact for agents.
+            # Git push above excludes those dirs; artifact keeps everything.
           fi
 
       - name: Artifact name

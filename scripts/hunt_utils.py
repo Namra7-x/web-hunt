@@ -9,6 +9,7 @@ Shared helpers for hunt.py:
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -22,7 +23,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlparse, urlunparse
 
 ALL_CODES = ",".join(str(i) for i in range(100, 600))
 STATUS_WIN = {200, 201, 202, 204, 206}
@@ -521,6 +522,73 @@ def run_cmd(
                         tmp.unlink()
                 except OSError:
                     pass
+
+
+def extract_inline_sourcemaps(text: str) -> list[dict[str, Any]]:
+    """Decode inline base64/url-encoded sourcemaps from JS text (best-effort, never raises)."""
+    out: list[dict[str, Any]] = []
+    for m in re.finditer(r'sourceMappingURL=data:[^\s"\'`]+', text or ""):
+        payload = m.group(0).split("data:", 1)[-1]
+        obj: dict[str, Any] | None = None
+        try:
+            if ";base64," in payload:
+                raw = base64.b64decode(payload.split(";base64,", 1)[-1], validate=False)
+                obj = json.loads(raw.decode("utf-8", "replace"))
+            else:
+                body = payload.split(",", 1)[-1] if "," in payload else payload
+                obj = json.loads(unquote(body))
+        except Exception:  # noqa: BLE001
+            obj = None
+        if isinstance(obj, dict) and ("sources" in obj or "mappings" in obj):
+            out.append(obj)
+        if len(out) >= 5:
+            break
+    return out
+
+
+def unpack_sourcemap_payload(
+    map_obj: dict[str, Any],
+    out_dir: Path,
+    max_files: int = 200,
+    max_bytes_per_file: int = 512 * 1024,
+) -> list[Path]:
+    """Write sourcesContent originals from a sourcemap dict under out_dir (path-sanitized, capped)."""
+    written: list[Path] = []
+    sources = map_obj.get("sources") or []
+    contents = map_obj.get("sourcesContent") or []
+    if not isinstance(sources, list) or not isinstance(contents, list):
+        return written
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return written
+    seen: set[str] = set()
+    for idx, content in enumerate(contents):
+        if len(written) >= max_files:
+            break
+        if not isinstance(content, str) or not content:
+            continue
+        raw_name = str(sources[idx]) if idx < len(sources) else f"source_{idx}.js"
+        # Strip webpack://, protocol-relative and absolute prefixes; drop traversal
+        name = raw_name.split("://", 1)[-1] if "://" in raw_name else raw_name
+        name = name.replace("\\", "/").lstrip("/")
+        parts = [p for p in name.split("/") if p not in ("", ".", "..")]
+        if not parts:
+            continue
+        name = "/".join(parts)[:300]
+        if name in seen:
+            continue
+        seen.add(name)
+        if not re.search(r'\.(?:m?[jt]sx?|cjs|css|scss|less|html|json|ts)$', name, re.I):
+            name += ".js"
+        dst = out_dir / name
+        try:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(content[:max_bytes_per_file], encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        written.append(dst)
+    return written
 
 
 NOISE_QUERY_RE = re.compile(r"(?:^|&)(?:utm_[^=]+|_rsc|_bhlid|fbclid|gclid|mc_cid|mc_eid|ref|spm|hsenc|_hsmi|dd-api-key|dd-request-id|batch_time)=", re.I)

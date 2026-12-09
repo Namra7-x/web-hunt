@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Lean v3 toolchain installer: Python (curl_cffi, aiohttp, patchright, optional camoufox),
-# Node (acorn, source-map), and optional prebuilt subfinder/dnsx binaries.
+# Lean v4 deep-dig toolchain installer: Python (curl_cffi, aiohttp, patchright, optional camoufox),
+# Node (acorn, source-map, webcrack), and pinned optional binaries (subfinder, dnsx, katana, httpx, trufflehog).
+# Core-required: curl_cffi/aiohttp/patchright(+chromium)/acorn. Everything else degrades to SKIP, never fails.
 set -uo pipefail
 
 export TOOLS_BIN="$HOME/tools/bin"
@@ -22,7 +23,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v6"
+MARKER="$HOME/.cache/hunt-tools-ready-v7"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -48,7 +49,7 @@ all_present() {
 }
 
 if [ -f "$MARKER" ] && all_present; then
-  echo "Cached v3 toolchain complete — zero installs needed."
+  echo "Cached v4 toolchain complete — zero installs needed."
   exit 0
 fi
 
@@ -77,26 +78,33 @@ if has_py_pkg camoufox; then
 fi
 echo "::endgroup::"
 
-echo "::group::Node packages (acorn, source-map)"
+echo "::group::Node packages (acorn, source-map, webcrack@2.16.0)"
 if have node && have npm; then
-  if ! has_node_pkg acorn || ! has_node_pkg source-map; then
-    npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent acorn source-map || echo "WARN npm install"
+  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
+    npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent acorn source-map webcrack@2.16.0 || echo "WARN npm install (webcrack optional)"
   fi
 else
   echo "WARN node/npm missing"
 fi
 echo "::endgroup::"
 
-echo "::group::Optional prebuilt subfinder & dnsx"
+echo "::group::Optional pinned PD binaries (subfinder, dnsx, katana, httpx)"
 install_pd_bin() {
   local tool="$1"
   local repo="$2"
+  local tag="${3:-}"
   if have "$tool"; then
     return 0
   fi
-  local url
-  url=$(curl -sSfL "https://api.github.com/repos/projectdiscovery/$repo/releases/latest" 2>/dev/null \
-    | jq -r '.assets[]?.browser_download_url | select(test("linux_amd64\\.zip$"; "i"))' | head -n 1 || true)
+  local api_url="https://api.github.com/repos/projectdiscovery/$repo/releases/latest"
+  [ -n "$tag" ] && api_url="https://api.github.com/repos/projectdiscovery/$repo/releases/tags/$tag"
+  local url=""
+  url=$(curl -sSfL "$api_url" 2>/dev/null \
+    | jq -r --arg t "$tool" '.assets[]?.browser_download_url | select(test("linux_amd64\\.zip$"; "i")) | select(test($t; "i"))' | head -n 1 || true)
+  if [ -z "$url" ]; then
+    url=$(curl -sSfL "$api_url" 2>/dev/null \
+      | jq -r '.assets[]?.browser_download_url | select(test("linux_amd64\\.zip$"; "i"))' | head -n 1 || true)
+  fi
   if [ -n "$url" ] && curl -sSfL "$url" -o "/tmp/${tool}.zip"; then
     mkdir -p "/tmp/${tool}_ext"
     unzip -o -q "/tmp/${tool}.zip" -d "/tmp/${tool}_ext"
@@ -104,14 +112,32 @@ install_pd_bin() {
     chmod +x "$TOOLS_BIN/$tool" 2>/dev/null || true
     rm -rf "/tmp/${tool}.zip" "/tmp/${tool}_ext"
   else
-    echo "WARN optional $tool download skipped"
+    echo "WARN optional $tool download skipped (pinned tag: ${tag:-latest})"
   fi
 }
-install_pd_bin subfinder subfinder
-install_pd_bin dnsx dnsx
+install_pd_bin subfinder subfinder v2.17.0
+install_pd_bin dnsx dnsx v1.3.1
+install_pd_bin katana katana v1.9.0
+install_pd_bin httpx httpx v1.13.1
 echo "::endgroup::"
 
-echo "::group::Verify v3 toolchain"
+echo "::group::Optional trufflehog (pinned v3.100.1)"
+if ! have trufflehog; then
+  TH_URL=$(curl -sSfL "https://api.github.com/repos/trufflesecurity/trufflehog/releases/tags/v3.100.1" 2>/dev/null \
+    | jq -r '.assets[]?.browser_download_url | select(test("linux_amd64\\.tar\\.gz$"; "i"))' | head -n 1 || true)
+  if [ -n "$TH_URL" ] && curl -sSfL "$TH_URL" -o /tmp/trufflehog.tar.gz; then
+    mkdir -p /tmp/trufflehog_ext
+    tar -xzf /tmp/trufflehog.tar.gz -C /tmp/trufflehog_ext 2>/dev/null || true
+    find /tmp/trufflehog_ext -type f -name trufflehog -exec mv {} "$TOOLS_BIN/trufflehog" \; 2>/dev/null || true
+    chmod +x "$TOOLS_BIN/trufflehog" 2>/dev/null || true
+    rm -rf /tmp/trufflehog.tar.gz /tmp/trufflehog_ext
+  else
+    echo "WARN optional trufflehog download skipped"
+  fi
+fi
+echo "::endgroup::"
+
+echo "::group::Verify v4 toolchain"
 MISSING=0
 for pkg in curl_cffi aiohttp patchright; do
   if has_py_pkg "$pkg"; then echo "  OK   python:$pkg"; else echo "  MISS python:$pkg"; MISSING=1; fi
@@ -120,13 +146,17 @@ if has_patchright_browser; then echo "  OK   patchright-chromium"; else echo "  
 if have node && has_node_pkg acorn; then echo "  OK   node:acorn"; else echo "  MISS node:acorn"; MISSING=1; fi
 if have subfinder; then echo "  OK   subfinder (optional)"; else echo "  SKIP subfinder (optional)"; fi
 if have dnsx; then echo "  OK   dnsx (optional)"; else echo "  SKIP dnsx (optional)"; fi
+if have katana; then echo "  OK   katana (optional)"; else echo "  SKIP katana (optional)"; fi
+if have httpx; then echo "  OK   httpx (optional)"; else echo "  SKIP httpx (optional)"; fi
+if have trufflehog; then echo "  OK   trufflehog (optional)"; else echo "  SKIP trufflehog (optional)"; fi
+if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then echo "  OK   webcrack (optional)"; else echo "  SKIP webcrack (optional)"; fi
 if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; else echo "  SKIP python:camoufox (optional fallback)"; fi
 echo "::endgroup::"
 
 if [ "$MISSING" -ne 0 ]; then
-  echo "::error::Required v3 tools missing."
+  echo "::error::Required v4 tools missing."
   exit 1
 fi
 
 touch "$MARKER"
-echo "v3 toolchain ready."
+echo "v4 toolchain ready."
