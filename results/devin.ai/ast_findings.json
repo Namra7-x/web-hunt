@@ -1,0 +1,195 @@
+{
+  "files_parsed": 59,
+  "files_failed": 24,
+  "chunk_refs": [
+    "../textures/synthesise.js",
+    "./field-texels.js",
+    "/_next/static/immutable/media/bake.worker.10zjxjo74j816.js",
+    "static/immutable/chunks/0--ksbq7kxdfi.js",
+    "static/immutable/chunks/028vn1oj4gsjb.js",
+    "static/immutable/chunks/0fdwz8wyi25to.js",
+    "static/immutable/chunks/0op88l09efddu.js",
+    "static/immutable/chunks/0pbah0ont1sch.js",
+    "static/immutable/chunks/0vbrnh49okxrb.js",
+    "static/immutable/chunks/0zas3l11lp_91.js",
+    "static/immutable/chunks/0zptgirs88uzv.js",
+    "static/immutable/chunks/1-q1r87u2r-lr.js",
+    "static/immutable/chunks/1cp7drywikc8c.js",
+    "static/immutable/chunks/1hugnwkba432r.js",
+    "static/immutable/chunks/1y65v6kwnsoxm.js",
+    "static/immutable/chunks/27-8qsc8w42wl.js",
+    "static/immutable/chunks/2arwxwqd7bskw.js",
+    "static/immutable/chunks/2f6830njaca9s.js",
+    "static/immutable/chunks/2gylw8da86gb-.js",
+    "static/immutable/chunks/2j09oxvkxfiv0.js",
+    "static/immutable/chunks/2nqqyy-6ffr3a.js",
+    "static/immutable/chunks/3-7mq67r0jv_b.js",
+    "static/immutable/chunks/3geanf-v-u0-8.js",
+    "static/immutable/chunks/3gswocwpa85un.js",
+    "static/immutable/chunks/3iekosiz6_c1d.js"
+  ],
+  "sourcemap_urls": [],
+  "inline_sourcemaps": 0,
+  "routes": [
+    "/api/analytics/ingest",
+    "/api/analytics/reset",
+    "/api/privacy/opt-out",
+    "/v1/JEyswVyX2LeEph31CuYGUE/script.js",
+    "/v1/site/b4b021de-a595-4d20-a2ad-5f1ba1678b06/signals.js"
+  ],
+  "data_urls": [],
+  "flag_sdks": [],
+  "env_maps": [],
+  "structural_maps": [],
+  "switch_maps": [],
+  "template_urls": [
+    "https://api.hsforms.com/submissions/v3/integration/submit/46599998/${N}",
+    "https://github.com/${r}/blob/${s}/${a}#L${l}-L${i}"
+  ],
+  "peer_arrays": [
+    {
+      "file": "2a15549438207f5a_0w9k4jjtpy744.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "4bad96332606ef1f_27ng303ffsy0l.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "68169b02695d592f_2jgb1pz1wfvzh.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "7ac28b7672c09207_1i8k4thoc3aay.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "9ec8199c6cf40bc4_2wykznc4dfejg.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+      "items": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "GPT-5.6 Sol",
+        "Claude Opus 5"
+      ]
+    },
+    {
+      "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+      "items": [
+        "SWE-2 High",
+        "GPT-5.6 Luna High Thinking",
+        "SWE-1.7 Medium",
+        "GLM-5.2 High",
+        "GPT-5.6 Sol High Thinking"
+      ]
+    },
+    {
+      "file": "a64e4a6d1a037551_0pi4qjxg1z6ja.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "c7b9ab48abc89e5c_2glvpv-3yqu68.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "cc6e10dabac46014_2hy-h_ir3zn3m.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "d0a30a94dbcd4b20_1qyu_2vi3jnrh.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "d0a30a94dbcd4b20_1qyu_2vi3jnrh.js",
+      "items": [
+        "Increased quotas, including frontier models from OpenAI, Claude, Gemini, and SpaceXAI",
+        "Full model availability",
+        "Free SWE model",
+        "Access to cloud agents (Devin Cloud)",
+        "Purchase extra usage at API pricing",
+        "2 concurrent sessions in Free mode",
+        "Use your ChatGPT plan"
+      ]
+    },
+    {
+      "file": "e349b790ef4d3764_3xpty_yhz6dl-.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    }
+  ],
+  "api_calls": [],
+  "proxy_hosts": [],
+  "resolved_env_urls": []
+}
