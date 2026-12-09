@@ -1,2 +1,0 @@
-$ dnsx -l results/fal.ai/subdomains_all.txt -silent -a -json -o results/fal.ai/dnsx.jsonl
-exit=0

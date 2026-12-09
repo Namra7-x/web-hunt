@@ -1,2 +1,0 @@
-$ subfinder -d arena.ai -silent -max-time 1 -timeout 5 -o results/arena.ai/subfinder.txt
-exit=0

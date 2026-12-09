@@ -1,2 +1,0 @@
-$ subfinder -d artificialanalysis.ai -silent -max-time 1 -timeout 5 -o results/artificialanalysis.ai/subfinder.txt
-TIMEOUT after 15s

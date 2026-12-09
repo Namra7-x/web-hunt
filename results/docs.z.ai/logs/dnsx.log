@@ -1,2 +1,0 @@
-$ dnsx -l results/docs.z.ai/subdomains_all.txt -silent -a -json -o results/docs.z.ai/dnsx.jsonl
-exit=0

@@ -1,2 +1,0 @@
-$ subfinder -d higgsfield.ai -silent -max-time 1 -timeout 5 -o results/higgsfield.ai/subfinder.txt
-TIMEOUT after 15s

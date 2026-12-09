@@ -1,2 +1,0 @@
-$ subfinder -d kimi.ai -silent -max-time 1 -timeout 5 -o results/www.kimi.ai/subfinder.txt
-TIMEOUT after 15s

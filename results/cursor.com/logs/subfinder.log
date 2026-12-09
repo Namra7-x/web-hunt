@@ -1,2 +1,0 @@
-$ subfinder -d cursor.com -silent -max-time 1 -timeout 5 -o results/cursor.com/subfinder.txt
-TIMEOUT after 15s

@@ -1,2 +1,0 @@
-$ dnsx -l results/cognition.com/subdomains_all.txt -silent -a -json -o results/cognition.com/dnsx.jsonl
-exit=0

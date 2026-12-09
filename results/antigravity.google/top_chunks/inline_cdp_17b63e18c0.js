@@ -1,1 +1,0 @@
-{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}],"prerender":[{"urls":["/download/","/pricing/","/docs/getting-started/"],"eagerness":"conservative"}]}

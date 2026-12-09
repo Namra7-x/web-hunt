@@ -1,2 +1,0 @@
-$ dnsx -l results/aistudio.google.com/subdomains_all.txt -silent -a -json -o results/aistudio.google.com/dnsx.jsonl
-exit=0

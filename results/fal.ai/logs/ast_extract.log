@@ -1,2 +1,0 @@
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/fal.ai/chunks_unique results/fal.ai/ast_findings.json --max-bytes 4194304
-exit=0

@@ -1,2 +1,0 @@
-$ subfinder -d epoch.ai -silent -max-time 1 -timeout 5 -o results/epoch.ai/subfinder.txt
-exit=0

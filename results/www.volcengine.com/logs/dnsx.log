@@ -1,2 +1,0 @@
-$ dnsx -l results/www.volcengine.com/subdomains_all.txt -silent -a -json -o results/www.volcengine.com/dnsx.jsonl
-exit=0

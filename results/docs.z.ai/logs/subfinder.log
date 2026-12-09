@@ -1,2 +1,0 @@
-$ subfinder -d z.ai -silent -max-time 1 -timeout 5 -o results/docs.z.ai/subfinder.txt
-exit=0

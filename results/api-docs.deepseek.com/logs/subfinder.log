@@ -1,2 +1,0 @@
-$ subfinder -d deepseek.com -silent -max-time 1 -timeout 5 -o results/api-docs.deepseek.com/subfinder.txt
-exit=0
