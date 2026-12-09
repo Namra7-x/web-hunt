@@ -1,0 +1,2088 @@
+{
+  "target": "https://claude.ai/",
+  "host": "claude.ai",
+  "generated_at": "2026-12-09T14:31:09Z",
+  "duration_seconds": 30.9,
+  "summary": {
+    "tier1_live_feeds": 10,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 12,
+    "chunks_downloaded": 17,
+    "inline_chunks": 17,
+    "top_chunks": 9,
+    "agent_context_bytes": 52174,
+    "cloudflare_challenged": true
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://status.claude.ai/api/v2/components.json",
+        "status_code": 200,
+        "source": "statuspage",
+        "sample": [
+          {
+            "id": "rwppv331jlwc",
+            "name": "claude.ai",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:24.275Z",
+            "updated_at": "2026-12-09T02:12:08.673Z",
+            "position": 1,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "w14q5j51spbm",
+            "name": "Claude Platform on AWS",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.695Z",
+            "updated_at": "2026-11-09T18:33:14.695Z",
+            "position": 1,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0qbwn08sd68x",
+            "name": "Claude Console (platform.claude.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:49.982Z",
+            "updated_at": "2026-12-02T05:10:19.271Z",
+            "position": 2,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "69zh8pryjjgp",
+            "name": "Claude in Microsoft Foundry",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:58.603Z",
+            "updated_at": "2026-11-09T18:33:58.603Z",
+            "position": 2,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "k8w3r06qmzrp",
+            "name": "Claude API (api.anthropic.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:53:10.880Z",
+            "updated_at": "2026-12-07T08:21:35.417Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "csth13wtqbd6",
+            "name": "Claude Models on Google Cloud (Anthropic managed)",
+            "status": "operational",
+            "created_at": "2026-11-09T18:34:46.597Z",
+            "updated_at": "2026-11-09T18:34:46.597Z",
+            "position": 3,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "yyzkbfz2thpt",
+            "name": "Claude Code",
+            "status": "operational",
+            "created_at": "2025-05-22T21:35:29.822Z",
+            "updated_at": "2026-12-07T08:21:35.447Z",
+            "position": 4,
+            "description": null,
+            "showcase": true,
+            "start_date": "2025-02-06",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "bpp5gb3hpjcl",
+            "name": "Claude Cowork",
+            "status": "operational",
+            "created_at": "2026-04-01T17:39:47.692Z",
+            "updated_at": "2026-12-07T08:21:35.475Z",
+            "position": 5,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-04-01",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0scnb50nvy53",
+            "name": "Claude for Government",
+            "status": "operational",
+            "created_at": "2026-02-17T23:24:51.249Z",
+            "updated_at": "2026-06-30T14:45:50.487Z",
+            "position": 6,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-02-17",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "60k546tlxqz7",
+            "name": "Claude on Cloud Platforms",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.270Z",
+            "updated_at": "2026-11-09T18:33:14.270Z",
+            "position": 7,
+            "description": null,
+            "showcase": false,
+            "start_date": null,
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": true,
+            "only_show_if_degraded": false,
+            "components": [
+              "w14q5j51spbm",
+              "69zh8pryjjgp",
+              "csth13wtqbd6"
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=10>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/bootstrap?statsig_hashing_algorithm=djb2&growthbook_format=sdk&cache_bust=1&include_system_prompts=false",
+        "status_code": 200,
+        "source": "camoufox_xhr",
+        "sample": {
+          "account": null,
+          "statsig": {
+            "user": {},
+            "values": {},
+            "values_hash": ""
+          },
+          "growthbook": {
+            "features": {
+              "1003002002": {
+                "defaultValue": true
+              },
+              "1022745313": {
+                "defaultValue": true
+              },
+              "1031483421": {
+                "defaultValue": true
+              },
+              "104642580": {
+                "defaultValue": true
+              },
+              "105574394": {
+                "defaultValue": true
+              },
+              "1087099282": {
+                "defaultValue": true
+              },
+              "1164791774": {
+                "defaultValue": true
+              },
+              "1190124677": {
+                "defaultValue": true
+              },
+              "1261794729": {
+                "defaultValue": true
+              },
+              "1317647098": {
+                "defaultValue": true
+              },
+              "135908425": {
+                "defaultValue": true
+              },
+              "1365593385": {
+                "defaultValue": true
+              },
+              "1374284448": {
+                "defaultValue": true
+              },
+              "1400487630": {
+                "defaultValue": true
+              },
+              "1445886595": {
+                "defaultValue": true
+              },
+              "1454120222": {
+                "defaultValue": true
+              },
+              "1482714532": {
+                "defaultValue": true
+              },
+              "1498876162": {
+                "defaultValue": true
+              },
+              "1538951998": {
+                "defaultValue": true
+              },
+              "1677013400": {
+                "defaultValue": true
+              },
+              "1734154359": {
+                "defaultValue": true
+              },
+              "1769595114": {
+                "defaultValue": true
+              },
+              "1841644159": {
+                "defaultValue": true
+              },
+              "1855820692": {
+                "defaultValue": true
+              },
+              "1912920221": {
+                "defaultValue": true
+              },
+              "1913050413": {
+                "defaultValue": true
+              },
+              "1951358650": {
+                "defaultValue": true
+              },
+              "1985092665": {
+                "defaultValue": true
+              },
+              "2017809555": {
+                "defaultValue": true
+              },
+              "2123533025": {
+                "defaultValue": true
+              },
+              "2213313644": {
+                "defaultValue": true
+              },
+              "2236540025": {
+                "defaultValue": true
+              },
+              "2285207211": {
+                "defaultValue": true
+              },
+              "2291532802": {
+                "defaultValue": true
+              },
+              "2344289156": {
+                "defaultValue": true
+              },
+              "2398161598": {
+                "defaultValue": true
+              },
+              "2402322499": {
+                "defaultValue": true
+              },
+              "2485669809": {
+                "defaultValue": true
+              },
+              "2497821518": {
+                "defaultValue": true
+              },
+              "2527952485": {
+                "defaultValue": true
+              },
+              "2537820861": {
+                "defaultValue": true
+              },
+              "2539473013": {
+                "defaultValue": true
+              },
+              "2560254572": {
+                "defaultValue": true
+              },
+              "2560443927": {
+                "defaultValue": true
+              },
+              "2631670818": {
+                "defaultValue": true
+              },
+              "2700899281": {
+                "defaultValue": true
+              },
+              "2713470571": {
+                "defaultValue": true
+              },
+              "2717756418": {
+                "defaultValue": true
+              },
+              "2763532488": {
+                "defaultValue": true
+              },
+              "2765419013": {
+                "defaultValue": true
+              },
+              "2873236992": {
+                "defaultValue": true
+              },
+              "2884528947": {
+                "defaultValue": true
+              },
+              "2895694050": {
+                "defaultValue": true
+              },
+              "2911083247": {
+                "defaultValue": true
+              },
+              "2958847724": {
+                "defaultValue": true
+              },
+              "2978416539": {
+                "defaultValue": true
+              },
+              "3003996819": {
+                "defaultValue": true
+              },
+              "3004162293": {
+                "defaultValue": true
+              },
+              "3007887412": {
+                "defaultValue": true
+              },
+              "3017852873": {
+                "defaultValue": true
+              },
+              "305347282": {
+                "defaultValue": true
+              },
+              "3070598618": {
+                "defaultValue": true
+              },
+              "3102294107": {
+                "defaultValue": true
+              },
+              "318563480": {
+                "defaultValue": true
+              },
+              "3203598862": {
+                "defaultValue": true
+              },
+              "323135622": {
+                "defaultValue": true
+              },
+              "3263615504": {
+                "defaultValue": true
+              },
+              "3275294576": {
+                "defaultValue": true
+              },
+              "3361264557": {
+                "defaultValue": true
+              },
+              "3419529285": {
+                "defaultValue": true
+              },
+              "3485088533": {
+                "defaultValue": true
+              },
+              "3557907817": {
+                "defaultValue": true
+              },
+              "3643250534": {
+                "defaultValue": true
+              },
+              "3692009606": {
+                "defaultValue": true
+              },
+              "3697836616": {
+                "defaultValue": true
+              },
+              "3708427976": {
+                "defaultValue": true
+              },
+              "3814465023": {
+                "defaultValue": true
+              },
+              "3840165196": {
+                "defaultValue": true
+              },
+              "3913456499": {
+                "defaultValue": true
+              },
+              "3916763678": {
+                "defaultValue": true
+              },
+              "3958855959": {
+                "defaultValue": true
+              },
+              "4046505390": {
+                "defaultValue": true
+              },
+              "4077293139": {
+                "defaultValue": true
+              },
+              "4117437795": {
+                "defaultValue": true
+              },
+              "4131365648": {
+                "defaultValue": true
+              },
+              "416065839": {
+                "defaultValue": true
+              },
+              "4294785799": {
+                "defaultValue": true
+              },
+              "509373043": {
+                "defaultValue": true
+              },
+              "516672187": {
+                "defaultValue": true
+              },
+              "528767835": {
+                "defaultValue": true
+              },
+              "568664290": {
+                "defaultValue": true
+              },
+              "588854346": {
+                "defaultValue": true
+              },
+              "621810404": {
+                "defaultValue": true
+              },
+              "628200473": {
+                "defaultValue": true
+              },
+              "671313594": {
+                "defaultValue": true
+              },
+              "685116771": {
+                "defaultValue": true
+              },
+              "740246594": {
+                "defaultValue": true
+              },
+              "744430433": {
+                "defaultValue": true
+              },
+              "790009246": {
+                "defaultValue": true
+              },
+              "856221229": {
+                "defaultValue": true
+              },
+              "872779229": {
+                "defaultValue": true
+              },
+              "876908980": {
+                "defaultValue": true
+              },
+              "979256823": {
+                "defaultValue": true
+              },
+              "98090912": {
+                "defaultValue": true
+              },
+              "1027720113": {
+                "defaultValue": false
+              },
+              "1160499717": {
+                "defaultValue": false
+              },
+              "1214734888": {
+                "defaultValue": false
+              },
+              "1284907262": {
+                "defaultValue": false
+              },
+              "132848567": {
+                "defaultValue": false
+              },
+              "133979383": {
+                "defaultValue": false
+              },
+              "1365932225": {
+                "defaultValue": false
+              },
+              "139569897": {
+                "defaultValue": false
+              },
+              "1566436274": {
+                "defaultValue": false
+              },
+              "1613275549": {
+                "defaultValue": false
+              },
+              "167784518": {
+                "defaultValue": false
+              },
+              "1719548507": {
+                "defaultValue": false
+              },
+              "1835478385": {
+                "defaultValue": false
+              },
+              "1851432169": {
+                "defaultValue": false
+              },
+              "1906119162": {
+                "defaultValue": false
+              },
+              "1943498851": {
+                "defaultValue": false
+              },
+              "2042246584": {
+                "defaultValue": false
+              },
+              "2076442332": {
+                "defaultValue": false
+              },
+              "2125240243": {
+                "defaultValue": false
+              },
+              "2204232138": {
+                "defaultValue": false
+              },
+              "2228941477": {
+                "defaultValue": false
+              },
+              "2254756624": {
+                "defaultValue": false
+              },
+              "2258017411": {
+                "defaultValue": false
+              },
+              "230744533": {
+                "defaultValue": false
+              },
+              "2354948608": {
+                "defaultValue": false
+              },
+              "2406162393": {
+                "defaultValue": false
+              },
+              "2619993844": {
+                "defaultValue": false
+              },
+              "2635420127": {
+                "defaultValue": false
+              },
+              "2693326756": {
+                "defaultValue": false
+              },
+              "2780892922": {
+                "defaultValue": false
+              },
+              "287875668": {
+                "defaultValue": false
+              },
+              "2907080371": {
+                "defaultValue": false
+              },
+              "2980957181": {
+                "defaultValue": false
+              },
+              "3065341443": {
+                "defaultValue": false
+              },
+              "3070110303": {
+                "defaultValue": false
+              },
+              "3334414388": {
+                "defaultValue": false
+              },
+              "3410398321": {
+                "defaultValue": false
+              },
+              "354908562": {
+                "defaultValue": false
+              },
+              "3570261719": {
+                "defaultValue": false
+              },
+              "3642280994": {
+                "defaultValue": false
+              },
+              "3814222110": {
+                "defaultValue": false
+              },
+              "4036072422": {
+                "defaultValue": false
+              },
+              "4096466513": {
+                "defaultValue": false
+              },
+              "4258525838": {
+                "defaultValue": false
+              },
+              "529560408": {
+                "defaultValue": false
+              },
+              "55060375": {
+                "defaultValue": false
+              },
+              "656812804": {
+                "defaultValue": false
+              },
+              "731770064": {
+                "defaultValue": false
+              },
+              "7416515": {
+                "defaultValue": false
+              },
+              "753531587": {
+                "defaultValue": false
+              },
+              "758688052": {
+                "defaultValue": false
+              },
+              "823883353": {
+                "defaultValue": false
+              },
+              "833416673": {
+                "defaultValue": false
+              },
+              "328107629": {
+                "defaultValue": 0
+              },
+              "354230689": {
+                "defaultValue": 2
+              },
+              "384301302": {
+                "defaultValue": 2
+              },
+              "4095574626": {
+                "defaultValue": 0
+              },
+              "782466600": {
+                "defaultValue": ""
+              },
+              "1011765403": {
+                "defaultValue": {}
+              },
+              "1876716875": {
+                "defaultValue": ""
+              },
+              "3179909265": {
+                "defaultValue": {}
+              },
+              "1262012846": {
+                "defaultValue": null
+              },
+              "3422578258": {
+                "defaultValue": 1000
+              },
+              "4214472288": {
+                "defaultValue": null
+              },
+              "1656640333": {
+                "defaultValue": "----"
+              },
+              "2148212118": {
+                "defaultValue": "control"
+              },
+              "203409113": {
+                "defaultValue": "bbbbbbbbbb"
+              },
+              "3329800274": {
+                "defaultValue": "treatment"
+              },
+              "338578525": {
+                "defaultValue": "bbbbbbbbbb"
+              },
+              "966880864": {
+                "defaultValue": "vvvvvvvvvv"
+              },
+              "1155926885": {
+                "defaultValue": "both_focus"
+              },
+              "236489056": {
+                "defaultValue": "cookie.8.1800"
+              },
+              "4269192232": {
+                "defaultValue": "cookie.8.1800"
+              },
+              "3576653382": {
+                "defaultValue": "cookie.20.1800"
+              },
+              "1155854764": {
+                "defaultValue": {
+                  "variant": "control"
+                }
+              },
+              "2696802802": {
+                "defaultValue": {
+                  "show_open_email_button": false
+                }
+              },
+              "2789853173": {
+                "defaultValue": {
+                  "ios": true,
+                  "ios_signed_in": true
+                }
+              },
+              "761331236": {
+                "defaultValue": "dab25718-4b6e-4768-8676-d482311636ea"
+              },
+              "2760064144": {
+                "defaultValue": "fd54d266-49be-475a-8a20-4ba0d46267ee"
+              },
+              "2927540741": {
+                "defaultValue": "a8086506-2036-46f4-ae50-00d8be805efa"
+              },
+              "3622295435": {
+                "defaultValue": "dd2a3340-0654-40d2-a57a-43444e1ecd1c"
+              },
+              "1787354126": {
+                "defaultValue": {
+                  "allowed_actions": [
+                    "*"
+                  ],
+                  "enabled": true
+                }
+              },
+              "1112056288": {
+                "defaultValue": "s0123456789.c0123456789.u0123456789.h0123456789"
+              },
+              "2268920562": {
+                "defaultValue": {
+                  "listingUuids": [
+                    "3e84a703-5454-4fc3-bfe5-eff1863f14dc"
+                  ]
+                }
+              },
+              "674408279": {
+                "defaultValue": {
+                  "email_continue": {
+                    "computer": 100,
+                    "rows": 100
+                  },
+                  "holdout": {
+                    "computer": 1
+                  }
+                }
+              },
+              "3480116370": {
+                "defaultValue": "https://contribute.cncf.io/blog/2026/11/11/free-claude-ultra-for-cncf-maintainers/"
+              },
+              "2320618616": {
+                "defaultValue": {
+                  "listingUuids": [
+                    "3e84a703-5454-4fc3-bfe5-eff1863f14dc",
+                    "60b79824-b9a7-4604-92a2-316aead831be",
+                    "a933e343-3389-4a82-beeb-7d5f5c2c4f25"
+                  ]
+                }
+              },
+              "2489494371": {
+                "defaultValue": {
+                  "programPageUrl": "https://claude.com/programs/team-plan-for-scientists",
+                  "termsUrl": "https://anthropic.com/legal/team-plan-for-scientists-terms"
+                }
+              },
+              "2420925338": {
+                "defaultValue": {
+                  "released": [
+                    "en-US",
+                    "de-DE",
+                    "es-419",
+                    "es-ES",
+                    "fr-FR",
+                    "hi-IN",
+                    "id-ID",
+                    "it-IT",
+                    "ja-JP",
+                    "ko-KR",
+                    "pt-BR",
+                    "am",
+                    "bho",
+                    "bn",
+                    "da",
+                    "fi",
+                    "fil",
+                    "gu",
+                    "ha",
+                    "kn",
+                    "ml",
+                    "mr",
+                    "nb",
+                    "nl",
+                    "ru",
+                    "sv",
+                    "sw",
+                    "ta",
+                    "te",
+                    "th",
+                    "tr",
+                    "uk",
+                    "vi",
+                    "zh-Hans",
+                    "zh-Hant"
+                  ]
+                }
+              },
+              "2910020474": {
+                "defaultValue": {
+                  "hide_remix_button": true,
+                  "show_code_view": true,
+                  "show_copy_button": true,
+                  "show_interstitial": false,
+                  "show_support_link": true,
+                  "support_article_url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+                }
+              },
+              "4234367967": {
+                "defaultValue": {
+                  "cycle": true,
+                  "enabled": true,
+                  "slugs": [
+                    "rakuten",
+                    "notion",
+                    "stubhub",
+                    "cursor",
+                    "intercom",
+                    "replit",
+                    "thomson-reuters",
+                    "plaid",
+                    "zapier",
+                    "asana",
+                    "ramp",
+                    "uber",
+                    "workato",
+                    "databricks",
+                    "stripe",
+                    "brex",
+                    "figma",
+                    "shopify",
+                    "pagerduty"
+                  ],
+                  "visibleCount": 6
+                }
+              },
+              "3750820388": {
+                "defaultValue": {
+                  "tools": {
+                    "memory_append": {
+                      "kind": "write"
+                    },
+                    "memory_delete": {
+                      "kind": "delete"
+                    },
+                    "memory_list": {
+                      "kind": "list"
+                    },
+                    "memory_read": {
+                      "kind": "read"
+                    },
+                    "memory_search": {
+                      "kind": "search"
+                    },
+                    "memory_str_replace": {
+                      "kind": "write"
+                    },
+                    "memory_write": {
+                      "kind": "write"
+                    }
+                  }
+                }
+              },
+              "3934738808": {
+                "defaultValue": {
+                  "integrity": "sha384-MzVjkiZKo6CP3gyxJFL6Dbt3CTXiajnfBeXmDPw/YbMkyWlQZw4TxdWq8sRpw0F9 sha384-FZBjxyOWFh1MMClo4PF/i5OdIU3CKTUU4+mfjoDJY1dOr/udvY+VSrcqTqcUKkML sha384-2jVX9R2BGBnzR0earYFDe+dz+oVqJg8sKl7+UaHG2Usm6X/0wEl6sIXHsL0WlgoU sha384-qIbffQdAF8gmeyE2OkjkaUMIwG946jBjULVv/tZBeZ2pgkEsIpqQ/YZn3kvn8n0V"
+                }
+              },
+              "4276563492": {
+                "defaultValue": false,
+                "rules": [
+                  {
+                    "force": false,
+                    "tracks": [
+                      {
+                        "experiment": {
+                          "hashAttribute": "stableId",
+                          "key": "claudified_fancy_tickling",
+                          "variations": [
+                            false,
+                            true
+                          ]
+                        },
+                        "result": {
+                          "featureId": "4276563492",
+                          "hashAttribute": "stableId",
+                          "hashUsed": true,
+                          "hashValue": "855dff7a-3895-4d76-9575-8c40b648f3c5",
+                          "inExperiment": true,
+                          "key": "0",
+                          "value": false,
+                          "variationId": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "373522617": {
+                "defaultValue": "one_page",
+                "rules": [
+                  {
+                    "force": "one_page",
+                    "tracks": [
+                      {
+                        "experiment": {
+                          "hashAttribute": "stableId",
+                          "key": "claudified_wondrous_booping",
+                          "variations": [
+                            "control",
+                            "one_page"
+                          ]
+                        },
+                        "result": {
+                          "featureId": "373522617",
+                          "hashAttribute": "stableId",
+                          "hashUsed": true,
+                          "hashValue": "855dff7a-3895-4d76-9575-8c40b648f3c5",
+                          "inExperiment": true,
+                          "key": "1",
+                          "value": "one_page",
+                          "variationId": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "2891672746": {
+                "defaultValue": "control",
+                "rules": [
+                  {
+                    "force": "control",
+                    "tracks": [
+                      {
+                        "experiment": {
+                          "hashAttribute": "anonymousId",
+                          "key": "claudified_team_signup_google_first",
+                          "variations": [
+                            "control",
+                            "google-first"
+                          ]
+                        },
+                        "result": {
+                          "featureId": "2891672746",
+                          "hashAttribute": "anonymousId",
+                          "hashUsed": true,
+                          "hashValue": "claudeai.v1.89973892-b3fb-4f13-a8b6-27cedb0fd1da",
+                          "inExperiment": true,
+                          "key": "0",
+                          "value": "control",
+                          "variationId": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "863903763": {
+                "defaultValue": "control",
+                "rules": [
+                  {
+                    "force": "control",
+                    "tracks": [
+                      {
+                        "experiment": {
+                          "hashAttribute": "anonymousId",
+                          "key": "claudified_hkswcw7jmh",
+                          "variations": [
+                            "control",
+                            "nav-hidden",
+                            "links-hidden",
+                            "contact-sales-kept"
+                          ]
+                        },
+                        "result": {
+                          "featureId": "863903763",
+                          "hashAttribute": "anonymousId",
+                          "hashUsed": true,
+                          "hashValue": "claudeai.v1.89973892-b3fb-4f13-a8b6-27cedb0fd1da",
+                          "inExperiment": true,
+                          "key": "0",
+                          "value": "control",
+                          "variationId": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "3292697251": {
+                "defaultValue": [
+                  "makenotion/claude-code-notion-plugin",
+                  "canva-sdks/canva-skills/plugins-canva",
+                  "anthropics/claude-plugins-official/external_plugins-linear",
+                  "anthropics/claude-for-financial-advisors",
+                  "carta/plugins/plugins-carta-cap-table",
+                  "anthropics/knowledge-work-plugins/sales",
+                  "box/skills",
+                  "anthropics/knowledge-work-plugins/small-business",
+                  "intercom/claude-plugin-external",
+                  "anthropics/knowledge-work-plugins/marketing"
+                ]
+              },
+              "371958564": {
+                "defaultValue": {
+                  "bind_email": true,
+                  "budget_ms": 150,
+                  "canary": true,
+                  "classes": [
+                    "none",
+                    "coarse",
+                    "identifying"
+                  ],
+                  "desktop_percent": 95,
+                  "families": [
+                    "auto",
+                    "env",
+                    "extra",
+                    "basic"
+                  ],
+                  "gpc": "collect",
+                  "holds": [
+                    "h3",
+                    "h4",
+                    "h15",
+                    "h16",
+                    "h17",
+                    "h18"
+                  ],
+                  "percent": 95,
+                  "seal": {
+                    "id": 1,
+                    "key": "BBBljH8j1gK51BK3nrZXxlxdFC9o5-2ZBCGnR_paIeoPL9hmeAV40Z7BzO0-drrqyEZXOTY3NuGWjXkBnvosEYs"
+                  },
+                  "surfaces": [
+                    "claude_ai_login",
+                    "claude_ai_login_popup_google",
+                    "claude_ai_magic_link",
+                    "claude_ai_google_return"
+                  ],
+                  "switches": [
+                    "worker",
+                    "basic"
+                  ]
+                }
+              },
+              "3475749848": {
+                "defaultValue": {
+                  "link": {
+                    "href": "https://www.anthropic.com/legal/team-plan-for-scientists-terms",
+                    "label": "terms apply"
+                  },
+                  "message": "Our promotional pricing has reached capacity for labs in the following fields: Computer Science, AI/ML, Data Science and Informatics, and Software, Computer and Electrical Engineering. We encourage you to check back soon as we continue to make updates to this program. Promotional pricing has limited availability and is not guaranteed; final pricing is confirmed after verification at sign up, and {link}.",
+                  "steps": [
+                    "eligibility",
+                    "email",
+                    "lab-url",
+                    "review"
+                  ],
+                  "variant": "warning"
+                }
+              },
+              "3733289490": {
+                "defaultValue": {
+                  "allow_c4e_adds": {
+                    "contracting_flow": "unified_commit_only",
+                    "seat_price": "zero_price_only"
+                  },
+                  "azure_billing_groups": 700,
+                  "azure_tenant_id": "hidden",
+                  "billing_step": {
+                    "enabled": true
+                  },
+                  "certified_order_overwrite": {
+                    "enabled": true
+                  },
+                  "form_layout": "by_service",
+                  "max_quoted_entries": 500,
+                  "max_submitted_entries": 700,
+                  "new_orgs": {
+                    "INTENDED_PLATFORM_1P_API": 0,
+                    "INTENDED_PLATFORM_1P_C4E": 100,
+                    "INTENDED_PLATFORM_1P_TEAMS": 0
+                  },
+                  "order_form_link_content": "use",
+                  "per_org_po": {
+                    "enabled": true
+                  },
+                  "per_platform": {
+                    "INTENDED_PLATFORM_1P_API": 10,
+                    "INTENDED_PLATFORM_1P_C4E": 100,
+                    "INTENDED_PLATFORM_1P_TEAMS": 0,
+                    "INTENDED_PLATFORM_3P_AZURE_FOUNDRY": 0
+                  },
+                  "row_layout": "columns",
+                  "seat_display": "hidden",
+                  "seat_pool": {
+                    "domain_check": false,
+                    "enabled": true
+                  },
+                  "tax_certificate_upload": {
+                    "enabled": true
+                  }
+                }
+              }
+            },
+            "hashing_algorithm": "djb2",
+            "user": {
+              "anonymousId": "claudeai.v1.89973892-b3fb-4f13-a8b6-27cedb0fd1da",
+              "stableId": "855dff7a-3895-4d76-9575-8c40b648f3c5"
+            }
+          },
+          "intercom_account_hash": null,
+          "intercom_user_jwt": null,
+          "locale": null,
+          "system_prompts": null,
+          "feature_flags": {
+            "user": {},
+            "values": {},
+            "values_hash": ""
+          },
+          "served_copy": {
+            "auth.code_connect.banner_b": "You have an Ultra plan!",
+            "auth.code_connect.individual.required": "Claude Max, Ultra, or Pro is required to connect to Claude Code",
+            "auth.code_connect.individual.signup": "Sign up for a Max, Ultra, or Pro subscription to connect your account, or use your API key.",
+            "auth.code_connect.individual.upgrade": "Upgrade to Max, Ultra, or Pro",
+            "auth.code_connect.team.required": "Claude Max, Ultra, Pro, or Team is required to connect to Claude Code",
+            "auth.code_connect.team.signup": "Sign up for a Max, Ultra, Pro, or Team subscription to connect your account, or use your API key.",
+            "auth.code_connect.team.upgrade": "Upgrade to Max, Ultra, Pro, or Team",
+            "auth.office_addin.plans": "Claude in {suiteName} is available on Pro, Max, Ultra, Team, and Enterprise plans",
+            "auth.office_addin.plans_only": "Claude in {suiteName} is only available on Pro, Max, Ultra, Team, and Enterprise plans",
+            "console.login.chat_plan_banner": "Have a Pro, Max, or Ultra plan? Log in with your chat account",
+            "console.oauth.continue_b": "Continue with Claude Ultra",
+            "console.oauth.includes_code_b": "Your Claude Ultra plan includes Claude Code",
+            "web.admin.members_max_row_label": "Claude Max and Ultra",
+            "web.billing.address_changed": "Your billing address has changed since your last invoice. To upgrade to {tier, select, max_20x {Ultra} other {Max}}, contact Support for assistance.",
+            "web.billing.cancel.keep_named": "Keep {tier, select, max_20x {Ultra} other {Max}}",
+            "web.billing.cancel.offer_desc": "Max has the same models and features with 5x Pro usage every 5 hours and every week.",
+            "web.billing.cancel.offer_title": "Switch to Max",
+            "web.billing.cancel.offer_title_priced": "Switch to Max · {price}/month",
+            "web.billing.cancel.switch_cta": "Switch to Max",
+            "web.billing.cancel.switch_instead": "Switch to Max instead",
+            "web.billing.coupon_applied": "Coupon applied. {percentOff}% off Ultra for {durationInMonths, plural, one {# month} other {# months}}.",
+            "web.billing.invoice_line_period": "{name} plan · {start} – {end}",
+            "web.billing.keep_access": "You will keep access to Claude {name}.",
+            "web.billing.keep_access_dated": "You will keep access to Claude {name} and your next charge will be processed on {resumeDate}.",
+            "web.billing.past_due_card": "Your {amount} {name} plan payment due {date} couldn’t be charged to {card}. Access is paused until the invoice is paid.",
+            "web.billing.past_due_nocard": "Your {amount} {name} plan payment due {date} didn’t go through. Access is paused until the invoice is paid.",
+            "web.billing.past_due_resubscribe": "Your subscription is paused, and this invoice can’t be paid here. To get {name} back, cancel this plan in Settings > Billing, then subscribe again with a working card, or contact support.",
+            "web.billing.phone_verify_continue": "Verify a phone number to continue with {tier, select, max_20x {Ultra} other {Max}}.",
+            "web.billing.plan_active_toast": "Your {name} plan is active",
+            "web.billing.promo_renewal_note": "Your subscription includes a time-limited promotional discount. Your subscription will automatically renew at the discounted price of {discountedPrice} / {billingInterval, select, yearly {year} monthly {month} other {month}} (plus applicable taxes) until {promoEndDate} when you will be automatically downgraded back to your current subscription plan, unless you elect to keep {tier, select, max_20x {Ultra} other {Max}}.",
+            "web.billing.prorated_credit": "Prorated credit for the remainder of {name} plan",
+            "web.billing.region_body": "Our Max and Ultra plans are not available in your region at this time. See the <link>list of supported regions</link> for more information.",
+            "web.billing.region_title": "Max and Ultra plans unavailable",
+            "web.billing.renew_current": "Renew current {name} plan",
+            "web.billing.trial_end_note": "{tier, select, max_20x {Your Pro trial will end immediately. Upgrading to Ultra will start your paid subscription and you’ll get 10x Pro usage every week, starting today.} other {Your Pro trial will end immediately. Upgrading to Max will start your paid subscription and you’ll get 5x Pro usage every 5 hours and every week, starting today.}}",
+            "web.billing.unpayable_resubscribe": "This invoice can’t be paid here — nothing was charged. To get {name} back, cancel this plan in Settings > Billing, then subscribe again with a working card, or contact support.",
+            "web.billing.upgrade_tier_cta": "Upgrade to Ultra",
+            "web.billing.upgraded_toast": "Upgraded to {tier, select, max_20x {Ultra} other {Max}} plan",
+            "web.billing.welcome_heading": "Welcome to {name}",
+            "web.billing.welcome_splash_title": "Put your new {name} plan to work",
+            "web.chat.past_due_title": "Your {name} plan payment didn’t go through",
+            "web.checkout.line_item_monthly": "{tier, select, max_20x {Ultra} other {Max}} monthly",
+            "web.checkout.tier_toggle_label": "Choose Max or Ultra",
+            "web.chrome.plans_faq": "Claude in Chrome is available on all paid Claude plans (Pro, Max, Ultra, Team, and Enterprise). Install the extension from the Chrome Web Store, sign in with your Claude account, and you’re ready to go. We recommend reviewing our safety guidelines before getting started.",
+            "web.code.settings_upgrade_cta": "Upgrade to Pro, Max, or Ultra",
+            "web.code_install.welcome": "Welcome to {tier, select, max_20x {Claude Ultra} other {Claude Max}}!",
+            "web.desktop.code_upgrade_hint": "Upgrade to Pro, Max, or Ultra to use Claude Code on the desktop.",
+            "web.desktop.computer_use_plans": "Computer use is available on the Pro, Max, and Ultra plans.",
+            "web.directory.blocked_personal": "To submit as an individual instead, switch to a personal Pro, Max, or Ultra account from the account menu.",
+            "web.directory.blocked_plans": "Pro, Max, Ultra, Team, and Enterprise plans can submit plugins and MCP servers to the Claude Directory for other organizations to install.",
+            "web.downgrade.heading": "Change to Max plan",
+            "web.downgrade.keep_plan_link": "Keep your {name} plan",
+            "web.downgrade.loss_note": "Switching to Max means you’ll have less usage and may hit your limits faster.",
+            "web.downgrade.scheduled_toast": "Your subscription has been scheduled to downgrade to Max at the end of your current billing cycle.",
+            "web.downgrade.target_summary": "Max (5x Pro usage every 5 hours and every week)",
+            "web.gift.faq_membership": "A Claude gift membership gives someone access to Claude Pro, Claude Max, or Claude Ultra for a set period of time. They’ll get all the benefits of a paid subscription, including access to our latest models, Claude Code, and unlimited projects.",
+            "web.gift.redeem_higher_tier": "You’re currently on {name}, a higher tier than the {tier} plan you were gifted. We’ve added a {credit} credit to your account instead.",
+            "web.limits.title_opus": "More Opus with Pro, Max, and Ultra plans",
+            "web.login.plan_card.subtitle": "Max: 5x Pro usage every 5 hours and every week. Ultra: 10x Pro usage every week",
+            "web.login.plan_card.title": "Max and Ultra",
+            "web.login.plans_faq": "Claude has six pricing plans available — Free, Pro, Max, Ultra, Team, and Enterprise. The Free plan offers limited use with no payment required. <a>Learn more about available pricing plans</a>.",
+            "web.plan.product_name": "Claude {name}",
+            "web.plan_label.max_20x": "Ultra plan",
+            "web.plan_name.max_20x": "Ultra",
+            "web.plan_name.max_5x": "Max",
+            "web.plans.cowork_max_sub": "Get the most out of Cowork. Max: 5x Pro usage every 5 hours and every week. Ultra: 10x Pro usage every week",
+            "web.plans.help_choose_max": "To get the most out of Claude: 5x Pro usage every 5 hours and every week with Max, or 10x Pro usage every week with Ultra*, with priority access at high traffic times.",
+            "web.plans.max_card_cta": "{shown, select, 20x {Get Ultra plan} other {Get Max or Ultra plan}}",
+            "web.plans.max_card_heading": "Max and Ultra",
+            "web.teachers.verification_permanent": "Verification is permanent. Once you’re approved, this account becomes a free Claude for Teachers account and any paid plan on it ends: your existing chats stay with it under student-data privacy protections, and it can’t be switched back to a personal Free, Pro, Max, or Ultra plan. If you want a personal plan later, you’ll need a separate Claude account.",
+            "web.team.checkout_declined_note": "Your existing projects & chats won’t carry over, and your existing {name} plan subscription will auto-renew until canceled. <link>Learn more</link>",
+            "web.team.checkout_existing_plan_note": "Subscribing to a Team plan creates a new account. Your existing projects & chats won’t carry over, and your existing {name} plan subscription will auto-renew until canceled. <link>Learn more</link>",
+            "web.upgrade.already_subscribed": "You’re already on {name}",
+            "web.upgrade.code_connect_heading": "Claude Code is included in Pro, Max, and Ultra",
+            "web.upgrade.from_existing_title": "Upgrade your usage with Max or Ultra",
+            "web.upgrade.subline_chrome": "Exclusive access for Max and Ultra plan subscribers",
+            "web.upgrade.subline_design": "Claude Design is included in Pro, Max, and Ultra.",
+            "web.upgrade.subline_model": "The model you came for is included in Pro, Max, and Ultra.",
+            "web.upgrade.subline_opus": "Claude Opus is included in Pro, Max, and Ultra.",
+            "web.usage.credits_destination": "Credits go to <b>your {name} plan</b> · {email}",
+            "web.usage.purchase_destination": "{email} ({name})",
+            "web.usage.unavailable_toast": "Usage settings are only available on Pro, Max, and Ultra plans. Upgrade to view your usage."
+          },
+          "gated_imports_build_id": "d5bd5fe21e",
+          "gated_messages": {
+            "messages": {},
+            "gates": [],
+            "locale": "en-US"
+          },
+          "gated_imports": {}
+        },
+        "inside_summary": {
+          "top_keys": [
+            "account",
+            "statsig",
+            "growthbook",
+            "intercom_account_hash",
+            "intercom_user_jwt",
+            "locale",
+            "system_prompts",
+            "feature_flags",
+            "served_copy",
+            "gated_imports_build_id",
+            "gated_messages",
+            "gated_imports"
+          ],
+          "model_ids": [
+            "The model you came for is included in Pro, Max, and Ultra."
+          ],
+          "flag_names": [
+            "gated_imports_build_id=d5bd5fe21e",
+            "user",
+            "values",
+            "values_hash"
+          ],
+          "pricing_tier_keys": [
+            "auth.office_addin.plans=Claude in {suiteName} is available on Pro, Max, Ultra, T",
+            "auth.office_addin.plans_only=Claude in {suiteName} is only available on Pro, Max",
+            "console.login.chat_plan_banner=Have a Pro, Max, or Ultra plan? Log in with your ",
+            "web.billing.cancel.offer_title_priced=Switch to Max · {price}/month",
+            "web.billing.plan_active_toast=Your {name} plan is active",
+            "web.billing.prorated_credit=Prorated credit for the remainder of {name} plan",
+            "web.billing.upgrade_tier_cta=Upgrade to Ultra",
+            "web.checkout.tier_toggle_label=Choose Max or Ultra",
+            "web.chrome.plans_faq=Claude in Chrome is available on all paid Claude plans (Pro",
+            "web.desktop.computer_use_plans=Computer use is available on the Pro, Max, and Ul",
+            "web.directory.blocked_plans=Pro, Max, Ultra, Team, and Enterprise plans can subm",
+            "web.downgrade.keep_plan_link=Keep your {name} plan",
+            "web.gift.redeem_higher_tier=You’re currently on {name}, a higher tier than the {",
+            "web.limits.title_opus=More Opus with Pro, Max, and Ultra plans",
+            "web.login.plan_card.subtitle=Max: 5x Pro usage every 5 hours and every week. Ult",
+            "web.login.plan_card.title=Max and Ultra",
+            "web.login.plans_faq=Claude has six pricing plans available — Free, Pro, Max, Ult",
+            "web.plan.product_name=Claude {name}",
+            "web.plan_label.max_20x=Ultra plan",
+            "web.plan_name.max_20x=Ultra",
+            "web.plan_name.max_5x=Max",
+            "web.plans.cowork_max_sub=Get the most out of Cowork. Max: 5x Pro usage every 5 h",
+            "web.plans.help_choose_max=To get the most out of Claude: 5x Pro usage every 5 ho",
+            "web.plans.max_card_cta={shown, select, 20x {Get Ultra plan} other {Get Max or Ul",
+            "web.plans.max_card_heading=Max and Ultra",
+            "web.team.checkout_existing_plan_note=Subscribing to a Team plan creates a new ac",
+            "web.usage.credits_destination=Credits go to <b>your {name} plan</b> · {email}"
+          ],
+          "config_fields": [
+            "web.billing.region_body",
+            "web.billing.region_title"
+          ]
+        }
+      },
+      {
+        "url": "https://api.hcaptcha.com/checksiteconfig?v=7270ab0ce53d55c8c678c20223967b6fad608f26&host=claude.ai&sitekey=f1b21a9c-9100-4022-a928-8d5c29de2e6a&sc=1&swa=1&spst=0",
+        "status_code": 200,
+        "source": "camoufox_xhr",
+        "sample": {
+          "features": {
+            "identity": true,
+            "custom_theme": true,
+            "enc_get_req": true
+          },
+          "c": {
+            "type": "hsw",
+            "req": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJmIjowLCJzIjo0LCJ0IjoidyIsImQiOiJxNzNvY0JDY3RDeXdzNG13M3RhYTBVVi9hTUozRUNsV1NHa0pXK0Q2cDQ4OEV1WmJteWdIZExUVlgySDNWTU1qV1F1L1VwalIxajcrSEt3R2JGdkxzMEp6UStaNHQ2RFlOSHVnL1N2NEFlK3VsbUl1dEU0SHVMcVhMUnFwVjZFcE4wRlh0eSs3RVJ6U05xU0h6Z3cwdTFUSUFlODNRQkZwa0Z0MWRxZko4MEt5S0RXazZUQko5NytuOXFlTHNXZWpsMHNNeHVMM0FPMy9zTk5MZ3h1RDVLVHFCSmZZUHBRZG9YR0xxYUZPRkFoenUyNER5TnF3RndOMFRrNy9MejVNU2pYM0RuL0hTcTRmMlpYSTI2MEU1QT09R3FYQm13VE1qakgrVUpMbyIsImwiOiIvYy9iZDI2Y2VkMWEwOTNhNWJhOGRkODg4NmI4ZTgyMjFkMDdmNmE2ZDI0N2Y3ZWRkNWFkZjJlMjMxNWViMDU2ZWIzIiwiaSI6InNoYTI1Ni1neW13T2lEbFdYVWIvQytVdnpjU0xCSjNYQzdZVVZLTG52M1FmR2RWeHdNPSIsImUiOjE3OTY4MzAyNjQsIm4iOiJoc3ciLCJjIjoxMDAwfQ.gKRNwroAcZUxyEDjRytXYaWqb_epWOW2ryccrmcawfM",
+            "sig": "VDP2fP88RuQqbgEDuWH0MBVPdDKve-1FQv_cG3lIEukYA0iM5iVTTv8kv0goIsjk1pdOHyTtq36BuNkH3GgOAQ",
+            "kid": "26111"
+          },
+          "pass": true
+        },
+        "inside_summary": {
+          "top_keys": [
+            "features",
+            "c",
+            "pass"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://api.hcaptcha.com/checksiteconfig?v=7270ab0ce53d55c8c678c20223967b6fad608f26&host=claude.ai&sitekey=a8086506-2036-46f4-ae50-00d8be805efa&sc=1&swa=1&spst=0",
+        "status_code": 200,
+        "source": "camoufox_xhr",
+        "sample": {
+          "features": {
+            "identity": true,
+            "custom_theme": true,
+            "enc_get_req": true
+          },
+          "c": {
+            "type": "hsw",
+            "req": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJmIjowLCJzIjo0LCJ0IjoidyIsImQiOiJ5YS8vbXZCclVydHZMSXJNWFFlenJUd25XOEh6T29NWEhNZHR4MG94RGt6OUFDOTlsV3JMbmQ0cWE4UDVUMVZzV25zNFEvRG42diszMlBRQVQzcjF2d1pORGRRc2x0a3YwekszNTQrN3VWZCtZL3o5NWM4Q0M4TTJPSU5GaUx0V1pFd2tlellOSkErNmgyajJkdjNUVGFSTnE3MXBNeklKS053M0pxQlU0Q2FweGY1TGpEUFFkWGQwbEkwUE8walFGVmxvNytGSnB3ZWh0b3Y3Y0lnVVZkNkFsTjFpc3RUcjNuVlpudU1YT0pGVUpTcWFRdndNZkJ0R3psSGxjWVFNcEpUdU52SVltK1FnWlNEYWVjanhXdz09Z1d0UkxjajM2cTQ5Y2NtciIsImwiOiIvYy9iZDI2Y2VkMWEwOTNhNWJhOGRkODg4NmI4ZTgyMjFkMDdmNmE2ZDI0N2Y3ZWRkNWFkZjJlMjMxNWViMDU2ZWIzIiwiaSI6InNoYTI1Ni1neW13T2lEbFdYVWIvQytVdnpjU0xCSjNYQzdZVVZLTG52M1FmR2RWeHdNPSIsImUiOjE3OTY4MzAyNjQsIm4iOiJoc3ciLCJjIjoxMDAwfQ.rmPcB6t6F68DEQVaR9FERx-XU2gd_dhc9cwDMihTdUw",
+            "sig": "t8cdAis79Ny_0yfHMI1GOdL5OWplDC95H2-_OV-FSDtGUkwMQRAaiAZb2TrQXLYf3LtPRG5d9OGd-ng65suaDw",
+            "kid": "26111"
+          },
+          "pass": true
+        },
+        "inside_summary": {
+          "top_keys": [
+            "features",
+            "c",
+            "pass"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/client-health/check?platform=web&bundle=1796808855&locale=en-US",
+        "status_code": 200,
+        "source": "camoufox_xhr",
+        "sample": {},
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/client-health/check",
+        "status_code": 200,
+        "bytes": 2,
+        "sample": {},
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/client-health/reload-request",
+        "status_code": 200,
+        "bytes": 11,
+        "sample": {
+          "ok": true
+        },
+        "inside_summary": {
+          "top_keys": [
+            "ok"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/client-health/check?bundle=1796808855&locale=en-US&platform=web",
+        "status_code": 200,
+        "bytes": 2,
+        "sample": {},
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.ai/manifest.json",
+        "status_code": 200,
+        "bytes": 972,
+        "sample": {
+          "id": "/",
+          "name": "Claude",
+          "short_name": "Claude",
+          "start_url": "/",
+          "scope": "/",
+          "display": "standalone",
+          "background_color": "#ffffff",
+          "theme_color": "#ffffff",
+          "icons": [
+            {
+              "src": "/images/icon-192x192.png",
+              "sizes": "192x192",
+              "type": "image/png",
+              "purpose": "any"
+            },
+            {
+              "src": "/images/icon-512x512-v2.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            },
+            {
+              "src": "/images/icon-1024x1024.png",
+              "sizes": "1024x1024",
+              "type": "image/png",
+              "purpose": "any"
+            },
+            {
+              "src": "/images/icon-maskable-512x512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "maskable"
+            }
+          ],
+          "prefer_related_applications": true,
+          "related_applications": [
+            {
+              "platform": "play",
+              "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+              "id": "com.anthropic.claude"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "id",
+            "name",
+            "short_name",
+            "start_url",
+            "scope",
+            "display",
+            "background_color",
+            "theme_color",
+            "icons",
+            "prefer_related_applications",
+            "related_applications"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url",
+            "url"
+          ]
+        }
+      },
+      {
+        "url": "https://claude.ai/edge-api/bootstrap?cache_bust=1&growthbook_format=sdk&include_system_prompts=false&statsig_hashing_algorithm=djb2",
+        "status_code": 200,
+        "bytes": 14223,
+        "sample": {
+          "account": null,
+          "statsig": {
+            "user": {},
+            "values": {},
+            "values_hash": ""
+          },
+          "growthbook": {
+            "features": {
+              "1031483421": {
+                "defaultValue": true
+              },
+              "1190124677": {
+                "defaultValue": true
+              },
+              "1261794729": {
+                "defaultValue": true
+              },
+              "135908425": {
+                "defaultValue": true
+              },
+              "1365593385": {
+                "defaultValue": true
+              },
+              "1538951998": {
+                "defaultValue": true
+              },
+              "1769595114": {
+                "defaultValue": true
+              },
+              "1841644159": {
+                "defaultValue": true
+              },
+              "1912920221": {
+                "defaultValue": true
+              },
+              "1985092665": {
+                "defaultValue": true
+              },
+              "2291532802": {
+                "defaultValue": true
+              },
+              "2485669809": {
+                "defaultValue": true
+              },
+              "2631670818": {
+                "defaultValue": true
+              },
+              "2713470571": {
+                "defaultValue": true
+              },
+              "2763532488": {
+                "defaultValue": true
+              },
+              "2765419013": {
+                "defaultValue": true
+              },
+              "2873236992": {
+                "defaultValue": true
+              },
+              "2958847724": {
+                "defaultValue": true
+              },
+              "2978416539": {
+                "defaultValue": true
+              },
+              "3004162293": {
+                "defaultValue": true
+              },
+              "3007887412": {
+                "defaultValue": true
+              },
+              "3017852873": {
+                "defaultValue": true
+              },
+              "318563480": {
+                "defaultValue": true
+              },
+              "3203598862": {
+                "defaultValue": true
+              },
+              "323135622": {
+                "defaultValue": true
+              },
+              "3275294576": {
+                "defaultValue": true
+              },
+              "3485088533": {
+                "defaultValue": true
+              },
+              "3692009606": {
+                "defaultValue": true
+              },
+              "3708427976": {
+                "defaultValue": true
+              },
+              "3958855959": {
+                "defaultValue": true
+              },
+              "4117437795": {
+                "defaultValue": true
+              },
+              "416065839": {
+                "defaultValue": true
+              },
+              "509373043": {
+                "defaultValue": true
+              },
+              "528767835": {
+                "defaultValue": true
+              },
+              "544676164": {
+                "defaultValue": true
+              },
+              "685116771": {
+                "defaultValue": true
+              },
+              "740246594": {
+                "defaultValue": true
+              },
+              "790009246": {
+                "defaultValue": true
+              },
+              "856221229": {
+                "defaultValue": true
+              },
+              "872779229": {
+                "defaultValue": true
+              },
+              "876908980": {
+                "defaultValue": true
+              },
+              "937899576": {
+                "defaultValue": true
+              },
+              "1214734888": {
+                "defaultValue": false
+              },
+              "133979383": {
+                "defaultValue": false
+              },
+              "1365932225": {
+                "defaultValue": false
+              },
+              "139569897": {
+                "defaultValue": false
+              },
+              "167784518": {
+                "defaultValue": false
+              },
+              "1851432169": {
+                "defaultValue": false
+              },
+              "1943498851": {
+                "defaultValue": false
+              },
+              "2042246584": {
+                "defaultValue": false
+              },
+              "2076442332": {
+                "defaultValue": false
+              },
+              "2125240243": {
+                "defaultValue": false
+              },
+              "2213313644": {
+                "defaultValue": false
+              },
+              "2228941477": {
+                "defaultValue": false
+              },
+              "2354948608": {
+                "defaultValue": false
+              },
+              "2619993844": {
+                "defaultValue": false
+              },
+              "2717756418": {
+                "defaultValue": false
+              },
+              "3070110303": {
+                "defaultValue": false
+              },
+              "3334414388": {
+                "defaultValue": false
+              },
+              "354908562": {
+                "defaultValue": false
+              },
+              "3570261719": {
+                "defaultValue": false
+              },
+              "3814222110": {
+                "defaultValue": false
+              },
+              "4036072422": {
+                "defaultValue": false
+              },
+              "4276563492": {
+                "defaultValue": false
+              },
+              "529560408": {
+                "defaultValue": false
+              },
+              "55060375": {
+                "defaultValue": false
+              },
+              "656812804": {
+                "defaultValue": false
+              },
+              "823883353": {
+                "defaultValue": false
+              },
+              "3179909265": {
+                "defaultValue": {}
+              },
+              "4214472288": {
+                "defaultValue": null
+              },
+              "373522617": {
+                "defaultValue": "control"
+              },
+              "863903763": {
+                "defaultValue": "control"
+              },
+              "2148212118": {
+                "defaultValue": "control"
+              },
+              "2891672746": {
+                "defaultValue": "control"
+              },
+              "1155854764": {
+                "defaultValue": {
+                  "variant": "control"
+                }
+              },
+              "2696802802": {
+                "defaultValue": {
+                  "show_open_email_button": false
+                }
+              },
+              "761331236": {
+                "defaultValue": "dab25718-4b6e-4768-8676-d482311636ea"
+              },
+              "1787354126": {
+                "defaultValue": {
+                  "allowed_actions": [],
+                  "enabled": false
+                }
+              },
+              "3622295435": {
+                "defaultValue": "dd2a3340-0654-40d2-a57a-43444e1ecd1c"
+              },
+              "4234367967": {
+                "defaultValue": {
+                  "enabled": false,
+                  "slugs": [
+                    "notion",
+                    "intercom",
+                    "replit",
+                    "cursor",
+                    "zapier",
+                    "rakuten"
+                  ]
+                }
+              },
+              "2420925338": {
+                "defaultValue": {
+                  "released": [
+                    "en-US",
+                    "de-DE",
+                    "es-419",
+                    "es-ES",
+                    "fr-FR",
+                    "hi-IN",
+                    "id-ID",
+                    "it-IT",
+                    "ja-JP",
+                    "ko-KR",
+                    "pt-BR",
+                    "am",
+                    "bho",
+                    "bn",
+                    "da",
+                    "fi",
+                    "fil",
+                    "gu",
+                    "ha",
+                    "kn",
+                    "ml",
+                    "mr",
+                    "nb",
+                    "nl",
+                    "ru",
+                    "sv",
+                    "sw",
+                    "ta",
+                    "te",
+                    "th",
+                    "tr",
+                    "uk",
+                    "vi",
+                    "zh-Hans",
+                    "zh-Hant"
+                  ]
+                }
+              },
+              "2910020474": {
+                "defaultValue": {
+                  "hide_remix_button": true,
+                  "show_code_view": true,
+                  "show_copy_button": true,
+                  "show_interstitial": false,
+                  "show_support_link": true,
+                  "support_article_url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+                }
+              },
+              "3733289490": {
+                "defaultValue": {
+                  "allow_c4e_adds": {
+                    "contracting_flow": "unified_commit_only",
+                    "seat_price": "zero_price_only"
+                  },
+                  "azure_billing_groups": 700,
+                  "azure_tenant_id": "hidden",
+                  "billing_step": {
+                    "enabled": true
+                  },
+                  "certified_order_overwrite": {
+                    "enabled": true
+                  },
+                  "form_layout": "by_service",
+                  "max_quoted_entries": 500,
+                  "max_submitted_entries": 700,
+                  "new_orgs": {
+                    "INTENDED_PLATFORM_1P_API": 0,
+                    "INTENDED_PLATFORM_1P_C4E": 100,
+                    "INTENDED_PLATFORM_1P_TEAMS": 0
+                  },
+                  "order_form_link_content": "use",
+                  "per_org_po": {
+                    "enabled": true
+                  },
+                  "per_platform": {
+                    "INTENDED_PLATFORM_1P_API": 10,
+                    "INTENDED_PLATFORM_1P_C4E": 100,
+                    "INTENDED_PLATFORM_1P_TEAMS": 0,
+                    "INTENDED_PLATFORM_3P_AZURE_FOUNDRY": 0
+                  },
+                  "row_layout": "columns",
+                  "seat_display": "hidden",
+                  "seat_pool": {
+                    "domain_check": false,
+                    "enabled": true
+                  },
+                  "tax_certificate_upload": {
+                    "enabled": true
+                  }
+                }
+              }
+            },
+            "hashing_algorithm": "djb2"
+          },
+          "intercom_account_hash": null,
+          "intercom_user_jwt": null,
+          "locale": null,
+          "system_prompts": null,
+          "feature_flags": {
+            "user": {},
+            "values": {},
+            "values_hash": ""
+          },
+          "served_copy": {
+            "auth.code_connect.banner_b": "You have an Ultra plan!",
+            "auth.code_connect.individual.required": "Claude Max, Ultra, or Pro is required to connect to Claude Code",
+            "auth.code_connect.individual.signup": "Sign up for a Max, Ultra, or Pro subscription to connect your account, or use your API key.",
+            "auth.code_connect.individual.upgrade": "Upgrade to Max, Ultra, or Pro",
+            "auth.code_connect.team.required": "Claude Max, Ultra, Pro, or Team is required to connect to Claude Code",
+            "auth.code_connect.team.signup": "Sign up for a Max, Ultra, Pro, or Team subscription to connect your account, or use your API key.",
+            "auth.code_connect.team.upgrade": "Upgrade to Max, Ultra, Pro, or Team",
+            "auth.office_addin.plans": "Claude in {suiteName} is available on Pro, Max, Ultra, Team, and Enterprise plans",
+            "auth.office_addin.plans_only": "Claude in {suiteName} is only available on Pro, Max, Ultra, Team, and Enterprise plans",
+            "console.login.chat_plan_banner": "Have a Pro, Max, or Ultra plan? Log in with your chat account",
+            "console.oauth.continue_b": "Continue with Claude Ultra",
+            "console.oauth.includes_code_b": "Your Claude Ultra plan includes Claude Code",
+            "web.admin.members_max_row_label": "Claude Max and Ultra",
+            "web.billing.address_changed": "Your billing address has changed since your last invoice. To upgrade to {tier, select, max_20x {Ultra} other {Max}}, contact Support for assistance.",
+            "web.billing.cancel.keep_named": "Keep {tier, select, max_20x {Ultra} other {Max}}",
+            "web.billing.cancel.offer_desc": "Max has the same models and features with 5x Pro usage every 5 hours and every week.",
+            "web.billing.cancel.offer_title": "Switch to Max",
+            "web.billing.cancel.offer_title_priced": "Switch to Max · {price}/month",
+            "web.billing.cancel.switch_cta": "Switch to Max",
+            "web.billing.cancel.switch_instead": "Switch to Max instead",
+            "web.billing.coupon_applied": "Coupon applied. {percentOff}% off Ultra for {durationInMonths, plural, one {# month} other {# months}}.",
+            "web.billing.invoice_line_period": "{name} plan · {start} – {end}",
+            "web.billing.keep_access": "You will keep access to Claude {name}.",
+            "web.billing.keep_access_dated": "You will keep access to Claude {name} and your next charge will be processed on {resumeDate}.",
+            "web.billing.past_due_card": "Your {amount} {name} plan payment due {date} couldn’t be charged to {card}. Access is paused until the invoice is paid.",
+            "web.billing.past_due_nocard": "Your {amount} {name} plan payment due {date} didn’t go through. Access is paused until the invoice is paid.",
+            "web.billing.past_due_resubscribe": "Your subscription is paused, and this invoice can’t be paid here. To get {name} back, cancel this plan in Settings > Billing, then subscribe again with a working card, or contact support.",
+            "web.billing.phone_verify_continue": "Verify a phone number to continue with {tier, select, max_20x {Ultra} other {Max}}.",
+            "web.billing.plan_active_toast": "Your {name} plan is active",
+            "web.billing.promo_renewal_note": "Your subscription includes a time-limited promotional discount. Your subscription will automatically renew at the discounted price of {discountedPrice} / {billingInterval, select, yearly {year} monthly {month} other {month}} (plus applicable taxes) until {promoEndDate} when you will be automatically downgraded back to your current subscription plan, unless you elect to keep {tier, select, max_20x {Ultra} other {Max}}.",
+            "web.billing.prorated_credit": "Prorated credit for the remainder of {name} plan",
+            "web.billing.region_body": "Our Max and Ultra plans are not available in your region at this time. See the <link>list of supported regions</link> for more information.",
+            "web.billing.region_title": "Max and Ultra plans unavailable",
+            "web.billing.renew_current": "Renew current {name} plan",
+            "web.billing.trial_end_note": "{tier, select, max_20x {Your Pro trial will end immediately. Upgrading to Ultra will start your paid subscription and you’ll get 10x Pro usage every week, starting today.} other {Your Pro trial will end immediately. Upgrading to Max will start your paid subscription and you’ll get 5x Pro usage every 5 hours and every week, starting today.}}",
+            "web.billing.unpayable_resubscribe": "This invoice can’t be paid here — nothing was charged. To get {name} back, cancel this plan in Settings > Billing, then subscribe again with a working card, or contact support.",
+            "web.billing.upgrade_tier_cta": "Upgrade to Ultra",
+            "web.billing.upgraded_toast": "Upgraded to {tier, select, max_20x {Ultra} other {Max}} plan",
+            "web.billing.welcome_heading": "Welcome to {name}",
+            "web.billing.welcome_splash_title": "Put your new {name} plan to work",
+            "web.chat.past_due_title": "Your {name} plan payment didn’t go through",
+            "web.checkout.line_item_monthly": "{tier, select, max_20x {Ultra} other {Max}} monthly",
+            "web.checkout.tier_toggle_label": "Choose Max or Ultra",
+            "web.chrome.plans_faq": "Claude in Chrome is available on all paid Claude plans (Pro, Max, Ultra, Team, and Enterprise). Install the extension from the Chrome Web Store, sign in with your Claude account, and you’re ready to go. We recommend reviewing our safety guidelines before getting started.",
+            "web.code.settings_upgrade_cta": "Upgrade to Pro, Max, or Ultra",
+            "web.code_install.welcome": "Welcome to {tier, select, max_20x {Claude Ultra} other {Claude Max}}!",
+            "web.desktop.code_upgrade_hint": "Upgrade to Pro, Max, or Ultra to use Claude Code on the desktop.",
+            "web.desktop.computer_use_plans": "Computer use is available on the Pro, Max, and Ultra plans.",
+            "web.directory.blocked_personal": "To submit as an individual instead, switch to a personal Pro, Max, or Ultra account from the account menu.",
+            "web.directory.blocked_plans": "Pro, Max, Ultra, Team, and Enterprise plans can submit plugins and MCP servers to the Claude Directory for other organizations to install.",
+            "web.downgrade.heading": "Change to Max plan",
+            "web.downgrade.keep_plan_link": "Keep your {name} plan",
+            "web.downgrade.loss_note": "Switching to Max means you’ll have less usage and may hit your limits faster.",
+            "web.downgrade.scheduled_toast": "Your subscription has been scheduled to downgrade to Max at the end of your current billing cycle.",
+            "web.downgrade.target_summary": "Max (5x Pro usage every 5 hours and every week)",
+            "web.gift.faq_membership": "A Claude gift membership gives someone access to Claude Pro, Claude Max, or Claude Ultra for a set period of time. They’ll get all the benefits of a paid subscription, including access to our latest models, Claude Code, and unlimited projects.",
+            "web.gift.redeem_higher_tier": "You’re currently on {name}, a higher tier than the {tier} plan you were gifted. We’ve added a {credit} credit to your account instead.",
+            "web.limits.title_opus": "More Opus with Pro, Max, and Ultra plans",
+            "web.login.plan_card.subtitle": "Max: 5x Pro usage every 5 hours and every week. Ultra: 10x Pro usage every week",
+            "web.login.plan_card.title": "Max and Ultra",
+            "web.login.plans_faq": "Claude has six pricing plans available — Free, Pro, Max, Ultra, Team, and Enterprise. The Free plan offers limited use with no payment required. <a>Learn more about available pricing plans</a>.",
+            "web.plan.product_name": "Claude {name}",
+            "web.plan_label.max_20x": "Ultra plan",
+            "web.plan_name.max_20x": "Ultra",
+            "web.plan_name.max_5x": "Max",
+            "web.plans.cowork_max_sub": "Get the most out of Cowork. Max: 5x Pro usage every 5 hours and every week. Ultra: 10x Pro usage every week",
+            "web.plans.help_choose_max": "To get the most out of Claude: 5x Pro usage every 5 hours and every week with Max, or 10x Pro usage every week with Ultra*, with priority access at high traffic times.",
+            "web.plans.max_card_cta": "{shown, select, 20x {Get Ultra plan} other {Get Max or Ultra plan}}",
+            "web.plans.max_card_heading": "Max and Ultra",
+            "web.teachers.verification_permanent": "Verification is permanent. Once you’re approved, this account becomes a free Claude for Teachers account and any paid plan on it ends: your existing chats stay with it under student-data privacy protections, and it can’t be switched back to a personal Free, Pro, Max, or Ultra plan. If you want a personal plan later, you’ll need a separate Claude account.",
+            "web.team.checkout_declined_note": "Your existing projects & chats won’t carry over, and your existing {name} plan subscription will auto-renew until canceled. <link>Learn more</link>",
+            "web.team.checkout_existing_plan_note": "Subscribing to a Team plan creates a new account. Your existing projects & chats won’t carry over, and your existing {name} plan subscription will auto-renew until canceled. <link>Learn more</link>",
+            "web.upgrade.already_subscribed": "You’re already on {name}",
+            "web.upgrade.code_connect_heading": "Claude Code is included in Pro, Max, and Ultra",
+            "web.upgrade.from_existing_title": "Upgrade your usage with Max or Ultra",
+            "web.upgrade.subline_chrome": "Exclusive access for Max and Ultra plan subscribers",
+            "web.upgrade.subline_design": "Claude Design is included in Pro, Max, and Ultra.",
+            "web.upgrade.subline_model": "The model you came for is included in Pro, Max, and Ultra.",
+            "web.upgrade.subline_opus": "Claude Opus is included in Pro, Max, and Ultra.",
+            "web.usage.credits_destination": "Credits go to <b>your {name} plan</b> · {email}",
+            "web.usage.purchase_destination": "{email} ({name})",
+            "web.usage.unavailable_toast": "Usage settings are only available on Pro, Max, and Ultra plans. Upgrade to view your usage."
+          },
+          "gated_imports_build_id": "d5bd5fe21e",
+          "gated_messages": {
+            "messages": {},
+            "gates": [],
+            "locale": "en-US"
+          },
+          "gated_imports": {}
+        },
+        "inside_summary": {
+          "top_keys": [
+            "account",
+            "statsig",
+            "growthbook",
+            "intercom_account_hash",
+            "intercom_user_jwt",
+            "locale",
+            "system_prompts",
+            "feature_flags",
+            "served_copy",
+            "gated_imports_build_id",
+            "gated_messages",
+            "gated_imports"
+          ],
+          "model_ids": [
+            "The model you came for is included in Pro, Max, and Ultra.",
+            "control"
+          ],
+          "flag_names": [
+            "gated_imports_build_id=d5bd5fe21e",
+            "user",
+            "values",
+            "values_hash"
+          ],
+          "pricing_tier_keys": [
+            "auth.office_addin.plans=Claude in {suiteName} is available on Pro, Max, Ultra, T",
+            "auth.office_addin.plans_only=Claude in {suiteName} is only available on Pro, Max",
+            "console.login.chat_plan_banner=Have a Pro, Max, or Ultra plan? Log in with your ",
+            "web.billing.cancel.offer_title_priced=Switch to Max · {price}/month",
+            "web.billing.plan_active_toast=Your {name} plan is active",
+            "web.billing.prorated_credit=Prorated credit for the remainder of {name} plan",
+            "web.billing.upgrade_tier_cta=Upgrade to Ultra",
+            "web.checkout.tier_toggle_label=Choose Max or Ultra",
+            "web.chrome.plans_faq=Claude in Chrome is available on all paid Claude plans (Pro",
+            "web.desktop.computer_use_plans=Computer use is available on the Pro, Max, and Ul",
+            "web.directory.blocked_plans=Pro, Max, Ultra, Team, and Enterprise plans can subm",
+            "web.downgrade.keep_plan_link=Keep your {name} plan",
+            "web.gift.redeem_higher_tier=You’re currently on {name}, a higher tier than the {",
+            "web.limits.title_opus=More Opus with Pro, Max, and Ultra plans",
+            "web.login.plan_card.subtitle=Max: 5x Pro usage every 5 hours and every week. Ult",
+            "web.login.plan_card.title=Max and Ultra",
+            "web.login.plans_faq=Claude has six pricing plans available — Free, Pro, Max, Ult",
+            "web.plan.product_name=Claude {name}",
+            "web.plan_label.max_20x=Ultra plan",
+            "web.plan_name.max_20x=Ultra",
+            "web.plan_name.max_5x=Max",
+            "web.plans.cowork_max_sub=Get the most out of Cowork. Max: 5x Pro usage every 5 h",
+            "web.plans.help_choose_max=To get the most out of Claude: 5x Pro usage every 5 ho",
+            "web.plans.max_card_cta={shown, select, 20x {Get Ultra plan} other {Get Max or Ul",
+            "web.plans.max_card_heading=Max and Ultra",
+            "web.team.checkout_existing_plan_note=Subscribing to a Team plan creates a new ac",
+            "web.usage.credits_destination=Credits go to <b>your {name} plan</b> · {email}",
+            "seat_price=zero_price_only"
+          ],
+          "config_fields": [
+            "web.billing.region_body",
+            "web.billing.region_title",
+            "enabled",
+            "support_article_url"
+          ]
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [
+      {
+        "file": "inline_camoufox_97fce290e9.js",
+        "method": "POST",
+        "url": "/api/event_logging/v2/batch?for=boot-crash",
+        "body_keys": []
+      },
+      {
+        "file": "inline_camoufox_a15a699a10.js",
+        "method": "GET",
+        "url": "/edge-api/client-health/reload-request",
+        "body_keys": []
+      }
+    ],
+    "proxy_hosts": [],
+    "template_urls": [
+      "https://${Cn}/api/v2/rum?ddsource=browser&dd-api-key=${Ln}&dd-evp-origin=browser&dd-request-id=${*}&ddtags="
+    ],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [
+      "a.preview.claude.ai",
+      "downloads.preview.claude.ai",
+      "preview.claude.ai",
+      "staging.claude.ai",
+      "tidewater.preview.claude.ai"
+    ]
+  }
+}

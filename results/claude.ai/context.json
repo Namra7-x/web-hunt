@@ -1,0 +1,65 @@
+{
+  "target": "https://claude.ai/",
+  "host": "claude.ai",
+  "scope_apex": "claude.ai",
+  "duration_seconds": 30.9,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 29.567791163000038,
+    "Stage 2 (Chunks + AST)": 0.4081526559998565,
+    "Stage 3 (Active Prober)": 0.8578935820000879,
+    "Stage 4 (Rank & Save)": 1.362999910270446e-06
+  },
+  "stats": {
+    "collected": 18,
+    "live200": 10,
+    "liveother": 0,
+    "subdomains": 12,
+    "js_endpoints": 4,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 10,
+    "peer_arrays": 0,
+    "api_calls": 2,
+    "top_chunks": 9,
+    "nuclei": 0,
+    "duration_seconds": 30.9
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 0.5,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 10.9,
+      "detail": "scripts=0 xhr_json=1"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 17.1,
+      "detail": "15 found -> 12 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 12.5,
+      "detail": "mode=camoufox scripts=0 xhr_json=5"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=15 routes=4 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "downloaded=17 public_maps=0"
+    }
+  ]
+}
