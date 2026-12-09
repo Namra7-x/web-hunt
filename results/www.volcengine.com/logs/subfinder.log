@@ -1,0 +1,2 @@
+$ subfinder -d volcengine.com -silent -max-time 1 -timeout 5 -o results/www.volcengine.com/subfinder.txt
+exit=0

@@ -1,0 +1,65 @@
+{
+  "target": "https://www.volcengine.com/",
+  "host": "www.volcengine.com",
+  "scope_apex": "volcengine.com",
+  "duration_seconds": 41.3,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 31.824005992000004,
+    "Stage 2 (Chunks + AST)": 1.7084769220000027,
+    "Stage 3 (Active Prober)": 7.742864655999995,
+    "Stage 4 (Rank & Save)": 1.3820000077657824e-06
+  },
+  "stats": {
+    "collected": 22,
+    "live200": 31,
+    "liveother": 1,
+    "subdomains": 57,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 31,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 1,
+    "nuclei": 0,
+    "duration_seconds": 41.3
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 5.6,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 12.5,
+      "detail": "112 found -> 57 live"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 15.7,
+      "detail": "scripts=1 xhr_json=26"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 16.1,
+      "detail": "mode=camoufox scripts=1 xhr_json=45"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=28 routes=0 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 1.7,
+      "detail": "downloaded=28 public_maps=0"
+    }
+  ]
+}
