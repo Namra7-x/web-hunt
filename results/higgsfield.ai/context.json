@@ -1,0 +1,59 @@
+{
+  "target": "https://higgsfield.ai/",
+  "host": "higgsfield.ai",
+  "scope_apex": "higgsfield.ai",
+  "duration_seconds": 166.8,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 27.499265729,
+    "Stage 2 (Chunks + AST)": 47.306263712,
+    "Stage 3 (Active Prober)": 91.59208050200002,
+    "Stage 4 (Rank & Save)": 2.1080000465190096e-06
+  },
+  "stats": {
+    "collected": 1068,
+    "live200": 30,
+    "liveother": 2,
+    "subdomains": 0,
+    "js_endpoints": 4,
+    "secrets": 1,
+    "flags": 1,
+    "ai_endpoints": 30,
+    "peer_arrays": 5,
+    "api_calls": 4,
+    "top_chunks": 20,
+    "nuclei": 0,
+    "duration_seconds": 166.8
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.8,
+      "detail": "chunks=185 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 18.5,
+      "detail": "scripts=428 xhr_json=29"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 27.5,
+      "detail": "0 found -> 0 live"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "parsed=298 routes=4 sdks=1 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 47.3,
+      "detail": "downloaded=454 public_maps=0"
+    }
+  ]
+}
