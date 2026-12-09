@@ -1,7 +1,10 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://www.perplexity.ai/
-https://devin.ai/
-https://www.anthropic.com/
-https://fal.ai/
-https://artificialanalysis.ai/
-https://arena.ai/
+https://aistudio.google.com/
+https://flow.google.com/
+https://notebook.google.com/
+https://epoch.ai/eci
+https://epoch.ai/
+https://cognition.com/frontiercode
+https://cognition.com/
+https://cursor.com/cursorbench
+https://cursor.com/
