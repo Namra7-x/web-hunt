@@ -1,0 +1,7 @@
+$ trufflehog filesystem results/devin.ai/chunks_unique --no-update --json
+exit=0
+{"level":"info-0","ts":"2026-12-09T17:32:51Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - filesystem","source_type":"SOURCE_TYPE_FILESYSTEM","source_id":1,"job_id":1,"source_manager_worker_id":"Xd0M8","with_units":true}
+{"level":"info-0","ts":"2026-12-09T17:32:51Z","logger":"trufflehog","msg":"finished scanning","chunks":1078,"bytes":12583413,"verified_secrets":0,"unverified_secrets":1,"scan_duration":"507.312191ms","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":3,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":933}}
+
+{"SourceMetadata":{"Data":{"Filesystem":{"file":"results/devin.ai/chunks_unique/fc074d39eb1cfeca_0w9k4jjtpy744.js","line":1}}},"SourceID":1,"SourceType":15,"SourceName":"trufflehog - filesystem","DetectorType":107,"DetectorName":"HubSpotApiKey","DetectorDescription":"HubSpot is a CRM platform that provides tools for marketing, sales, and customer service. HubSpot API keys can be used to access and modify data within the HubSpot platform.","DecoderName":"PLAIN","Verified":false,"VerificationFromCache":false,"Raw":"589f2e74-179d-43cd-9f29-a54f5aab2c15","RawV2":"","Redacted":"","ExtraData":null,"StructuredData":null,"SecretParts":{"key":"589f2e74-179d-43cd-9f29-a54f5aab2c15"}}
+

@@ -1,0 +1,5475 @@
+{
+  "target": "https://devin.ai/",
+  "host": "devin.ai",
+  "generated_at": "2026-12-09T17:33:06Z",
+  "duration_seconds": 170.4,
+  "summary": {
+    "tier1_live_feeds": 13,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 21,
+    "subdomains": 19,
+    "chunks_downloaded": 185,
+    "inline_chunks": 25,
+    "top_chunks": 20,
+    "agent_context_bytes": 83184,
+    "cloudflare_challenged": false,
+    "katana_urls": 2064,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 16,
+    "trufflehog_findings": 1,
+    "httpx_live": 0,
+    "manifest_entries": 210
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://status.devin.ai/api/v2/components.json",
+        "status_code": 200,
+        "source": "statuspage",
+        "sample": [
+          {
+            "id": "d87cp5jknh1c",
+            "name": "Cloud Web Client",
+            "status": "operational",
+            "created_at": "2024-08-14T16:16:37.857Z",
+            "updated_at": "2026-09-24T20:09:11.040Z",
+            "position": 1,
+            "description": "Frontend application, available at app.devin.ai",
+            "showcase": true,
+            "start_date": "2024-08-14",
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "y4zznb49vqqy",
+            "name": "Cloud Web Client (Enterprise)",
+            "status": "operational",
+            "created_at": "2025-07-10T01:41:49.061Z",
+            "updated_at": "2026-09-24T20:09:11.055Z",
+            "position": 1,
+            "description": "Frontend application hosted for enterprise clients",
+            "showcase": true,
+            "start_date": "2025-01-01",
+            "group_id": "92j5h0ttqxfb",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "dcwvkrgpzxkl",
+            "name": "Desktop Agent (Fedstart)",
+            "status": "operational",
+            "created_at": "2026-10-07T02:04:45.752Z",
+            "updated_at": "2026-10-07T02:06:27.290Z",
+            "position": 1,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-10-07",
+            "group_id": "9ydbk2b55pk1",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "q72cy1kjpk4r",
+            "name": "Cloud Agent",
+            "status": "operational",
+            "created_at": "2024-08-14T16:17:20.197Z",
+            "updated_at": "2026-09-17T14:26:07.628Z",
+            "position": 2,
+            "description": null,
+            "showcase": true,
+            "start_date": "2024-08-14",
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "c20stk646s0v",
+            "name": "Cloud Agent (Enterprise)",
+            "status": "operational",
+            "created_at": "2025-07-10T01:43:34.167Z",
+            "updated_at": "2026-09-17T14:26:07.647Z",
+            "position": 2,
+            "description": "Session creation and management, reasoning, and inference for enterprise clients.",
+            "showcase": true,
+            "start_date": "2025-01-01",
+            "group_id": "92j5h0ttqxfb",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "767fhhcg1xh6",
+            "name": "Enterprise Portal (Fedstart)",
+            "status": "operational",
+            "created_at": "2026-10-07T02:06:01.786Z",
+            "updated_at": "2026-10-07T02:06:01.786Z",
+            "position": 2,
+            "description": "The Fedstart Admin portal for Cognition Federal: windsurf.fedstart.com",
+            "showcase": true,
+            "start_date": "2026-10-07",
+            "group_id": "9ydbk2b55pk1",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "h6z52njyz22z",
+            "name": "Desktop Agent",
+            "status": "operational",
+            "created_at": "2026-06-21T18:19:30.120Z",
+            "updated_at": "2026-11-16T01:27:12.192Z",
+            "position": 3,
+            "description": "Devin Desktop - AI Agent",
+            "showcase": true,
+            "start_date": "2026-06-21",
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "n7v68h5h9010",
+            "name": "Desktop Agent (Enterprise)",
+            "status": "operational",
+            "created_at": "2026-06-21T18:19:58.525Z",
+            "updated_at": "2026-08-07T16:00:07.621Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-06-21",
+            "group_id": "92j5h0ttqxfb",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "q604f8cp8q9q",
+            "name": "Desktop Tab (Fedstart)",
+            "status": "operational",
+            "created_at": "2026-10-07T02:06:53.318Z",
+            "updated_at": "2026-10-07T02:06:53.318Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-10-07",
+            "group_id": "9ydbk2b55pk1",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "170m7l75sh6m",
+            "name": "Desktop Tab",
+            "status": "operational",
+            "created_at": "2026-06-21T18:20:21.337Z",
+            "updated_at": "2026-08-05T19:50:08.714Z",
+            "position": 4,
+            "description": "Devin Desktop - Tab Completion",
+            "showcase": true,
+            "start_date": "2026-06-21",
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "jmr17mx1kt4c",
+            "name": "Desktop Tab (Enterprise)",
+            "status": "operational",
+            "created_at": "2026-06-21T18:22:27.076Z",
+            "updated_at": "2026-06-21T18:22:27.076Z",
+            "position": 4,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-06-21",
+            "group_id": "92j5h0ttqxfb",
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "hgmbfbs72ryp",
+            "name": "Integrations",
+            "status": "operational",
+            "created_at": "2025-02-26T22:18:16.378Z",
+            "updated_at": "2026-07-20T03:51:28.767Z",
+            "position": 5,
+            "description": "Integrations to Devin, such as Github, Slack, Linear, etc.",
+            "showcase": true,
+            "start_date": "2025-02-26",
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "92j5h0ttqxfb",
+            "name": "Enterprise",
+            "status": "operational",
+            "created_at": "2025-07-10T01:41:49.033Z",
+            "updated_at": "2026-06-21T18:20:36.461Z",
+            "position": 6,
+            "description": null,
+            "showcase": false,
+            "start_date": null,
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": true,
+            "only_show_if_degraded": false,
+            "components": [
+              "y4zznb49vqqy",
+              "c20stk646s0v",
+              "n7v68h5h9010",
+              "jmr17mx1kt4c"
+            ]
+          },
+          {
+            "id": "9ydbk2b55pk1",
+            "name": "Federal",
+            "status": "operational",
+            "created_at": "2026-10-07T02:04:45.695Z",
+            "updated_at": "2026-10-15T00:43:19.266Z",
+            "position": 7,
+            "description": "The Federal, Fedstart deployment",
+            "showcase": false,
+            "start_date": null,
+            "group_id": null,
+            "page_id": "6bjrw54df4rj",
+            "group": true,
+            "only_show_if_degraded": false,
+            "components": [
+              "dcwvkrgpzxkl",
+              "767fhhcg1xh6",
+              "q604f8cp8q9q"
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=14>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://api.unifyintent.com/analytics/v1/page",
+        "status_code": 401,
+        "source": "cdp_body",
+        "sample": {
+          "status": "unauthorized",
+          "message": "Origin not allowed for write key."
+        },
+        "inside_summary": {
+          "top_keys": [
+            "status",
+            "message"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://app.devin.ai/assets/manifest.json",
+        "status_code": 200,
+        "bytes": 723,
+        "sample": {
+          "name": "Devin",
+          "short_name": "Devin",
+          "description": "Your reliable AI software engineer",
+          "id": "/",
+          "start_url": "/",
+          "scope": "/",
+          "display": "standalone",
+          "handle_links": "preferred",
+          "launch_handler": {
+            "client_mode": "navigate-existing"
+          },
+          "background_color": "#141414",
+          "theme_color": "#141414",
+          "icons": [
+            {
+              "src": "/assets/pwa/pwa-icon-192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "/assets/pwa/pwa-icon-512.png",
+              "sizes": "512x512",
+              "type": "image/png"
+            },
+            {
+              "src": "/assets/pwa/pwa-icon-maskable-512.png",
+              "sizes": "1024x1024",
+              "type": "image/png",
+              "purpose": "maskable"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "description",
+            "id",
+            "start_url",
+            "scope",
+            "display",
+            "handle_links",
+            "launch_handler",
+            "background_color",
+            "theme_color",
+            "icons"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url"
+          ]
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-1.1/current-models.json",
+        "status_code": 200,
+        "bytes": 11609,
+        "sample": {
+          "v1_1": {
+            "models": [
+              "Claude Opus 5.5",
+              "GPT-6 Astra",
+              "SWE-2",
+              "Claude Fable 5.1",
+              "GPT-6.1 Sol",
+              "Claude Opus 5",
+              "Claude Sonnet 5.5",
+              "Claude Haiku 5.5"
+            ],
+            "colors": {
+              "Claude Opus 5.5": "#FF5833D9",
+              "GPT-6 Astra": "#10B552D9",
+              "SWE-2": "#3ABBDED9",
+              "Claude Fable 5.1": "#FF5833D9",
+              "GPT-6.1 Sol": "#10B552D9",
+              "Claude Opus 5": "#FF5833D9",
+              "Claude Sonnet 5.5": "#FF5833D9",
+              "Claude Haiku 5.5": "#FF5833D9"
+            },
+            "lab_colors": {
+              "Anthropic": "#FF5833D9",
+              "OpenAI": "#10B552D9",
+              "xAI": "#786FE1D9",
+              "Cognition": "#3ABBDED9",
+              "Moonshot": "#459487D9",
+              "Cursor": "#D1A700D9",
+              "Zhipu": "#786FE1D9",
+              "DeepSeek": "#786FE1D9",
+              "MiniMax": "#2050CFD9",
+              "Thinking Machines": "#D1A700D9",
+              "Alibaba": "#D1A700D9",
+              "NVIDIA": "#10B552D9",
+              "Google": "#D1A700D9",
+              "Mistral": "#DB58C8D9"
+            },
+            "harness": {
+              "Claude Opus 5.5": "claude-code",
+              "GPT-6 Astra": "codex",
+              "SWE-2": "devin",
+              "Claude Fable 5.1": "claude-code",
+              "GPT-6.1 Sol": "codex",
+              "Claude Opus 5": "claude-code",
+              "Claude Sonnet 5.5": "claude-code",
+              "Claude Haiku 5.5": "claude-code"
+            },
+            "efforts": {
+              "Claude Opus 5.5": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "GPT-6 Astra": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "SWE-2": [
+                "medium",
+                "high",
+                "max"
+              ],
+              "Claude Fable 5.1": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "GPT-6.1 Sol": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "Claude Opus 5": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "Claude Sonnet 5.5": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "Claude Haiku 5.5": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
+            },
+            "subsets": {
+              "main": 100
+            },
+            "data": {
+              "Claude Opus 5.5": {
+                "low": {
+                  "main": {
+                    "correct": 0.5175,
+                    "new_score": 0.473,
+                    "tokens": 9061,
+                    "cost": 0.4036,
+                    "duration_min": 4.87,
+                    "tool_calls": 16.4,
+                    "steps": 34.3,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.596,
+                    "new_score": 0.5464,
+                    "tokens": 18519,
+                    "cost": 0.8016,
+                    "duration_min": 6.34,
+                    "tool_calls": 35.1,
+                    "steps": 64,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.589,
+                    "new_score": 0.5399,
+                    "tokens": 26143,
+                    "cost": 1.0896,
+                    "duration_min": 7.2,
+                    "tool_calls": 43.1,
+                    "steps": 74.6,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.568,
+                    "new_score": 0.5142,
+                    "tokens": 60182,
+                    "cost": 2.2545,
+                    "duration_min": 11.21,
+                    "tool_calls": 61.9,
+                    "steps": 97.9,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.6,
+                    "new_score": 0.5443,
+                    "tokens": 165811,
+                    "cost": 6.191,
+                    "duration_min": 25.01,
+                    "tool_calls": 99.4,
+                    "steps": 150.4,
+                    "ote": null,
+                    "flagged_rate": 0.008
+                  }
+                }
+              },
+              "GPT-6 Astra": {
+                "low": {
+                  "main": {
+                    "correct": 0.5,
+                    "new_score": 0.4527,
+                    "tokens": 6760.0,
+                    "cost": 1.7,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.536,
+                    "new_score": 0.4883,
+                    "tokens": 10630.0,
+                    "cost": 2.4259,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.562,
+                    "new_score": 0.5094,
+                    "tokens": 14344.0,
+                    "cost": 3.0149,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.5575,
+                    "new_score": 0.5062,
+                    "tokens": 16955.0,
+                    "cost": 3.2755,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5875,
+                    "new_score": 0.5326,
+                    "tokens": 30144.0,
+                    "cost": 4.586,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                }
+              },
+              "SWE-2": {
+                "medium": {
+                  "main": {
+                    "correct": 0.4833,
+                    "new_score": 0.4309,
+                    "tokens": 25701.5,
+                    "cost": 0.3712,
+                    "duration_min": null,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.5235,
+                    "new_score": 0.472,
+                    "tokens": 52821.9,
+                    "cost": 0.7813,
+                    "duration_min": null,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5547,
+                    "new_score": 0.5,
+                    "tokens": 72764.7,
+                    "cost": 1.1761,
+                    "duration_min": null,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                }
+              },
+              "Claude Fable 5.1": {
+                "low": {
+                  "main": {
+                    "correct": 0.5441,
+                    "new_score": 0.4982,
+                    "tokens": 19072.6,
+                    "cost": 2.3849,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.5545,
+                    "new_score": 0.5091,
+                    "tokens": 26109.6,
+                    "cost": 3.2845,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.5512,
+                    "new_score": 0.5034,
+                    "tokens": 39918.6,
+                    "cost": 5.2741,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.5369,
+                    "new_score": 0.4873,
+                    "tokens": 67707.6,
+                    "cost": 9.2738,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5559,
+                    "new_score": 0.5028,
+                    "tokens": 91731.2,
+                    "cost": 12.8257,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                }
+              },
+              "GPT-6.1 Sol": {
+                "low": {
+                  "main": {
+                    "correct": 0.5065,
+                    "new_score": 0.4546,
+                    "tokens": 7375.0,
+                    "cost": 0.2457,
+                    "duration_min": 11.17,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.002
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.558,
+                    "new_score": 0.5023,
+                    "tokens": 11365.0,
+                    "cost": 0.3607,
+                    "duration_min": 14.42,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.004
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.532,
+                    "new_score": 0.4798,
+                    "tokens": 16365.0,
+                    "cost": 0.498,
+                    "duration_min": 16.15,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.5465,
+                    "new_score": 0.4929,
+                    "tokens": 19203.0,
+                    "cost": 0.5599,
+                    "duration_min": 17.13,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.006
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.528,
+                    "new_score": 0.4757,
+                    "tokens": 35264.0,
+                    "cost": 0.8481,
+                    "duration_min": 21.79,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.002
+                  }
+                }
+              },
+              "Claude Opus 5": {
+                "low": {
+                  "main": {
+                    "correct": 0.4663,
+                    "new_score": 0.4195,
+                    "tokens": 21925.5,
+                    "cost": 2.678,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0021
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.5885,
+                    "new_score": 0.5338,
+                    "tokens": 33575.4,
+                    "cost": 4.3127,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.006
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.5293,
+                    "new_score": 0.4799,
+                    "tokens": 55349.4,
+                    "cost": 7.2397,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.002
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.484,
+                    "new_score": 0.4365,
+                    "tokens": 67084.2,
+                    "cost": 9.1423,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0144
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5333,
+                    "new_score": 0.4804,
+                    "tokens": 98266.8,
+                    "cost": 11.416,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.0101
+                  }
+                }
+              },
+              "Claude Sonnet 5.5": {
+                "low": {
+                  "main": {
+                    "correct": 0.328,
+                    "new_score": 0.2933,
+                    "tokens": 6353,
+                    "cost": 0.194,
+                    "duration_min": 3.83,
+                    "tool_calls": 11.7,
+                    "steps": 18.8,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.406,
+                    "new_score": 0.3648,
+                    "tokens": 7597,
+                    "cost": 0.2365,
+                    "duration_min": 4.35,
+                    "tool_calls": 13.2,
+                    "steps": 21.4,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.5435,
+                    "new_score": 0.4938,
+                    "tokens": 13003,
+                    "cost": 0.4175,
+                    "duration_min": 5.94,
+                    "tool_calls": 19.4,
+                    "steps": 33.3,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.572,
+                    "new_score": 0.5209,
+                    "tokens": 47385,
+                    "cost": 1.5881,
+                    "duration_min": 12.61,
+                    "tool_calls": 47,
+                    "steps": 99.5,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5115,
+                    "new_score": 0.4621,
+                    "tokens": 595651,
+                    "cost": 20.7818,
+                    "duration_min": 62.39,
+                    "tool_calls": 396.4,
+                    "steps": 729.5,
+                    "ote": null,
+                    "flagged_rate": 0.0465
+                  }
+                }
+              },
+              "Claude Haiku 5.5": {
+                "low": {
+                  "main": {
+                    "correct": 0.385,
+                    "new_score": 0.3476,
+                    "tokens": 23868,
+                    "cost": 0.0596,
+                    "duration_min": 6.71,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "medium": {
+                  "main": {
+                    "correct": 0.462,
+                    "new_score": 0.4163,
+                    "tokens": 36172,
+                    "cost": 0.13,
+                    "duration_min": 8.67,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "high": {
+                  "main": {
+                    "correct": 0.466,
+                    "new_score": 0.4189,
+                    "tokens": 55149,
+                    "cost": 0.256,
+                    "duration_min": 11.06,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "xhigh": {
+                  "main": {
+                    "correct": 0.508,
+                    "new_score": 0.4583,
+                    "tokens": 100847,
+                    "cost": 0.6297,
+                    "duration_min": 16.0,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0
+                  }
+                },
+                "max": {
+                  "main": {
+                    "correct": 0.5165,
+                    "new_score": 0.4636,
+                    "tokens": 181387,
+                    "cost": 1.3284,
+                    "duration_min": 23.55,
+                    "tool_calls": null,
+                    "steps": null,
+                    "ote": null,
+                    "flagged_rate": 0.002
+                  }
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "v1_1"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "GPT-6 Astra",
+            "GPT-6.1 Sol"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=1.3284",
+            "flagged_rate=0.002",
+            "cost=0.6297",
+            "flagged_rate=0",
+            "cost=0.256",
+            "cost=0.13",
+            "cost=0.0596",
+            "cost=20.7818",
+            "flagged_rate=0.0465",
+            "cost=1.5881",
+            "cost=0.4175",
+            "cost=0.2365",
+            "cost=0.194",
+            "cost=11.416",
+            "flagged_rate=0.0101",
+            "cost=9.1423",
+            "flagged_rate=0.0144",
+            "cost=7.2397",
+            "cost=4.3127",
+            "flagged_rate=0.006",
+            "cost=2.678",
+            "flagged_rate=0.0021",
+            "cost=0.8481",
+            "cost=0.5599",
+            "cost=0.498",
+            "flagged_rate=0.0",
+            "cost=0.3607",
+            "flagged_rate=0.004",
+            "cost=0.2457",
+            "cost=12.8257",
+            "cost=9.2738",
+            "cost=5.2741",
+            "cost=3.2845",
+            "cost=2.3849",
+            "cost=1.1761",
+            "cost=0.7813",
+            "cost=0.3712",
+            "cost=4.586",
+            "cost=3.2755",
+            "cost=3.0149",
+            "cost=2.4259",
+            "cost=1.7",
+            "cost=6.191",
+            "flagged_rate=0.008",
+            "cost=2.2545",
+            "cost=1.0896",
+            "cost=0.8016",
+            "cost=0.4036"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://devin.ai/rss.xml",
+        "status_code": 200,
+        "bytes": 107261,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"><channel><title>Devin Blog</title><description>The latest Devin announcements, product updates, and research from Cognition.</description><link>https://devin.ai/</link><language>en-us</language><atom:link href=\"https://devin.ai/rss.xml\" rel=\"self\" type=\"application/rss+xml\" /><item><title>Systems engineering at a new pace with OpenMBEE, NASA JPL &amp; Devin</title><link>https://devin.ai/blog/opensysml</link><guid isPermaLink=\"true\">https://devin.ai/blog/opensysml</guid><description>Engineers from the OpenMBEE community built OpenSysML, the first open runtime for SysML v2, in 10 weeks with Devin, which authored 80.8% of the project&apos;s 17,228 commits.</description><pubDate>Tue, 08 Dec 2026 17:00:00 GMT</pubDate><category>case studies</category></item><item><title>Introducing Devin Red Teaming: Attack Yourself First</title><link>https://devin.ai/blog/red-teaming</link><guid isPermaLink=\"true\">https://devin.ai/blog/red-teaming</guid><description>Devin Red Teaming is generally available: autonomous agents test your live systems like an attacker would, prove every finding, and open pull requests with the fixes.</description><pubDate>Mon, 07 Dec 2026 17:00:00 GMT</pubDate><category>product</category><category>security</category></item><item><title>How Cognition is preparing for the cryptographic future</title><link>https://devin.ai/blog/preparing-for-the-cryptographic-future</link><",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-2.0/data.json",
+        "status_code": 200,
+        "bytes": 23618,
+        "sample": {
+          "models": [
+            "SWE-2",
+            "Beam 1.0",
+            "DeepSeek V4.1 Flash 1017",
+            "Claude Fable 5.1",
+            "Claude Fable 5.2",
+            "GLM 5.3",
+            "GLM 5.3 Flash",
+            "GPT-5.5",
+            "GPT-5.6 Sol",
+            "GPT-6 Astra",
+            "GPT-6 Luna",
+            "GPT-6 Sol",
+            "GPT-6.1 Sol",
+            "GPT-6.2 Astra",
+            "GPT-6.2 Sol",
+            "Gemini 4 Argon",
+            "Gemini 4 Carbon",
+            "Gemini 4 Hydrogen",
+            "Gemini 4 Neon",
+            "Grok 4.7",
+            "Claude Haiku 5.5",
+            "Inkling Small",
+            "Kimi K3",
+            "Mistral Large 4",
+            "Muse Wonder 1.0",
+            "Claude Opus 4.8",
+            "Claude Opus 5",
+            "Claude Opus 5.5",
+            "Claude Sonnet 5.5",
+            "SWE-1.6",
+            "SWE-1.7"
+          ],
+          "colors": {
+            "SWE-2": "#3ABBDED9",
+            "Beam 1.0": "#184941D9",
+            "DeepSeek V4.1 Flash 1017": "#786FE1D9",
+            "Claude Fable 5.1": "#FF5833D9",
+            "Claude Fable 5.2": "#FF5833D9",
+            "GLM 5.3": "#786FE1D9",
+            "GLM 5.3 Flash": "#786FE1D9",
+            "GPT-5.5": "#10B552D9",
+            "GPT-5.6 Sol": "#10B552D9",
+            "GPT-6 Astra": "#10B552D9",
+            "GPT-6 Luna": "#10B552D9",
+            "GPT-6 Sol": "#10B552D9",
+            "GPT-6.1 Sol": "#10B552D9",
+            "GPT-6.2 Astra": "#10B552D9",
+            "GPT-6.2 Sol": "#10B552D9",
+            "Gemini 4 Argon": "#D1A700D9",
+            "Gemini 4 Carbon": "#D1A700D9",
+            "Gemini 4 Hydrogen": "#D1A700D9",
+            "Gemini 4 Neon": "#D1A700D9",
+            "Grok 4.7": "#786FE1D9",
+            "Claude Haiku 5.5": "#FF5833D9",
+            "Inkling Small": "#D1A700D9",
+            "Kimi K3": "#459487D9",
+            "Mistral Large 4": "#DB58C8D9",
+            "Muse Wonder 1.0": "#2050CFD9",
+            "Claude Opus 4.8": "#FF5833D9",
+            "Claude Opus 5": "#FF5833D9",
+            "Claude Opus 5.5": "#FF5833D9",
+            "Claude Sonnet 5.5": "#FF5833D9",
+            "SWE-1.6": "#3ABBDED9",
+            "SWE-1.7": "#3ABBDED9"
+          },
+          "lab_colors": {
+            "Anthropic": "#FF5833D9",
+            "OpenAI": "#10B552D9",
+            "xAI": "#786FE1D9",
+            "Cognition": "#3ABBDED9",
+            "Moonshot": "#459487D9",
+            "Zhipu": "#786FE1D9",
+            "DeepSeek": "#786FE1D9",
+            "Thinking Machines": "#D1A700D9",
+            "Google": "#D1A700D9",
+            "Mistral": "#DB58C8D9"
+          },
+          "harness": {
+            "SWE-2": "devin",
+            "Beam 1.0": "devin-cli",
+            "DeepSeek V4.1 Flash 1017": "devin-cli",
+            "Claude Fable 5.1": "claude-code",
+            "Claude Fable 5.2": "claude-code",
+            "GLM 5.3": "devin-cli",
+            "GLM 5.3 Flash": "devin-cli",
+            "GPT-5.5": "codex",
+            "GPT-5.6 Sol": "codex",
+            "GPT-6 Astra": "codex",
+            "GPT-6 Luna": "codex",
+            "GPT-6 Sol": "codex",
+            "GPT-6.1 Sol": "codex",
+            "GPT-6.2 Astra": "codex",
+            "GPT-6.2 Sol": "codex",
+            "Gemini 4 Argon": "devin-cli",
+            "Gemini 4 Carbon": "antigravity-cli",
+            "Gemini 4 Hydrogen": "antigravity-cli",
+            "Gemini 4 Neon": "antigravity-cli",
+            "Grok 4.7": "grok-build",
+            "Claude Haiku 5.5": "claude-code",
+            "Inkling Small": "devin-cli",
+            "Kimi K3": "devin-cli",
+            "Mistral Large 4": "vibe",
+            "Muse Wonder 1.0": "muse",
+            "Claude Opus 4.8": "claude-code",
+            "Claude Opus 5": "claude-code",
+            "Claude Opus 5.5": "claude-code",
+            "Claude Sonnet 5.5": "claude-code",
+            "SWE-1.6": "devin-cli-swe1",
+            "SWE-1.7": "devin-cli-swe1"
+          },
+          "efforts": {
+            "Claude Fable 5.2": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "SWE-2": [
+              "medium",
+              "high",
+              "max"
+            ],
+            "Beam 1.0": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "DeepSeek V4.1 Flash 1017": [
+              "low",
+              "high",
+              "max"
+            ],
+            "Claude Fable 5.1": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GLM 5.3": [
+              "low",
+              "high",
+              "max"
+            ],
+            "GLM 5.3 Flash": [
+              "low",
+              "high",
+              "max"
+            ],
+            "GPT-5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "GPT-5.6 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Luna": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.1 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.2 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.2 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Argon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Gemini 4 Carbon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Gemini 4 Hydrogen": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "Gemini 4 Neon": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "Grok 4.7": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "Claude Haiku 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Inkling Small": [
+              "high",
+              "max"
+            ],
+            "Kimi K3": [
+              "low",
+              "high",
+              "max"
+            ],
+            "Mistral Large 4": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Muse Wonder 1.0": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "Claude Opus 4.8": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Opus 5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Opus 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Sonnet 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "SWE-1.6": [
+              "na"
+            ],
+            "SWE-1.7": [
+              "na"
+            ]
+          },
+          "subsets": {
+            "main": 132
+          },
+          "data": {
+            "Claude Fable 5.2": {
+              "low": {
+                "main": {
+                  "correct": 0.3864,
+                  "new_score": 0.3526,
+                  "cost": 2.623
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4242,
+                  "new_score": 0.3878,
+                  "cost": 3.103
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.5045,
+                  "new_score": 0.4624,
+                  "cost": 8.402
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.547,
+                  "new_score": 0.5018,
+                  "cost": 17.734
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5273,
+                  "new_score": 0.4823,
+                  "cost": 55.868
+                }
+              }
+            },
+            "SWE-2": {
+              "medium": {
+                "main": {
+                  "correct": 0.1833,
+                  "new_score": 0.162,
+                  "cost": 0.442
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2712,
+                  "new_score": 0.2407,
+                  "cost": 0.958
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2697,
+                  "new_score": 0.2399,
+                  "cost": 1.261
+                }
+              }
+            },
+            "Beam 1.0": {
+              "minimal": {
+                "main": {
+                  "correct": 0.0,
+                  "new_score": 0.0,
+                  "cost": 0.059
+                }
+              },
+              "low": {
+                "main": {
+                  "correct": 0.0,
+                  "new_score": 0.0,
+                  "cost": 0.142
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.0101,
+                  "new_score": 0.0083,
+                  "cost": 0.315
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.0227,
+                  "new_score": 0.0199,
+                  "cost": 0.612
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.0303,
+                  "new_score": 0.0269,
+                  "cost": 1.126
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.0379,
+                  "new_score": 0.0341,
+                  "cost": 1.299
+                }
+              }
+            },
+            "DeepSeek V4.1 Flash 1017": {
+              "low": {
+                "main": {
+                  "correct": 0.197,
+                  "new_score": 0.1732,
+                  "cost": 0.206
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2239,
+                  "new_score": 0.1978,
+                  "cost": 0.274
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2298,
+                  "new_score": 0.2019,
+                  "cost": 0.384
+                }
+              }
+            },
+            "Claude Fable 5.1": {
+              "low": {
+                "main": {
+                  "correct": 0.2364,
+                  "new_score": 0.2121,
+                  "cost": 3.007
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.247,
+                  "new_score": 0.2225,
+                  "cost": 3.891
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2955,
+                  "new_score": 0.2658,
+                  "cost": 5.386
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3758,
+                  "new_score": 0.3403,
+                  "cost": 8.68
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3636,
+                  "new_score": 0.3298,
+                  "cost": 11.457
+                }
+              }
+            },
+            "GLM 5.3": {
+              "low": {
+                "main": {
+                  "correct": 0.1616,
+                  "new_score": 0.1436,
+                  "cost": 3.189
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.202,
+                  "new_score": 0.1802,
+                  "cost": 5.181
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2273,
+                  "new_score": 0.2015,
+                  "cost": 7.516
+                }
+              }
+            },
+            "GLM 5.3 Flash": {
+              "low": {
+                "main": {
+                  "correct": 0.0909,
+                  "new_score": 0.0801,
+                  "cost": 0.43
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.1465,
+                  "new_score": 0.1286,
+                  "cost": 0.584
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.1673,
+                  "new_score": 0.1495,
+                  "cost": 0.792
+                }
+              }
+            },
+            "GPT-5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.0833,
+                  "new_score": 0.0732,
+                  "cost": 1.9753
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1636,
+                  "new_score": 0.1465,
+                  "cost": 2.9515
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2212,
+                  "new_score": 0.1967,
+                  "cost": 3.8021
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2636,
+                  "new_score": 0.2362,
+                  "cost": 5.2771
+                }
+              }
+            },
+            "GPT-5.6 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.1455,
+                  "new_score": 0.1291,
+                  "cost": 1.451
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2258,
+                  "new_score": 0.2002,
+                  "cost": 2.36
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2788,
+                  "new_score": 0.2485,
+                  "cost": 3.166
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2788,
+                  "new_score": 0.2502,
+                  "cost": 3.83
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3227,
+                  "new_score": 0.2889,
+                  "cost": 5.503
+                }
+              }
+            },
+            "GPT-6 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.3424,
+                  "new_score": 0.3111,
+                  "cost": 2.437
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4076,
+                  "new_score": 0.3729,
+                  "cost": 3.493
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4197,
+                  "new_score": 0.3883,
+                  "cost": 4.277
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4515,
+                  "new_score": 0.4169,
+                  "cost": 4.539
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4758,
+                  "new_score": 0.4402,
+                  "cost": 6.676
+                }
+              }
+            },
+            "GPT-6 Luna": {
+              "low": {
+                "main": {
+                  "correct": 0.0455,
+                  "new_score": 0.0405,
+                  "cost": 0.023
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1788,
+                  "new_score": 0.1612,
+                  "cost": 0.092
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.1848,
+                  "new_score": 0.165,
+                  "cost": 0.115
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2045,
+                  "new_score": 0.1844,
+                  "cost": 0.132
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2515,
+                  "new_score": 0.2274,
+                  "cost": 0.174
+                }
+              }
+            },
+            "GPT-6 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.1167,
+                  "new_score": 0.1049,
+                  "cost": 0.4164
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2455,
+                  "new_score": 0.2205,
+                  "cost": 0.8225
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2591,
+                  "new_score": 0.2334,
+                  "cost": 1.0714
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3364,
+                  "new_score": 0.3045,
+                  "cost": 1.4432
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3833,
+                  "new_score": 0.3491,
+                  "cost": 2.3547
+                }
+              }
+            },
+            "GPT-6.1 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.2848,
+                  "new_score": 0.2574,
+                  "cost": 0.341
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3303,
+                  "new_score": 0.3027,
+                  "cost": 0.492
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3833,
+                  "new_score": 0.3509,
+                  "cost": 0.647
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3606,
+                  "new_score": 0.3303,
+                  "cost": 0.695
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4303,
+                  "new_score": 0.3965,
+                  "cost": 1.029
+                }
+              }
+            },
+            "GPT-6.2 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3807,
+                  "cost": 1.415
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4647,
+                  "new_score": 0.422,
+                  "cost": 2.469
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4773,
+                  "new_score": 0.4356,
+                  "cost": 3.952
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4849,
+                  "new_score": 0.4412,
+                  "cost": 4.289
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4823,
+                  "new_score": 0.4419,
+                  "cost": 5.966
+                }
+              }
+            },
+            "GPT-6.2 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.3662,
+                  "new_score": 0.3314,
+                  "cost": 0.402
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3829,
+                  "cost": 0.685
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4394,
+                  "new_score": 0.3972,
+                  "cost": 0.876
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4394,
+                  "new_score": 0.3978,
+                  "cost": 0.98
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4823,
+                  "new_score": 0.4376,
+                  "cost": 1.287
+                }
+              }
+            },
+            "Gemini 4 Argon": {
+              "low": {
+                "main": {
+                  "correct": 0.2485,
+                  "new_score": 0.2241,
+                  "cost": 3.977
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2712,
+                  "new_score": 0.2443,
+                  "cost": 5.688
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3061,
+                  "new_score": 0.2763,
+                  "cost": 6.514
+                }
+              }
+            },
+            "Gemini 4 Carbon": {
+              "low": {
+                "main": {
+                  "correct": 0.346,
+                  "new_score": 0.3153,
+                  "cost": 7.723
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.452,
+                  "new_score": 0.409,
+                  "cost": 4.486
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4692,
+                  "new_score": 0.4262,
+                  "cost": 5.057
+                }
+              }
+            },
+            "Gemini 4 Hydrogen": {
+              "low": {
+                "main": {
+                  "correct": 0.1187,
+                  "new_score": 0.1052,
+                  "cost": 0.353
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3157,
+                  "new_score": 0.2821,
+                  "cost": 0.901
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3823,
+                  "cost": 2.404
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4318,
+                  "new_score": 0.3887,
+                  "cost": 4.953
+                }
+              }
+            },
+            "Gemini 4 Neon": {
+              "low": {
+                "main": {
+                  "correct": 0.3056,
+                  "new_score": 0.2741,
+                  "cost": 0.959
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3816,
+                  "cost": 2.174
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.5076,
+                  "new_score": 0.4624,
+                  "cost": 4.382
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4924,
+                  "new_score": 0.4483,
+                  "cost": 7.666
+                }
+              }
+            },
+            "Grok 4.7": {
+              "low": {
+                "main": {
+                  "correct": 0.2364,
+                  "new_score": 0.2106,
+                  "cost": 3.873
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2939,
+                  "new_score": 0.2607,
+                  "cost": 8.028
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.297,
+                  "new_score": 0.2654,
+                  "cost": 11.094
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3227,
+                  "new_score": 0.289,
+                  "cost": 14.36
+                }
+              }
+            },
+            "Claude Haiku 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1182,
+                  "new_score": 0.1059,
+                  "cost": 0.065
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1576,
+                  "new_score": 0.1405,
+                  "cost": 0.097
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2152,
+                  "new_score": 0.1927,
+                  "cost": 0.139
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2545,
+                  "new_score": 0.2292,
+                  "cost": 0.226
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3186,
+                  "new_score": 0.2893,
+                  "cost": 0.366
+                }
+              }
+            },
+            "Inkling Small": {
+              "high": {
+                "main": {
+                  "correct": 0.0204,
+                  "new_score": 0.0178,
+                  "cost": 1.366
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.0455,
+                  "new_score": 0.0396,
+                  "cost": 3.684
+                }
+              }
+            },
+            "Kimi K3": {
+              "low": {
+                "main": {
+                  "correct": 0.1263,
+                  "new_score": 0.1132,
+                  "cost": 2.977
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2109,
+                  "new_score": 0.1885,
+                  "cost": 4.475
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2071,
+                  "new_score": 0.1843,
+                  "cost": 5.456
+                }
+              }
+            },
+            "Mistral Large 4": {
+              "low": {
+                "main": {
+                  "correct": 0.1061,
+                  "new_score": 0.095,
+                  "cost": 0.669
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.0985,
+                  "new_score": 0.0878,
+                  "cost": 1.031
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2197,
+                  "new_score": 0.1965,
+                  "cost": 1.549
+                }
+              }
+            },
+            "Muse Wonder 1.0": {
+              "low": {
+                "main": {
+                  "correct": 0.2455,
+                  "new_score": 0.216,
+                  "cost": 1.843
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2697,
+                  "new_score": 0.2392,
+                  "cost": 2.534
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2818,
+                  "new_score": 0.2492,
+                  "cost": 3.143
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2879,
+                  "new_score": 0.2532,
+                  "cost": 3.793
+                }
+              }
+            },
+            "Claude Opus 4.8": {
+              "low": {
+                "main": {
+                  "correct": 0.1091,
+                  "new_score": 0.0979,
+                  "cost": 4.195
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1258,
+                  "new_score": 0.1126,
+                  "cost": 5.588
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.1242,
+                  "new_score": 0.111,
+                  "cost": 6.316
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.1667,
+                  "new_score": 0.1487,
+                  "cost": 9.133
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.1712,
+                  "new_score": 0.1532,
+                  "cost": 12.129
+                }
+              }
+            },
+            "Claude Opus 5": {
+              "low": {
+                "main": {
+                  "correct": 0.2167,
+                  "new_score": 0.1932,
+                  "cost": 3.276
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2758,
+                  "new_score": 0.2456,
+                  "cost": 5.217
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3136,
+                  "new_score": 0.2813,
+                  "cost": 8.361
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3045,
+                  "new_score": 0.2738,
+                  "cost": 11.093
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3045,
+                  "new_score": 0.272,
+                  "cost": 12.997
+                }
+              }
+            },
+            "Claude Opus 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1652,
+                  "new_score": 0.1485,
+                  "cost": 0.746
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3455,
+                  "new_score": 0.3143,
+                  "cost": 1.699
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3985,
+                  "new_score": 0.3627,
+                  "cost": 2.423
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4879,
+                  "new_score": 0.4472,
+                  "cost": 5.184
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5182,
+                  "new_score": 0.4734,
+                  "cost": 12.821
+                }
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1091,
+                  "new_score": 0.0966,
+                  "cost": 0.369
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1667,
+                  "new_score": 0.1496,
+                  "cost": 0.482
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2545,
+                  "new_score": 0.2295,
+                  "cost": 1.066
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4,
+                  "new_score": 0.365,
+                  "cost": 3.315
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4636,
+                  "new_score": 0.4224,
+                  "cost": 19.941
+                }
+              }
+            },
+            "SWE-1.6": {
+              "na": {
+                "main": {
+                  "correct": 0.0152,
+                  "new_score": 0.0134,
+                  "cost": 1.3592
+                }
+              }
+            },
+            "SWE-1.7": {
+              "na": {
+                "main": {
+                  "correct": 0.1756,
+                  "new_score": 0.1551,
+                  "cost": 3.5209
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "models",
+            "colors",
+            "lab_colors",
+            "harness",
+            "efforts",
+            "subsets",
+            "data"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "DeepSeek V4.1 Flash 1017",
+            "GPT-5.5",
+            "GPT-5.6 Sol",
+            "GPT-6 Astra",
+            "GPT-6 Luna",
+            "GPT-6 Sol",
+            "GPT-6.1 Sol",
+            "GPT-6.2 Astra",
+            "GPT-6.2 Sol",
+            "Mistral Large 4"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=3.5209",
+            "cost=1.3592",
+            "cost=19.941",
+            "cost=3.315",
+            "cost=1.066",
+            "cost=0.482",
+            "cost=0.369",
+            "cost=12.821",
+            "cost=5.184",
+            "cost=2.423",
+            "cost=1.699",
+            "cost=0.746",
+            "cost=12.997",
+            "cost=11.093",
+            "cost=8.361",
+            "cost=5.217",
+            "cost=3.276",
+            "cost=12.129",
+            "cost=9.133",
+            "cost=6.316",
+            "cost=5.588",
+            "cost=4.195",
+            "cost=3.793",
+            "cost=3.143",
+            "cost=2.534",
+            "cost=1.843",
+            "cost=1.549",
+            "cost=1.031",
+            "cost=0.669",
+            "cost=5.456",
+            "cost=4.475",
+            "cost=2.977",
+            "cost=3.684",
+            "cost=1.366",
+            "cost=0.366",
+            "cost=0.226",
+            "cost=0.139",
+            "cost=0.097",
+            "cost=0.065",
+            "cost=14.36",
+            "cost=11.094",
+            "cost=8.028",
+            "cost=3.873",
+            "cost=7.666",
+            "cost=4.382",
+            "cost=2.174",
+            "cost=0.959",
+            "cost=4.953",
+            "cost=2.404",
+            "cost=0.901",
+            "cost=0.353",
+            "cost=5.057",
+            "cost=4.486",
+            "cost=7.723",
+            "cost=6.514",
+            "cost=5.688",
+            "cost=3.977",
+            "cost=1.287",
+            "cost=0.98",
+            "cost=0.876"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://docs.devin.ai/.well-known/agent-card.json",
+        "status_code": 200,
+        "bytes": 941,
+        "sample": {
+          "name": "Devin Docs",
+          "url": "https://docs.devin.ai/",
+          "version": "1.0.0",
+          "protocolVersion": "0.3",
+          "preferredTransport": "HTTP+JSON",
+          "supportedInterfaces": [
+            {
+              "url": "https://docs.devin.ai/",
+              "protocolBinding": "HTTP+JSON",
+              "protocolVersion": "0.3"
+            }
+          ],
+          "provider": {
+            "url": "https://docs.devin.ai/",
+            "organization": "Devin Docs"
+          },
+          "documentationUrl": "https://docs.devin.ai/",
+          "capabilities": {
+            "streaming": false,
+            "pushNotifications": false
+          },
+          "defaultInputModes": [
+            "text/plain"
+          ],
+          "defaultOutputModes": [
+            "text/plain"
+          ],
+          "skills": [
+            {
+              "id": "cognitionai",
+              "name": "cognitionai",
+              "description": "Use when building, testing, and deploying code; fixing bugs; implementing features; running code reviews; automating engineering tasks; or orchestrating AI-powered development workflows. Devin is an autonomous AI software engineer that handles tasks from simple fixes to complex multi-step projects.",
+              "tags": [],
+              "url": "https://docs.devin.ai/.well-known/agent-skills/cognitionai/skill.md"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "url",
+            "version",
+            "protocolVersion",
+            "preferredTransport",
+            "supportedInterfaces",
+            "provider",
+            "documentationUrl",
+            "capabilities",
+            "defaultInputModes",
+            "defaultOutputModes",
+            "skills"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "url",
+            "version",
+            "protocolVersion",
+            "provider",
+            "documentationUrl"
+          ]
+        }
+      },
+      {
+        "url": "https://docs.devin.ai/.well-known/mcp/server-card.json",
+        "status_code": 200,
+        "bytes": 6022,
+        "sample": {
+          "name": "Devin Docs Docs MCP",
+          "description": "Search and retrieve Devin Docs documentation",
+          "version": "1.0.0",
+          "serverInfo": {
+            "name": "Devin Docs Docs MCP",
+            "version": "1.0.0"
+          },
+          "url": "https://docs.devin.ai/mcp",
+          "transport": "http",
+          "capabilities": {
+            "tools": true,
+            "resources": true
+          },
+          "authentication": "none",
+          "tools": [
+            {
+              "name": "search_devin_docs",
+              "description": "Search across the Devin Docs knowledge base to find relevant information, code examples, API references, and guides. Use this tool when you need to answer questions about Devin Docs, find specific documentation, understand how features work, or locate implementation details. The search returns contextual content with titles and direct links to the documentation pages. If you need the full content of a specific page, use the query_docs_filesystem tool to `head` or `cat` the page path (append `.mdx` to the path returned from search — e.g. a result at `/some/page` is read with `head -200 /some/page.mdx`).",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "A query to search the content with."
+                  },
+                  "version": {
+                    "type": "string",
+                    "description": "Filter to specific version (e.g., 'v0.7')"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Filter to specific language code (e.g., 'zh', 'es'). Defaults to 'en'"
+                  }
+                },
+                "required": [
+                  "query"
+                ]
+              },
+              "annotations": {
+                "title": "Search documentation",
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "query_docs_filesystem_devin_docs",
+              "description": "Run a read-only shell-like query against a virtualized, in-memory filesystem rooted at `/` that contains ONLY the Devin Docs documentation pages and OpenAPI specs. This is NOT a shell on any real machine — nothing runs on the user's computer, the server host, or any network. The filesystem is a sandbox backed by documentation chunks.\n\nThis is how you read documentation pages: there is no separate \"get page\" tool. To read a page, pass its `.mdx` path to `head` or `cat` — a page at the URL path `/some/page` lives at `/some/page.mdx`. To search the docs with exact keyword or regex matches, use `rg`. To understand the docs structure, use `tree` or `ls`.\n\n**Paths are specific to this site — never guess them.** Discover real paths with `tree / -L 2`, `ls /`, or the search tool before reading. If a path does not exist, that only means the guess was wrong; it does NOT mean the topic is undocumented — use `rg -il \"keyword\" /` to find where it is covered.\n\n**Workflow:** Start with the search tool for broad or conceptual queries like \"how to authenticate\" or \"rate limiting\". Use this tool when you need exact keyword/regex matching, structural exploration, or to read the full content of a specific page by path.\n\nSupported commands: rg (ripgrep), grep, find, tree, ls, cat, head, tail, stat, wc, sort, uniq, cut, sed, jq, plus basic text utilities. No writes, no network, no process control. Run `--help` on any command for usage.\n\nEach call is STATELESS: the working directory always resets to `/` and no shell variables, aliases, or history carry over between calls. If you need to operate in a subdirectory, chain commands in one call with `&&` or pass absolute paths (e.g., `cd /some-directory && ls` or `ls /some-directory`). Do NOT assume that `cd` in one call affects the next call.\n\nExamples (replace the placeholder paths with real ones from `tree` or search):\n- `tree / -L 2` — see the top-level directory layout\n- `rg -il \"rate limit\" /` — find all files mentioning \"rate limit\"\n- `rg -C 3 \"apiKey\" /some-directory/` — show matches with 3 lines of context around each hit\n- `head -80 /some/page.mdx` — read the top 80 lines of a specific page\n- `head -80 /page-one.mdx /page-two.mdx /section/page-three.mdx` — read multiple pages in one call\n- `cat /some/page.mdx` — read a full page when you need everything\n- `cat /openapi/v3-openapi-apigee.json | jq '.paths | keys'` — list OpenAPI endpoints\n\nOpenAPI specs for this site are mounted under `/openapi`; run `find /openapi -type f` to list them. Use them to answer questions about endpoints, request/response schemas, parameters, and authentication.\n\nOutput is truncated to 30KB per call. Prefer targeted `rg -C` or `head -N` over broad `cat` on large files. To read only the relevant sections of a large file, use `rg -C 3 \"pattern\" /path/file.mdx`. Batch multiple file reads into a single `head` or `cat` call whenever possible.\n\nWhen referencing pages in your response to the user, convert filesystem paths to URL paths by removing the `.mdx` extension. For example, `/some/page.mdx` becomes `/some/page`.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "type": "string",
+                    "description": "A shell command to run against the virtualized documentation filesystem (e.g., `rg -il \"keyword\" /`, `tree / -L 2`, `head -80 /path/file.mdx`)."
+                  }
+                },
+                "required": [
+                  "command"
+                ]
+              },
+              "annotations": {
+                "title": "Query documentation filesystem",
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false
+              }
+            },
+            {
+              "name": "submit_feedback",
+              "title": "Submit documentation feedback",
+              "description": "Report a problem with this documentation site so the docs team can fix it. Use when a documentation page is incorrect, outdated, confusing, incomplete, or has a broken example. This is for feedback about the documentation content itself — not for product support requests or feedback about this tool or assistant.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The URL path of the documentation page the feedback is about (the page you were reading, without the `.mdx` extension)."
+                  },
+                  "feedback": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "A clear description of the documentation issue or suggestion — what is incorrect, outdated, missing, or confusing."
+                  }
+                },
+                "required": [
+                  "path",
+                  "feedback"
+                ]
+              },
+              "annotations": {
+                "title": "Submit documentation feedback",
+                "readOnlyHint": false,
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true
+              }
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "description",
+            "version",
+            "serverInfo",
+            "url",
+            "transport",
+            "capabilities",
+            "authentication",
+            "tools"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "version",
+            "url"
+          ]
+        }
+      },
+      {
+        "url": "https://docs.devin.ai/.well-known/agent-skills/index.json",
+        "status_code": 200,
+        "bytes": 578,
+        "sample": {
+          "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+          "skills": [
+            {
+              "name": "cognitionai",
+              "type": "skill-md",
+              "description": "Use when building, testing, and deploying code; fixing bugs; implementing features; running code reviews; automating engineering tasks; or orchestrating AI-powered development workflows. Devin is an autonomous AI software engineer that handles tasks from simple fixes to complex multi-step projects.",
+              "url": "/.well-known/agent-skills/cognitionai/skill.md",
+              "digest": "sha256:9ef2e2d4bc4451b86970fb056e24afaeac47674a1d860870f3d07ba4cfdf028a"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "$schema",
+            "skills"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "url"
+          ]
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-2.0/fable-5.2-launch.json",
+        "status_code": 200,
+        "bytes": 7649,
+        "sample": {
+          "models": [
+            "SWE-2 Flash",
+            "Claude Haiku 5.5",
+            "Claude Fable 5.1",
+            "GPT-6.1 Sol",
+            "Gemini 4 Carbon",
+            "Claude Sonnet 5.5",
+            "GPT-6 Astra",
+            "Claude Opus 5.5",
+            "Claude Fable 5.2"
+          ],
+          "colors": {
+            "SWE-2 Flash": "#6EDCFAD9",
+            "Claude Haiku 5.5": "#FF5833D9",
+            "Claude Fable 5.1": "#FF5833D9",
+            "GPT-6.1 Sol": "#10B552D9",
+            "Gemini 4 Carbon": "#D1A700D9",
+            "Claude Sonnet 5.5": "#FF5833D9",
+            "GPT-6 Astra": "#10B552D9",
+            "Claude Opus 5.5": "#FF5833D9",
+            "Claude Fable 5.2": "#FF5833D9"
+          },
+          "lab_colors": {
+            "Anthropic": "#FF5833D9",
+            "OpenAI": "#10B552D9",
+            "Google": "#D1A700D9"
+          },
+          "harness": {
+            "SWE-2 Flash": "devin",
+            "Claude Haiku 5.5": "claude-code",
+            "Claude Fable 5.1": "claude-code",
+            "GPT-6.1 Sol": "codex",
+            "Gemini 4 Carbon": "devin-cli",
+            "Claude Sonnet 5.5": "claude-code",
+            "GPT-6 Astra": "codex",
+            "Claude Opus 5.5": "claude-code",
+            "Claude Fable 5.2": "claude-code"
+          },
+          "efforts": {
+            "SWE-2 Flash": [
+              "low",
+              "max"
+            ],
+            "Claude Haiku 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Fable 5.1": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.1 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Carbon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Sonnet 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Opus 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Fable 5.2": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "subsets": {
+            "main": 132
+          },
+          "data": {
+            "SWE-2 Flash": {
+              "low": {
+                "main": {
+                  "correct": 0.2576,
+                  "new_score": 0.2317,
+                  "cost": 0.203
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2727,
+                  "new_score": 0.24,
+                  "cost": 0.2024
+                }
+              }
+            },
+            "Claude Haiku 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1168,
+                  "new_score": 0.1046,
+                  "cost": 0.065
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.15,
+                  "new_score": 0.1342,
+                  "cost": 0.097
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2076,
+                  "new_score": 0.1864,
+                  "cost": 0.139
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2477,
+                  "new_score": 0.2228,
+                  "cost": 0.226
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.305,
+                  "new_score": 0.2772,
+                  "cost": 0.366
+                }
+              }
+            },
+            "Claude Fable 5.1": {
+              "low": {
+                "main": {
+                  "correct": 0.2288,
+                  "new_score": 0.2059,
+                  "cost": 3.007
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2379,
+                  "new_score": 0.2147,
+                  "cost": 3.891
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2848,
+                  "new_score": 0.2567,
+                  "cost": 5.386
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3576,
+                  "new_score": 0.3244,
+                  "cost": 8.68
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3485,
+                  "new_score": 0.3167,
+                  "cost": 11.457
+                }
+              }
+            },
+            "GPT-6.1 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.2833,
+                  "new_score": 0.256,
+                  "cost": 0.341
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3227,
+                  "new_score": 0.2958,
+                  "cost": 0.492
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3482,
+                  "cost": 0.647
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.353,
+                  "new_score": 0.3233,
+                  "cost": 0.695
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4227,
+                  "new_score": 0.3895,
+                  "cost": 1.029
+                }
+              }
+            },
+            "Gemini 4 Carbon": {
+              "low": {
+                "main": {
+                  "correct": 0.3535,
+                  "new_score": 0.3188,
+                  "cost": 4.548
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4432,
+                  "new_score": 0.4,
+                  "cost": 4.044
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4167,
+                  "new_score": 0.3748,
+                  "cost": 4.434
+                }
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1062,
+                  "new_score": 0.0941,
+                  "cost": 0.369
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1576,
+                  "new_score": 0.1417,
+                  "cost": 0.482
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2428,
+                  "new_score": 0.219,
+                  "cost": 1.066
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3475,
+                  "cost": 3.315
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.45,
+                  "new_score": 0.4096,
+                  "cost": 19.941
+                }
+              }
+            },
+            "GPT-6 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.3424,
+                  "new_score": 0.3111,
+                  "cost": 2.437
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4015,
+                  "new_score": 0.3675,
+                  "cost": 3.493
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4136,
+                  "new_score": 0.3831,
+                  "cost": 4.277
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4485,
+                  "new_score": 0.4141,
+                  "cost": 4.539
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4621,
+                  "new_score": 0.4277,
+                  "cost": 6.676
+                }
+              }
+            },
+            "Claude Opus 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1636,
+                  "new_score": 0.1472,
+                  "cost": 0.746
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3303,
+                  "new_score": 0.301,
+                  "cost": 1.699
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3788,
+                  "new_score": 0.3453,
+                  "cost": 2.423
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4727,
+                  "new_score": 0.4338,
+                  "cost": 5.184
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.497,
+                  "new_score": 0.4545,
+                  "cost": 12.821
+                }
+              }
+            },
+            "Claude Fable 5.2": {
+              "low": {
+                "main": {
+                  "correct": 0.3742,
+                  "new_score": 0.342,
+                  "cost": 2.623
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4106,
+                  "new_score": 0.3759,
+                  "cost": 3.103
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4939,
+                  "new_score": 0.4529,
+                  "cost": 8.402
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.5348,
+                  "new_score": 0.4911,
+                  "cost": 17.734
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5,
+                  "new_score": 0.4565,
+                  "cost": 55.868
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "models",
+            "colors",
+            "lab_colors",
+            "harness",
+            "efforts",
+            "subsets",
+            "data"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "GPT-6.1 Sol",
+            "GPT-6 Astra"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=55.868",
+            "cost=17.734",
+            "cost=8.402",
+            "cost=3.103",
+            "cost=2.623",
+            "cost=12.821",
+            "cost=5.184",
+            "cost=2.423",
+            "cost=1.699",
+            "cost=0.746",
+            "cost=6.676",
+            "cost=4.539",
+            "cost=4.277",
+            "cost=3.493",
+            "cost=2.437",
+            "cost=19.941",
+            "cost=3.315",
+            "cost=1.066",
+            "cost=0.482",
+            "cost=0.369",
+            "cost=4.434",
+            "cost=4.044",
+            "cost=4.548",
+            "cost=1.029",
+            "cost=0.695",
+            "cost=0.647",
+            "cost=0.492",
+            "cost=0.341",
+            "cost=11.457",
+            "cost=8.68",
+            "cost=5.386",
+            "cost=3.891",
+            "cost=3.007",
+            "cost=0.366",
+            "cost=0.226",
+            "cost=0.139",
+            "cost=0.097",
+            "cost=0.065",
+            "cost=0.2024",
+            "cost=0.203"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-2.0/gemini-4-neon-launch.json",
+        "status_code": 200,
+        "bytes": 8921,
+        "sample": {
+          "models": [
+            "SWE-2",
+            "Gemini 4 Argon",
+            "Claude Haiku 5.5",
+            "Gemini 4 Hydrogen",
+            "GPT-6.2 Sol",
+            "Gemini 4 Carbon",
+            "Claude Sonnet 5.5",
+            "GPT-6.2 Astra",
+            "Gemini 4 Neon",
+            "Claude Opus 5.5",
+            "Claude Fable 5.2"
+          ],
+          "colors": {
+            "SWE-2": "#3ABBDED9",
+            "Gemini 4 Argon": "#D1A700D9",
+            "Claude Haiku 5.5": "#FF5833D9",
+            "Gemini 4 Hydrogen": "#D1A700D9",
+            "GPT-6.2 Sol": "#10B552D9",
+            "Gemini 4 Carbon": "#D1A700D9",
+            "Claude Sonnet 5.5": "#FF5833D9",
+            "GPT-6.2 Astra": "#10B552D9",
+            "Gemini 4 Neon": "#D1A700D9",
+            "Claude Opus 5.5": "#FF5833D9",
+            "Claude Fable 5.2": "#FF5833D9"
+          },
+          "harness": {
+            "SWE-2": "devin",
+            "Gemini 4 Argon": "devin-cli",
+            "Claude Haiku 5.5": "claude-code",
+            "Gemini 4 Hydrogen": "antigravity-cli",
+            "GPT-6.2 Sol": "codex",
+            "Gemini 4 Carbon": "antigravity-cli",
+            "Claude Sonnet 5.5": "claude-code",
+            "GPT-6.2 Astra": "codex",
+            "Gemini 4 Neon": "antigravity-cli",
+            "Claude Opus 5.5": "claude-code",
+            "Claude Fable 5.2": "claude-code"
+          },
+          "efforts": {
+            "SWE-2": [
+              "medium",
+              "high",
+              "max"
+            ],
+            "Gemini 4 Argon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Haiku 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Hydrogen": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "GPT-6.2 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Carbon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Sonnet 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.2 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Neon": [
+              "low",
+              "medium",
+              "high",
+              "xhigh"
+            ],
+            "Claude Opus 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Fable 5.2": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "subsets": {
+            "main": 132
+          },
+          "data": {
+            "SWE-2": {
+              "medium": {
+                "main": {
+                  "correct": 0.1833,
+                  "new_score": 0.162,
+                  "cost": 0.442
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2712,
+                  "new_score": 0.2407,
+                  "cost": 0.958
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2697,
+                  "new_score": 0.2399,
+                  "cost": 1.261
+                }
+              }
+            },
+            "Gemini 4 Argon": {
+              "low": {
+                "main": {
+                  "correct": 0.2485,
+                  "new_score": 0.2241,
+                  "cost": 3.977
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2712,
+                  "new_score": 0.2443,
+                  "cost": 5.688
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3061,
+                  "new_score": 0.2763,
+                  "cost": 6.514
+                }
+              }
+            },
+            "Claude Haiku 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1182,
+                  "new_score": 0.1059,
+                  "cost": 0.065
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1576,
+                  "new_score": 0.1405,
+                  "cost": 0.097
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2152,
+                  "new_score": 0.1927,
+                  "cost": 0.139
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2545,
+                  "new_score": 0.2292,
+                  "cost": 0.226
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.3186,
+                  "new_score": 0.2893,
+                  "cost": 0.366
+                }
+              }
+            },
+            "Gemini 4 Hydrogen": {
+              "low": {
+                "main": {
+                  "correct": 0.1187,
+                  "new_score": 0.1052,
+                  "cost": 0.353
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3157,
+                  "new_score": 0.2821,
+                  "cost": 0.901
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3823,
+                  "cost": 2.404
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4318,
+                  "new_score": 0.3887,
+                  "cost": 4.953
+                }
+              }
+            },
+            "GPT-6.2 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.3662,
+                  "new_score": 0.3314,
+                  "cost": 0.402
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3829,
+                  "cost": 0.685
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4394,
+                  "new_score": 0.3972,
+                  "cost": 0.876
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4394,
+                  "new_score": 0.3978,
+                  "cost": 0.98
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4823,
+                  "new_score": 0.4376,
+                  "cost": 1.287
+                }
+              }
+            },
+            "Gemini 4 Carbon": {
+              "low": {
+                "main": {
+                  "correct": 0.346,
+                  "new_score": 0.3153,
+                  "cost": 7.723
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.452,
+                  "new_score": 0.409,
+                  "cost": 4.486
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4692,
+                  "new_score": 0.4262,
+                  "cost": 5.057
+                }
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1091,
+                  "new_score": 0.0966,
+                  "cost": 0.369
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1667,
+                  "new_score": 0.1496,
+                  "cost": 0.482
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2545,
+                  "new_score": 0.2295,
+                  "cost": 1.066
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4,
+                  "new_score": 0.365,
+                  "cost": 3.315
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4636,
+                  "new_score": 0.4224,
+                  "cost": 19.941
+                }
+              }
+            },
+            "GPT-6.2 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3807,
+                  "cost": 1.415
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4647,
+                  "new_score": 0.422,
+                  "cost": 2.469
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4773,
+                  "new_score": 0.4356,
+                  "cost": 3.952
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4849,
+                  "new_score": 0.4412,
+                  "cost": 4.289
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4823,
+                  "new_score": 0.4419,
+                  "cost": 5.966
+                }
+              }
+            },
+            "Gemini 4 Neon": {
+              "low": {
+                "main": {
+                  "correct": 0.3056,
+                  "new_score": 0.2741,
+                  "cost": 0.959
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3816,
+                  "cost": 2.174
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.5076,
+                  "new_score": 0.4624,
+                  "cost": 4.382
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4924,
+                  "new_score": 0.4483,
+                  "cost": 7.666
+                }
+              }
+            },
+            "Claude Opus 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1652,
+                  "new_score": 0.1485,
+                  "cost": 0.746
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3455,
+                  "new_score": 0.3143,
+                  "cost": 1.699
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3985,
+                  "new_score": 0.3627,
+                  "cost": 2.423
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4879,
+                  "new_score": 0.4472,
+                  "cost": 5.184
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5182,
+                  "new_score": 0.4734,
+                  "cost": 12.821
+                }
+              }
+            },
+            "Claude Fable 5.2": {
+              "low": {
+                "main": {
+                  "correct": 0.3864,
+                  "new_score": 0.3526,
+                  "cost": 2.623
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4242,
+                  "new_score": 0.3878,
+                  "cost": 3.103
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.5045,
+                  "new_score": 0.4624,
+                  "cost": 8.402
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.547,
+                  "new_score": 0.5018,
+                  "cost": 17.734
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5273,
+                  "new_score": 0.4823,
+                  "cost": 55.868
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "models",
+            "colors",
+            "harness",
+            "efforts",
+            "subsets",
+            "data"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "GPT-6.2 Sol",
+            "GPT-6.2 Astra"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=55.868",
+            "cost=17.734",
+            "cost=8.402",
+            "cost=3.103",
+            "cost=2.623",
+            "cost=12.821",
+            "cost=5.184",
+            "cost=2.423",
+            "cost=1.699",
+            "cost=0.746",
+            "cost=7.666",
+            "cost=4.382",
+            "cost=2.174",
+            "cost=0.959",
+            "cost=5.966",
+            "cost=4.289",
+            "cost=3.952",
+            "cost=2.469",
+            "cost=1.415",
+            "cost=19.941",
+            "cost=3.315",
+            "cost=1.066",
+            "cost=0.482",
+            "cost=0.369",
+            "cost=5.057",
+            "cost=4.486",
+            "cost=7.723",
+            "cost=1.287",
+            "cost=0.98",
+            "cost=0.876",
+            "cost=0.685",
+            "cost=0.402",
+            "cost=4.953",
+            "cost=2.404",
+            "cost=0.901",
+            "cost=0.353",
+            "cost=0.366",
+            "cost=0.226",
+            "cost=0.139",
+            "cost=0.097",
+            "cost=0.065",
+            "cost=6.514",
+            "cost=5.688",
+            "cost=3.977",
+            "cost=1.261",
+            "cost=0.958",
+            "cost=0.442"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-2.0/gemini-4-carbon-launch.json",
+        "status_code": 200,
+        "bytes": 7228,
+        "sample": {
+          "models": [
+            "SWE-2 Flash",
+            "Gemini 4 Argon",
+            "Claude Haiku 5.5",
+            "GPT-6.1 Sol",
+            "Gemini 4 Carbon",
+            "Claude Sonnet 5.5",
+            "GPT-6 Astra",
+            "Claude Opus 5.5",
+            "Claude Fable 5.2"
+          ],
+          "colors": {
+            "SWE-2 Flash": "#6EDCFAD9",
+            "Gemini 4 Argon": "#D1A700D9",
+            "Claude Haiku 5.5": "#FF5833D9",
+            "GPT-6.1 Sol": "#10B552D9",
+            "Gemini 4 Carbon": "#D1A700D9",
+            "Claude Sonnet 5.5": "#FF5833D9",
+            "GPT-6 Astra": "#10B552D9",
+            "Claude Opus 5.5": "#FF5833D9",
+            "Claude Fable 5.2": "#FF5833D9"
+          },
+          "harness": {
+            "SWE-2 Flash": "devin",
+            "Gemini 4 Argon": "devin-cli",
+            "Claude Haiku 5.5": "claude-code",
+            "GPT-6.1 Sol": "codex",
+            "Gemini 4 Carbon": "devin-cli",
+            "Claude Sonnet 5.5": "claude-code",
+            "GPT-6 Astra": "codex",
+            "Claude Opus 5.5": "claude-code",
+            "Claude Fable 5.2": "claude-code"
+          },
+          "efforts": {
+            "SWE-2 Flash": [
+              "low",
+              "max"
+            ],
+            "Gemini 4 Argon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Haiku 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6.1 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Carbon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Sonnet 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Opus 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Fable 5.2": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "subsets": {
+            "main": 132
+          },
+          "data": {
+            "SWE-2 Flash": {
+              "low": {
+                "main": {
+                  "correct": 0.2576,
+                  "new_score": 0.2317,
+                  "cost": 0.203
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2727,
+                  "new_score": 0.24,
+                  "cost": 0.2024
+                }
+              }
+            },
+            "Gemini 4 Argon": {
+              "low": {
+                "main": {
+                  "correct": 0.2379,
+                  "new_score": 0.2147,
+                  "cost": 3.977
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2606,
+                  "new_score": 0.2345,
+                  "cost": 5.688
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2909,
+                  "new_score": 0.263,
+                  "cost": 6.514
+                }
+              }
+            },
+            "Claude Haiku 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1168,
+                  "new_score": 0.1046,
+                  "cost": 0.065
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.15,
+                  "new_score": 0.1342,
+                  "cost": 0.097
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2076,
+                  "new_score": 0.1864,
+                  "cost": 0.139
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2477,
+                  "new_score": 0.2228,
+                  "cost": 0.226
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.305,
+                  "new_score": 0.2772,
+                  "cost": 0.366
+                }
+              }
+            },
+            "GPT-6.1 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.2833,
+                  "new_score": 0.256,
+                  "cost": 0.341
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3227,
+                  "new_score": 0.2958,
+                  "cost": 0.492
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3482,
+                  "cost": 0.647
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.353,
+                  "new_score": 0.3233,
+                  "cost": 0.695
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4227,
+                  "new_score": 0.3895,
+                  "cost": 1.029
+                }
+              }
+            },
+            "Gemini 4 Carbon": {
+              "low": {
+                "main": {
+                  "correct": 0.3535,
+                  "new_score": 0.3188,
+                  "cost": 4.548
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4432,
+                  "new_score": 0.4,
+                  "cost": 4.044
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4167,
+                  "new_score": 0.3748,
+                  "cost": 4.434
+                }
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1062,
+                  "new_score": 0.0941,
+                  "cost": 0.369
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1576,
+                  "new_score": 0.1417,
+                  "cost": 0.482
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2428,
+                  "new_score": 0.219,
+                  "cost": 1.066
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3475,
+                  "cost": 3.315
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.45,
+                  "new_score": 0.4096,
+                  "cost": 19.941
+                }
+              }
+            },
+            "GPT-6 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.3424,
+                  "new_score": 0.3111,
+                  "cost": 2.437
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4015,
+                  "new_score": 0.3675,
+                  "cost": 3.493
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4136,
+                  "new_score": 0.3831,
+                  "cost": 4.277
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4485,
+                  "new_score": 0.4141,
+                  "cost": 4.539
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4621,
+                  "new_score": 0.4277,
+                  "cost": 6.676
+                }
+              }
+            },
+            "Claude Opus 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1636,
+                  "new_score": 0.1472,
+                  "cost": 0.746
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3303,
+                  "new_score": 0.301,
+                  "cost": 1.699
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3788,
+                  "new_score": 0.3453,
+                  "cost": 2.423
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4727,
+                  "new_score": 0.4338,
+                  "cost": 5.184
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.497,
+                  "new_score": 0.4545,
+                  "cost": 12.821
+                }
+              }
+            },
+            "Claude Fable 5.2": {
+              "low": {
+                "main": {
+                  "correct": 0.3742,
+                  "new_score": 0.342,
+                  "cost": 2.623
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4106,
+                  "new_score": 0.3759,
+                  "cost": 3.103
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4939,
+                  "new_score": 0.4529,
+                  "cost": 8.402
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.5348,
+                  "new_score": 0.4911,
+                  "cost": 17.734
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5,
+                  "new_score": 0.4565,
+                  "cost": 55.868
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "models",
+            "colors",
+            "harness",
+            "efforts",
+            "subsets",
+            "data"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "GPT-6.1 Sol",
+            "GPT-6 Astra"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=55.868",
+            "cost=17.734",
+            "cost=8.402",
+            "cost=3.103",
+            "cost=2.623",
+            "cost=12.821",
+            "cost=5.184",
+            "cost=2.423",
+            "cost=1.699",
+            "cost=0.746",
+            "cost=6.676",
+            "cost=4.539",
+            "cost=4.277",
+            "cost=3.493",
+            "cost=2.437",
+            "cost=19.941",
+            "cost=3.315",
+            "cost=1.066",
+            "cost=0.482",
+            "cost=0.369",
+            "cost=4.434",
+            "cost=4.044",
+            "cost=4.548",
+            "cost=1.029",
+            "cost=0.695",
+            "cost=0.647",
+            "cost=0.492",
+            "cost=0.341",
+            "cost=0.366",
+            "cost=0.226",
+            "cost=0.139",
+            "cost=0.097",
+            "cost=0.065",
+            "cost=6.514",
+            "cost=5.688",
+            "cost=3.977",
+            "cost=0.2024",
+            "cost=0.203"
+          ],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://devin.ai/data/frontier-code-2.0/gemini-4-hydrogen-launch.json",
+        "status_code": 200,
+        "bytes": 7962,
+        "sample": {
+          "models": [
+            "SWE-2 Flash",
+            "Gemini 4 Argon",
+            "Claude Haiku 5.5",
+            "Gemini 4 Hydrogen",
+            "GPT-6.1 Sol",
+            "Gemini 4 Carbon",
+            "Claude Sonnet 5.5",
+            "GPT-6 Astra",
+            "Claude Opus 5.5",
+            "Claude Fable 5.2"
+          ],
+          "colors": {
+            "SWE-2 Flash": "#6EDCFAD9",
+            "Gemini 4 Argon": "#D1A700D9",
+            "Claude Haiku 5.5": "#FF5833D9",
+            "Gemini 4 Hydrogen": "#D1A700D9",
+            "GPT-6.1 Sol": "#10B552D9",
+            "Gemini 4 Carbon": "#D1A700D9",
+            "Claude Sonnet 5.5": "#FF5833D9",
+            "GPT-6 Astra": "#10B552D9",
+            "Claude Opus 5.5": "#FF5833D9",
+            "Claude Fable 5.2": "#FF5833D9"
+          },
+          "lab_colors": {
+            "Anthropic": "#FF5833D9",
+            "OpenAI": "#10B552D9",
+            "Google": "#D1A700D9"
+          },
+          "harness": {
+            "SWE-2 Flash": "devin",
+            "Gemini 4 Argon": "devin-cli",
+            "Claude Haiku 5.5": "claude-code",
+            "Gemini 4 Hydrogen": "antigravity-cli",
+            "GPT-6.1 Sol": "codex",
+            "Gemini 4 Carbon": "devin-cli",
+            "Claude Sonnet 5.5": "claude-code",
+            "GPT-6 Astra": "codex",
+            "Claude Opus 5.5": "claude-code",
+            "Claude Fable 5.2": "claude-code"
+          },
+          "efforts": {
+            "SWE-2 Flash": [
+              "low",
+              "max"
+            ],
+            "Gemini 4 Argon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Haiku 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Hydrogen": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "GPT-6.1 Sol": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Gemini 4 Carbon": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "Claude Sonnet 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "GPT-6 Astra": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Opus 5.5": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "Claude Fable 5.2": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
+          "subsets": {
+            "main": 132
+          },
+          "data": {
+            "SWE-2 Flash": {
+              "low": {
+                "main": {
+                  "correct": 0.2576,
+                  "new_score": 0.2317,
+                  "cost": 0.203
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.2727,
+                  "new_score": 0.24,
+                  "cost": 0.2024
+                }
+              }
+            },
+            "Gemini 4 Argon": {
+              "low": {
+                "main": {
+                  "correct": 0.2379,
+                  "new_score": 0.2147,
+                  "cost": 3.977
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.2606,
+                  "new_score": 0.2345,
+                  "cost": 5.688
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2909,
+                  "new_score": 0.263,
+                  "cost": 6.514
+                }
+              }
+            },
+            "Claude Haiku 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1168,
+                  "new_score": 0.1046,
+                  "cost": 0.065
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.15,
+                  "new_score": 0.1342,
+                  "cost": 0.097
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2076,
+                  "new_score": 0.1864,
+                  "cost": 0.139
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.2477,
+                  "new_score": 0.2228,
+                  "cost": 0.226
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.305,
+                  "new_score": 0.2772,
+                  "cost": 0.366
+                }
+              }
+            },
+            "Gemini 4 Hydrogen": {
+              "low": {
+                "main": {
+                  "correct": 0.1187,
+                  "new_score": 0.1052,
+                  "cost": 0.353
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3157,
+                  "new_score": 0.2821,
+                  "cost": 0.901
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4217,
+                  "new_score": 0.3823,
+                  "cost": 2.404
+                }
+              }
+            },
+            "GPT-6.1 Sol": {
+              "low": {
+                "main": {
+                  "correct": 0.2833,
+                  "new_score": 0.256,
+                  "cost": 0.341
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3227,
+                  "new_score": 0.2958,
+                  "cost": 0.492
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3482,
+                  "cost": 0.647
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.353,
+                  "new_score": 0.3233,
+                  "cost": 0.695
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4227,
+                  "new_score": 0.3895,
+                  "cost": 1.029
+                }
+              }
+            },
+            "Gemini 4 Carbon": {
+              "low": {
+                "main": {
+                  "correct": 0.3535,
+                  "new_score": 0.3188,
+                  "cost": 4.548
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4432,
+                  "new_score": 0.4,
+                  "cost": 4.044
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4167,
+                  "new_score": 0.3748,
+                  "cost": 4.434
+                }
+              }
+            },
+            "Claude Sonnet 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1062,
+                  "new_score": 0.0941,
+                  "cost": 0.369
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.1576,
+                  "new_score": 0.1417,
+                  "cost": 0.482
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.2428,
+                  "new_score": 0.219,
+                  "cost": 1.066
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.3803,
+                  "new_score": 0.3475,
+                  "cost": 3.315
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.45,
+                  "new_score": 0.4096,
+                  "cost": 19.941
+                }
+              }
+            },
+            "GPT-6 Astra": {
+              "low": {
+                "main": {
+                  "correct": 0.3424,
+                  "new_score": 0.3111,
+                  "cost": 2.437
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4015,
+                  "new_score": 0.3675,
+                  "cost": 3.493
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4136,
+                  "new_score": 0.3831,
+                  "cost": 4.277
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4485,
+                  "new_score": 0.4141,
+                  "cost": 4.539
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.4621,
+                  "new_score": 0.4277,
+                  "cost": 6.676
+                }
+              }
+            },
+            "Claude Opus 5.5": {
+              "low": {
+                "main": {
+                  "correct": 0.1636,
+                  "new_score": 0.1472,
+                  "cost": 0.746
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.3303,
+                  "new_score": 0.301,
+                  "cost": 1.699
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.3788,
+                  "new_score": 0.3453,
+                  "cost": 2.423
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.4727,
+                  "new_score": 0.4338,
+                  "cost": 5.184
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.497,
+                  "new_score": 0.4545,
+                  "cost": 12.821
+                }
+              }
+            },
+            "Claude Fable 5.2": {
+              "low": {
+                "main": {
+                  "correct": 0.3742,
+                  "new_score": 0.342,
+                  "cost": 2.623
+                }
+              },
+              "medium": {
+                "main": {
+                  "correct": 0.4106,
+                  "new_score": 0.3759,
+                  "cost": 3.103
+                }
+              },
+              "high": {
+                "main": {
+                  "correct": 0.4939,
+                  "new_score": 0.4529,
+                  "cost": 8.402
+                }
+              },
+              "xhigh": {
+                "main": {
+                  "correct": 0.5348,
+                  "new_score": 0.4911,
+                  "cost": 17.734
+                }
+              },
+              "max": {
+                "main": {
+                  "correct": 0.5,
+                  "new_score": 0.4565,
+                  "cost": 55.868
+                }
+              }
+            }
+          }
+        },
+        "inside_summary": {
+          "top_keys": [
+            "models",
+            "colors",
+            "lab_colors",
+            "harness",
+            "efforts",
+            "subsets",
+            "data"
+          ],
+          "model_ids": [
+            "claude-code",
+            "codex",
+            "GPT-6.1 Sol",
+            "GPT-6 Astra"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [
+            "cost=55.868",
+            "cost=17.734",
+            "cost=8.402",
+            "cost=3.103",
+            "cost=2.623",
+            "cost=12.821",
+            "cost=5.184",
+            "cost=2.423",
+            "cost=1.699",
+            "cost=0.746",
+            "cost=6.676",
+            "cost=4.539",
+            "cost=4.277",
+            "cost=3.493",
+            "cost=2.437",
+            "cost=19.941",
+            "cost=3.315",
+            "cost=1.066",
+            "cost=0.482",
+            "cost=0.369",
+            "cost=4.434",
+            "cost=4.044",
+            "cost=4.548",
+            "cost=1.029",
+            "cost=0.695",
+            "cost=0.647",
+            "cost=0.492",
+            "cost=0.341",
+            "cost=2.404",
+            "cost=0.901",
+            "cost=0.353",
+            "cost=0.366",
+            "cost=0.226",
+            "cost=0.139",
+            "cost=0.097",
+            "cost=0.065",
+            "cost=6.514",
+            "cost=5.688",
+            "cost=3.977",
+            "cost=0.2024",
+            "cost=0.203"
+          ],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [
+      {
+        "file": "2ca7a6a35d048255_0haga7uu548id.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "5925eacdc6fb2d97_app-initial-DHNG0zFG.js",
+        "items": [
+          "swe-2-medium",
+          "swe-2-high",
+          "swe-2-max",
+          "swe-2-priority-medium",
+          "swe-2-priority-high",
+          "swe-2-priority-max",
+          "swe-2-flash-medium",
+          "swe-2-flash-high",
+          "swe-2-flash-max",
+          "swe-2-flash-lightning-medium",
+          "swe-2-flash-lightning-high",
+          "swe-2-flash-lightning-max",
+          "opus-5-5",
+          "gpt-6-1-sol",
+          "gpt-6-sol",
+          "gpt-5-6",
+          "gpt-6-astra",
+          "swe-2-lightning-medium",
+          "swe-2-lightning-high",
+          "swe-2-lightning-max",
+          "fable-5-1"
+        ]
+      },
+      {
+        "file": "5d0e4d7dfe9bbcbe_1bk-4lipvpsrc.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "5e75f5d163a14c01_2dejy928etjr0.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "68169b02695d592f_2jgb1pz1wfvzh.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "7ac28b7672c09207_1i8k4thoc3aay.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "87511a80c7e4904f_0ihse_-ndhal_.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "8bb505e3ed245332_0hcnrh5-qkhch.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "8e21a80e76a195e0_app-initial-PTNONdgP.js",
+        "items": [
+          "text-10",
+          "text-11",
+          "text-12",
+          "text-13",
+          "text-14",
+          "text-15",
+          "text-16",
+          "text-17",
+          "text-18",
+          "text-20"
+        ]
+      },
+      {
+        "file": "9ec8199c6cf40bc4_2wykznc4dfejg.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+        "items": [
+          "Claude Fable 5.1",
+          "GPT-6 Astra",
+          "GPT-5.6 Sol",
+          "Claude Opus 5"
+        ]
+      },
+      {
+        "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+        "items": [
+          "SWE-2 High",
+          "GPT-5.6 Luna High Thinking",
+          "SWE-1.7 Medium",
+          "GLM-5.2 High",
+          "GPT-5.6 Sol High Thinking"
+        ]
+      },
+      {
+        "file": "a64e4a6d1a037551_0pi4qjxg1z6ja.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "c7b9ab48abc89e5c_2glvpv-3yqu68.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "cba52fdcc6890223_3vaj18oex1vjn.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "e349b790ef4d3764_3xpty_yhz6dl-.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "ea89b99abf07a35a_0_5uh9vb74pdo.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "fd3fe5e761c1a08d_45b-n73zff1m9.js",
+        "items": [
+          "bg-1",
+          "bg-2",
+          "bg-3",
+          "bg-4",
+          "bg-5",
+          "bg-6"
+        ]
+      },
+      {
+        "file": "wc_d6c8249416_deobfuscated.js",
+        "items": [
+          "swe-2-medium",
+          "swe-2-high",
+          "swe-2-max",
+          "swe-2-priority-medium",
+          "swe-2-priority-high",
+          "swe-2-priority-max",
+          "swe-2-flash-medium",
+          "swe-2-flash-high",
+          "swe-2-flash-max",
+          "swe-2-flash-lightning-medium",
+          "swe-2-flash-lightning-high",
+          "swe-2-flash-lightning-max",
+          "opus-5-5",
+          "gpt-6-1-sol",
+          "gpt-6-sol",
+          "gpt-5-6",
+          "gpt-6-astra",
+          "swe-2-lightning-medium",
+          "swe-2-lightning-high",
+          "swe-2-lightning-max",
+          "fable-5-1"
+        ]
+      }
+    ],
+    "api_calls": [
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/integrations/tracker/connections",
+        "body_keys": []
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/validate-url",
+        "body_keys": [
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections",
+        "body_keys": [
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/jira-cloud",
+        "body_keys": [
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/api",
+        "body_keys": [
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/webhook-secret",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "PATCH",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/settings",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/service-token",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/health",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "DELETE",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "DELETE",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth/url",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/integrations/tracker/connections/{tracker_connection_id}/search",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/sessions/{devin_id}/work-items",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/sessions/{devin_id}/work-items",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "DELETE",
+        "url": "/sessions/{devin_id}/work-items/{link_id}",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/integrations/tracker/items/views",
+        "body_keys": [
+          "body"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/devin/{devin_id}/slack-link",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/{org_id}/integrations/slack/workspaces/{workspace_id}/authorization",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/{org_id}/integrations/slack/authorize",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/{org_id}/integrations/slack/can-migrate",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/{org_id}/integrations/slack/complete-migration",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/{org_id}/integrations/slack/workspaces/refresh",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/{org_id}/workflow-runs/{run_id}",
+        "body_keys": [
+          "params"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/billing/startup-program/grant-eligibility",
+        "body_keys": [
+          "signal"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/billing/startup-program/claim",
+        "body_keys": []
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "GET",
+        "url": "/account/terms",
+        "body_keys": [
+          "timeout",
+          "retry"
+        ]
+      },
+      {
+        "file": "46b0e3cd37e69b69_app-initial-DPdo-uOi.js",
+        "method": "POST",
+        "url": "/account/terms/accept",
+        "body_keys": [
+          "body",
+          "timeout",
+          "retry"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/account-session-groups/organizations",
+        "body_keys": [
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/account-session-groups/people",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/account-session-groups",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/suggested",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/account-session-groups/session-assignments",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/session-assignments",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}/usage",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}/analytics/daily",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}/sessions/usage",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}/prs",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "POST",
+        "url": "/sessions/acu-consumption",
+        "body_keys": [
+          "body",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/{session_group_id}/users/usage",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/analytics/overview",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/analytics/export",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/account-session-groups/review/inbox",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/review/inbox",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/analytics/rollup",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "POST",
+        "url": "/{org_id}/session-groups",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "PATCH",
+        "url": "/{org_id}/session-groups/{session_group_id}",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "POST",
+        "url": "/{org_id}/session-groups/{session_group_id}/merge",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "POST",
+        "url": "/{org_id}/session-groups/{session_group_id}/members",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "GET",
+        "url": "/{org_id}/session-groups/sessions/{devin_id}/pending-suggestion",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "POST",
+        "url": "/{org_id}/session-groups/suggestions/{suggestion_id}/resolve",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "6e4263ba6e7d626c_app-initial-BlIcbxua.js",
+        "method": "PUT",
+        "url": "/{org_id}/session-groups/sessions/{devin_id}",
+        "body_keys": [
+          "params",
+          "body"
+        ]
+      },
+      {
+        "file": "e9719fc96aa8f116_app-initial-DfiQU8_-.js",
+        "method": "GET",
+        "url": "/admin/site-banner/{banner_type}",
+        "body_keys": [
+          "params",
+          "signal"
+        ]
+      }
+    ],
+    "proxy_hosts": [],
+    "template_urls": [
+      "http://redacted.invalid",
+      "https://${n}/-/blob/${e}/${a}",
+      "https://${n}/blob/${e}/${a}",
+      "https://admin.devin.info",
+      "https://api.devin.ai",
+      "https://api.devinenterprise.com",
+      "https://github.com/${n}/blob/${e}/${a}",
+      "https://github.com/jesseweed/seti-ui/commit/2d6c5e68b4ded73c92dac291845ee44e1182d511",
+      "https://player.vimeo.com/video/${i}?h=00000000&autoplay=1",
+      "https://windsurf.com/api/windsurf/download-redirect?build=${e}&isNext=${t}"
+    ],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://app.devin.ai/api/analytics/ingest",
+        "status_code": 405
+      },
+      {
+        "url": "https://app.devin.ai/assets/g",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/i",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/$%7Be%7D",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/%60+e+%60",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/-e/this.pl",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-85sQOzsr.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-BPex_zub.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/app-initial-7QH58d7Y.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-B_ZQTxHJ.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-CmBoJnPr.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-CVdbaFvc.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-CPM-_h0y.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-CjAYTonI.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-DoPmCjMl.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-itwPt6D8.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/lib-initial-vSW5hyYK.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/rolldown-runtime-C0FnF6B9.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/DesktopHandler-CuMJcOud-BIOLEVxx.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/BaseForesightModule-Bmfn8kzE-Rddaai3D.js",
+        "status_code": 403
+      },
+      {
+        "url": "https://app.devin.ai/assets/assets/TouchDeviceHandler-BOjTn6rF-Bg3YkmYu.js",
+        "status_code": 403
+      }
+    ],
+    "interesting_subdomains": [
+      "api.devin.ai",
+      "auth.beta.devin.ai",
+      "git-manager.beta.devin.ai",
+      "p4proxy.beta.devin.ai"
+    ],
+    "katana_urls": [
+      "https://auth.beta.devin.ai/",
+      "https://app.devin.ai/assets/manifest.json",
+      "https://app.devin.ai/assets/rolldown-runtime-C0FnF6B9.js",
+      "https://app.devin.ai/assets/lib-initial-DxSihMPO.js",
+      "https://app.devin.ai/assets/lib-initial-BPex_zub.js",
+      "https://app.devin.ai/assets/lib-initial-85sQOzsr.js",
+      "https://app.devin.ai/assets/lib-initial-itwPt6D8.js",
+      "https://app.devin.ai/assets/lib-initial-CjAYTonI.js",
+      "https://app.devin.ai/assets/lib-initial-B_ZQTxHJ.js",
+      "https://app.devin.ai/assets/lib-initial-CPM-_h0y.js",
+      "https://app.devin.ai/assets/lib-initial-DoPmCjMl.js",
+      "https://app.devin.ai/assets/app-initial-7QH58d7Y.js",
+      "https://app.devin.ai/assets/lib-initial-CmBoJnPr.js",
+      "https://app.devin.ai/assets/lib-initial-CVdbaFvc.js",
+      "https://app.devin.ai/assets/lib-initial-vSW5hyYK.js",
+      "https://app.devin.ai/assets/app-initial-Bf--k94N.js",
+      "https://app.devin.ai/assets/app-initial-CrNNJlCF.js",
+      "https://app.devin.ai/assets/app-initial-BLQPF4MV.js",
+      "https://app.devin.ai/assets/app-initial-DccvWzlL.js",
+      "https://app.devin.ai/assets/app-initial-Dkcm3Uyc.js",
+      "https://app.devin.ai/assets/app-initial-DHNG0zFG.js",
+      "https://app.devin.ai/assets/app-initial-DhPcdyU6.js",
+      "https://app.devin.ai/assets/app-initial-BAy3fhrj.js",
+      "https://app.devin.ai/assets/lib-initial-CXjKksLv.js",
+      "https://app.devin.ai/assets/app-initial-CTPZblXx.js",
+      "https://app.devin.ai/assets/central-icons-BOiW_xgh.js",
+      "https://app.devin.ai/assets/lib-initial-4LfIg6_L.js",
+      "https://app.devin.ai/assets/app-initial-BLr97rpi.js",
+      "https://app.devin.ai/assets/app-initial-T905uUP3.js",
+      "https://app.devin.ai/assets/app-initial-CYvf2_ZR.js",
+      "https://app.devin.ai/assets/app-initial-SeoUmbep.js",
+      "https://app.devin.ai/assets/app-initial-DHnRGNWJ.js",
+      "https://app.devin.ai/assets/app-initial-BUAafEeR.js",
+      "https://app.devin.ai/assets/app-initial-CJA4vSd7.js",
+      "https://app.devin.ai/assets/app-initial-PTNONdgP.js",
+      "https://app.devin.ai/assets/app-initial-BqyFSXcS.js",
+      "https://app.devin.ai/assets/app-initial-UX5-mvXZ.js",
+      "https://app.devin.ai/assets/app-initial-v5DVZwpd.js",
+      "https://app.devin.ai/assets/app-initial-BdBFS7dC.js",
+      "https://app.devin.ai/assets/app-initial-CcK8QojG.js",
+      "https://app.devin.ai/assets/app-initial-DA_7fVrn.js",
+      "https://app.devin.ai/assets/app-initial-s_QGPXsz.js",
+      "https://app.devin.ai/assets/app-initial-Cd2bIS00.js",
+      "https://app.devin.ai/assets/app-initial-CIf27Lr5.js",
+      "https://app.devin.ai/assets/app-initial-DeCnEBR0.js",
+      "https://app.devin.ai/assets/app-initial-Bqx0MC5Q.js",
+      "https://app.devin.ai/assets/app-initial-CF4IMfIM.js",
+      "https://app.devin.ai/assets/app-initial-DX6WLi3l.js",
+      "https://app.devin.ai/assets/app-initial-BlIcbxua.js",
+      "https://app.devin.ai/assets/app-initial-DPdo-uOi.js",
+      "https://app.devin.ai/assets/app-initial-DiLedVUR.js",
+      "https://app.devin.ai/assets/app-initial-B5Z8OOGr.js",
+      "https://app.devin.ai/assets/app-initial-STqhl2jB.js",
+      "https://app.devin.ai/assets/app-initial-DfiQU8_-.js",
+      "https://app.devin.ai/assets/app-initial-DeaOXLks.js",
+      "https://app.devin.ai/assets/app-initial-_ijZaekX.js",
+      "https://app.devin.ai/assets/app-initial-CAsllCLn.js",
+      "https://app.devin.ai/assets/app-initial-DNe2I20h.js",
+      "https://app.devin.ai/assets/app-initial-BNVDF6vo.css",
+      "https://app.devin.ai/assets/main-2t5dWw7r.css",
+      "https://app.devin.ai/assets/splash-position-983efe89.js",
+      "https://app.devin.ai/assets/main-DIg4q3Je.js",
+      "https://app.devin.ai/RootLayout/design-system.css",
+      "https://app.devin.ai/ds/src/core/design-tokens.css",
+      "https://app.devin.ai/",
+      "https://api.devin.ai/",
+      "https://app.devin.ai/assets/assets/DesktopHandler-CuMJcOud-BIOLEVxx.js",
+      "https://app.devin.ai/assets/assets/rolldown-runtime-C0FnF6B9.js",
+      "https://app.devin.ai/assets/assets/app-initial-7QH58d7Y.js",
+      "https://app.devin.ai/assets/assets/lib-initial-CVdbaFvc.js",
+      "https://app.devin.ai/assets/assets/lib-initial-vSW5hyYK.js",
+      "https://app.devin.ai/assets/assets/lib-initial-B_ZQTxHJ.js",
+      "https://app.devin.ai/assets/assets/lib-initial-itwPt6D8.js",
+      "https://app.devin.ai/assets/assets/lib-initial-DoPmCjMl.js",
+      "https://app.devin.ai/assets/assets/lib-initial-CPM-_h0y.js",
+      "https://app.devin.ai/assets/assets/lib-initial-85sQOzsr.js",
+      "https://app.devin.ai/assets/assets/lib-initial-BPex_zub.js",
+      "https://app.devin.ai/assets/assets/lib-initial-CjAYTonI.js",
+      "https://app.devin.ai/assets/assets/lib-initial-CmBoJnPr.js",
+      "https://app.devin.ai/assets/assets/BaseForesightModule-Bmfn8kzE-Rddaai3D.js",
+      "https://app.devin.ai/assets/assets/ElementObservingModule-oSMdF509-CpIIapvg.js",
+      "https://app.devin.ai/assets/assets/lineSegmentIntersectsRect-qrQZ4bxA-DNqJxOlt.js",
+      "https://app.devin.ai/assets/assets/TouchDeviceHandler-BOjTn6rF-Bg3YkmYu.js",
+      "https://bit.ly/3cXEKWf",
+      "https://app.devin.ai/assets/DesktopHandler-CuMJcOud-BIOLEVxx.js",
+      "https://app.devin.ai/assets/TouchDeviceHandler-BOjTn6rF-Bg3YkmYu.js",
+      "https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md",
+      "https://app.devin.ai/assets/g",
+      "http://www.w3.org/2000/svg",
+      "https://app.devin.ai/assets/%60+e+%60",
+      "https://app.devin.ai/assets/$%7Be%7D",
+      "https://github.com/partykit/partykit",
+      "https://github.com/markedjs/marked.",
+      "https://app.devin.ai/assets/-e/this.pl",
+      "https://app.devin.ai/assets/editor.worker-Ck1fVOYb.js",
+      "https://devin.ai/customers",
+      "https://devin.ai/pricing",
+      "https://devin.ai/blog",
+      "https://devin.ai/demo",
+      "https://app.devin.ai/login"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 16,
+    "trufflehog_findings": [
+      {
+        "detector": "HubSpotApiKey",
+        "file": "results/devin.ai/chunks_unique/fc074d39eb1cfeca_0w9k4jjtpy744.js",
+        "redacted": "589f2e...2c15"
+      }
+    ],
+    "httpx_live": []
+  }
+}

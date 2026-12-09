@@ -1,0 +1,93 @@
+{
+  "target": "https://devin.ai/",
+  "host": "devin.ai",
+  "scope_apex": "devin.ai",
+  "duration_seconds": 170.4,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 115.79788348,
+    "Stage 2 (Chunks + AST)": 39.39347097099994,
+    "Stage 3 (Active Prober)": 14.61479516299994,
+    "Stage 4 (Rank & Save)": 2.0229999790899456e-06
+  },
+  "stats": {
+    "collected": 1062,
+    "live200": 13,
+    "liveother": 21,
+    "subdomains": 19,
+    "js_endpoints": 7,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 13,
+    "peer_arrays": 19,
+    "api_calls": 56,
+    "top_chunks": 20,
+    "katana_urls": 2064,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 16,
+    "trufflehog_findings": 1,
+    "nuclei": 0,
+    "duration_seconds": 170.4
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 2.9,
+      "detail": "chunks=13 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 14.1,
+      "detail": "scripts=57 xhr_json=2"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 25.6,
+      "detail": "38 found -> 19 live"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 124,
+      "duration_s": 90.2,
+      "detail": "urls=2064 chunks=295"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "parsed=89 routes=7 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 14.2,
+      "detail": "outputs=16"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "parsed=95 routes=7 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "findings=1"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 39.4,
+      "detail": "downloaded=169 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 2,
+      "duration_s": 0.4,
+      "detail": "candidates=800 live200=0"
+    }
+  ]
+}
