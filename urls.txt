@@ -1,9 +1,9 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://deepmind.google/
-https://www.volcengine.com/
-https://deepseek.com/
-https://api-docs.deepseek.com
-https://www.kimi.ai/
-https://chat.z.ai/
-https://www.kimi.com/en/docs
-https://docs.z.ai/
+https://higgsfield.ai/
+https://chatgpt.com/
+https://claude.ai/
+https://openai.com/
+https://antigravity.google/
+https://www.perplexity.ai/
+https://devin.ai/
+https://www.anthropic.com/
