@@ -7,6 +7,8 @@
   "stage4_budget_seconds": 45,
 
   "enable_cdp": true,
+  "enable_camoufox": true,
+  "camoufox_min_chunks": 10,
   "enable_subdomains": true,
   "enable_flag_replay": true,
   "enable_host_swaps": true,
@@ -19,9 +21,13 @@
   "max_probe_routes": 800,
   "request_timeout": 8,
 
-  "subfinder_timeout": 45,
-  "dnsx_timeout": 20,
+  "crtsh_timeout": 12,
+  "subfinder_timeout": 15,
+  "dnsx_timeout": 8,
   "max_subdomains": 1000,
   "max_child_rss_mb": 2200,
-  "ast_max_file_bytes": 4194304
+  "ast_max_file_bytes": 4194304,
+
+  "top_chunks_count": 20,
+  "agent_context_max_bytes": 1900000
 }

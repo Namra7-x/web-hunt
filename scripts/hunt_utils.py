@@ -526,13 +526,195 @@ def run_cmd(
 NOISE_QUERY_RE = re.compile(r"(?:^|&)(?:utm_[^=]+|_rsc|_bhlid|fbclid|gclid|mc_cid|mc_eid|ref|spm|hsenc|_hsmi|dd-api-key|dd-request-id|batch_time)=", re.I)
 NOISE_PATH_RE = re.compile(
     r"(?:/cdn-cgi/(?:challenge-platform|scripts|images|l/email-protection)|"
-    r"/api/v\d+/rum\b|/event_logging/|/_next/image\b)",
+    r"/api/v\d+/rum\b|/event_logging/|/_next/image\b|"
+    r"(?:^|/)sitemap[^/\s]*\.xml(?:[?#]|$)|"
+    r"/assets/favicon(?:[/?#]|$))",
     re.I,
 )
 
+# Zero-slop gate (v3): third-party consent/auth/tracking hosts never surface as leads.
+SLOP_HOST_PARTS = (
+    "securiti.ai", "accounts.google.com", "onetrust.com", "cookiebot",
+    "sentry.io", "datadoghq.com", "datadog.com", "stripe.com",
+    "doubleclick.net", "googletagmanager.com", "google-analytics.com",
+)
+LOCALE_ROOT_RE = re.compile(r"^/[a-z]{2}(?:-[A-Za-z]{2,4})?/?$")
+
 
 def is_noise_url(url: str) -> bool:
-    return bool(NOISE_PATH_RE.search(url or ""))
+    u = url or ""
+    if NOISE_PATH_RE.search(u):
+        return True
+    try:
+        p = urlparse(u)
+        host = (p.hostname or "").lower()
+        path = p.path or ""
+    except ValueError:
+        return False
+    if host and any(part in host for part in SLOP_HOST_PARTS):
+        return True
+    if path and LOCALE_ROOT_RE.match(path):
+        return True
+    return False
+
+
+def apex_swap_hosts(host: str) -> list[str]:
+    """Apex-aware swap candidates (v3 fix for broken 2-label apex swaps).
+
+    higgsfield.ai (2-label apex) -> dev./staging./beta./dev-api./staging-api./dev-edge.higgsfield.ai
+    api.higgsfield.ai -> legacy tag swaps on the first label + apex prefix swaps.
+    """
+    clean = (host or "").strip().lower().split(":")[0]
+    if clean.startswith("www."):
+        clean = clean[4:]
+    if not clean or "." not in clean:
+        return []
+    apex = extract_apex_domain(clean)[2]
+    out: list[str] = []
+    if clean == apex:
+        for p in ("dev.", "staging.", "beta.", "dev-api.", "staging-api.", "dev-edge."):
+            out.append(p + apex)
+        return out
+    parts = clean.split(".")
+    if len(parts) >= 2:
+        first, rest = parts[0], ".".join(parts[1:])
+        for tag in ("dev", "staging", "beta"):
+            out.append(f"{tag}-{first}.{rest}")
+            out.append(f"{first}-{tag}.{rest}")
+    for p in ("dev.", "staging.", "beta.", "dev-api.", "staging-api.", "dev-edge."):
+        cand = p + apex
+        if cand not in out:
+            out.append(cand)
+    return out
+
+
+def resolve_env_templates(env_maps: list[dict[str, Any]], template_urls: list[str], base_url: str) -> list[str]:
+    """Substitute env_map values (URLs or bare hashes) into https template literals."""
+    out: set[str] = set()
+    for em in (env_maps or [])[:40]:
+        mp = em.get("map") or {}
+        vals = [v for v in mp.values() if isinstance(v, str) and v]
+        if not vals:
+            continue
+        for tpl in template_urls or []:
+            if "${" not in tpl:
+                continue
+            t = urljoin(base_url, tpl) if tpl.startswith("/") else tpl
+            for val in vals:
+                subbed = re.sub(r"\$\{[^}]+\}", val, t)
+                norm = normalize_url(subbed, base_url)
+                if norm:
+                    out.add(norm)
+                if len(out) >= 100:
+                    return sorted(out)
+    return sorted(out)
+
+
+def looks_like_cloudflare_challenge(body: bytes | str | None, headers: dict[str, str] | None = None) -> bool:
+    if body is None:
+        text = ""
+    elif isinstance(body, bytes):
+        text = body[:16384].decode("utf-8", "replace").lower()
+    else:
+        text = str(body)[:16384].lower()
+    markers = (
+        "just a moment", "cdn-cgi/challenge-platform", "attention required",
+        "cf-turnstile", "enable javascript and cookies to continue",
+        "checking your browser before you access",
+    )
+    if any(m in text for m in markers):
+        return True
+    if headers:
+        server = str(headers.get("Server") or headers.get("server") or "").lower()
+        if "cloudflare" in server and "challenge" in text:
+            return True
+    return False
+
+
+_MODEL_LIKE_VALUE_RE = re.compile(r"^(?:gpt-|claude-|gemini-|llama|mistral|qwen|deepseek|codex|meta-|muse-|o[134][-_])", re.I)
+_MODEL_KEY_RE = re.compile(r"(model|slug|codename|variant)", re.I)
+_FLAG_CONTAINER_KEYS = {
+    "featureflags", "featuregates", "featureflagpayloads", "dynamicconfigs",
+    "gates", "experiments", "flags", "featureflag",
+}
+_FLAG_KEY_RE = re.compile(r"(flag|gate|experiment)", re.I)
+_PRICING_KEY_RE = re.compile(r"(price|cost|tier|plan|quota|limit|rate|credit)", re.I)
+_CONFIG_KEY_RE = re.compile(r"(endpoint|url|host|region|version|environment|baseurl|apiurl|provider|enabled|rollout)", re.I)
+
+
+def summarize_json_payload(payload: Any) -> dict[str, Any]:
+    """Inside-out summary of a 200 JSON payload: model IDs, flag names, pricing/tier keys, config fields."""
+    top_keys: list[str] = []
+    if isinstance(payload, dict):
+        top_keys = [str(k) for k in list(payload.keys())[:60]]
+    elif isinstance(payload, list):
+        top_keys = [f"<list len={len(payload)}>"]
+
+    model_ids: list[str] = []
+    flag_names: list[str] = []
+    pricing_keys: list[str] = []
+    config_fields: list[str] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(bucket: list[str], tag: str, val: str) -> None:
+        v = str(val)[:120]
+        sig = (tag, v)
+        if sig in seen or len(bucket) >= 80:
+            return
+        seen.add(sig)
+        bucket.append(v)
+
+    def norm_key(k: Any) -> str:
+        return re.sub(r"[^a-z0-9]", "", str(k).lower())
+
+    stack: list[tuple[Any, str, int]] = [(payload, "", 0)]
+    nodes = 0
+    while stack and nodes < 4000:
+        node, parent_key, depth = stack.pop()
+        nodes += 1
+        if depth > 8:
+            continue
+        if isinstance(node, dict):
+            pnorm = norm_key(parent_key)
+            if pnorm in _FLAG_CONTAINER_KEYS:
+                for k in list(node.keys())[:60]:
+                    add(flag_names, "flag", str(k))
+            if pnorm in {"models", "data", "items", "results"}:
+                for idk in ("id", "name", "model", "slug"):
+                    v = node.get(idk)
+                    if isinstance(v, str) and 2 <= len(v) <= 120:
+                        add(model_ids, "model", v)
+                        break
+            for k, v in list(node.items())[:120]:
+                ks = str(k)
+                if _MODEL_KEY_RE.search(ks) and isinstance(v, str) and 2 <= len(v) <= 120:
+                    add(model_ids, "model", v)
+                if _FLAG_KEY_RE.search(ks):
+                    if isinstance(v, str):
+                        add(flag_names, "flag", f"{ks}={v[:60]}")
+                    elif isinstance(v, bool):
+                        add(flag_names, "flag", ks)
+                if _PRICING_KEY_RE.search(ks) and isinstance(v, (str, int, float, bool)):
+                    add(pricing_keys, "price", f"{ks}={v}"[:80])
+                if _CONFIG_KEY_RE.search(ks):
+                    add(config_fields, "cfg", ks)
+                stack.append((v, ks, depth + 1))
+        elif isinstance(node, list):
+            for item in node[:200]:
+                if isinstance(item, str) and _MODEL_LIKE_VALUE_RE.match(item):
+                    add(model_ids, "model", item)
+                stack.append((item, parent_key, depth + 1))
+        elif isinstance(node, str):
+            if _MODEL_LIKE_VALUE_RE.match(node):
+                add(model_ids, "model", node)
+
+    return {
+        "top_keys": top_keys,
+        "model_ids": model_ids[:60],
+        "flag_names": flag_names[:80],
+        "pricing_tier_keys": pricing_keys[:60],
+        "config_fields": config_fields[:80],
+    }
 
 
 def prioritize_probe_urls(

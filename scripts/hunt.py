@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Web-Hunt v2 — 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
+Web-Hunt v3 — 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
 
-Stage 1: Stealth Fetch (curl_cffi) + Next.js RSC Hydration + Patchright CDP Interceptor + Optional Fast Subdomains
-Stage 2: Full SPA Chunk Graph + Concurrent Downloader + Node acorn AST Decompiler + Sourcemap Check
-Stage 3: Active Smart Prober (Flag SDK Replay, dev-/staging- Host Swaps, Static GET Routes, Subdomains)
-Stage 4: Zero-Slop Ranker -> LEAKS.md + leaks.json + REPORT.md + context.json
+Stage 1: Stealth Fetch (curl_cffi) + Next.js RSC Hydration + inline <script> capture +
+         Patchright CDP -> Camoufox/Scrapling fallback on Cloudflare/low chunks + Fast Subdomains (crt.sh + capped subfinder)
+Stage 2: Full SPA Chunk Graph + Concurrent Downloader + Node acorn AST Decompiler
+         (template literals, env-hash resolution, peer arrays, api_calls, proxy hosts) + Sourcemap Check
+Stage 3: Active Smart Prober (Flag SDK Replay incl. custom proxy hosts, apex-aware host swaps,
+         zero-slop gate, static GET routes, subdomains)
+Stage 4: Inside-Out Ranker -> LEAKS.md (JSON-summarized) + leaks.json + agent_context.json + top_chunks/ + REPORT.md + context.json
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ import asyncio
 import json
 import os
 import re
+import shutil
 import signal
 import ssl
 import sys
@@ -33,6 +37,11 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hunt_utils as hu  # noqa: E402
 
 SCRIPT_SRC_RE = re.compile(r"<script[^>]+src=[\"'`]([^\"'`]+)[\"'`]", re.I)
+INLINE_SCRIPT_RE = re.compile(r"<script([^>]*?)>(.*?)</script>", re.I | re.S)
+CHUNK_CLUE_RE = re.compile(
+    rb"(gpt-|claude|gemini|llama|codex|opus|fable|statsig|posthog|growthbook|launchdarkly|experiment|feature[-_]?flag|/api/|graphql|pricing|model)",
+    re.I,
+)
 LINK_JS_RE = re.compile(r"<link[^>]+href=[\"'`]([^\"'`]+\.(?:js|mjs|json))[\"'`]", re.I)
 NEXT_DATA_RE = re.compile(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', re.I | re.S)
 NEXT_F_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', re.S)
@@ -76,6 +85,10 @@ class HuntV2Runner:
         self.live_subdomains: list[str] = []
         self.tool_statuses: list[dict[str, Any]] = []
         self.soft_404_sigs: list[dict[str, Any]] = []
+        self.cf_challenged: bool = False
+        self.inline_files: list[Path] = []
+        self._inline_by_digest: dict[str, Path] = {}
+        self._top_chunks_cache: tuple[Any, list[dict[str, Any]]] | None = None
 
     def enabled(self, key: str) -> bool:
         return bool(self.settings.get(key, True))
@@ -155,17 +168,68 @@ class HuntV2Runner:
             with self._lock:
                 self.discovered_routes.add(norm)
 
+    def _save_inline_script(self, body_text: str, tag: str) -> Path | None:
+        """Persist an inline <script> body as chunks_unique/inline_*.js for AST."""
+        txt = (body_text or "").strip()
+        if len(txt) < 20 or len(txt) > 2 * 1024 * 1024:
+            return None
+        raw = txt.encode("utf-8", "replace")
+        digest = hu.sha256_bytes(raw)
+        if digest in self._inline_by_digest:
+            return self._inline_by_digest[digest]
+        dst = self.chunks_dir / f"inline_{hu.safe_filename(tag)}_{digest[:10]}.js"
+        try:
+            dst.write_bytes(raw)
+        except OSError:
+            return None
+        self._inline_by_digest[digest] = dst
+        self.inline_files.append(dst)
+        return dst
+
+    def _ingest_browser_capture(self, data: dict[str, Any], source: str) -> None:
+        if data.get("user_agent"):
+            self.user_agent = str(data["user_agent"])
+        if isinstance(data.get("cookies"), dict):
+            self.cookies.update({str(k): str(v) for k, v in data["cookies"].items()})
+        if data.get("cf_challenged"):
+            self.cf_challenged = True
+        for s in data.get("scripts") or []:
+            self._add_chunk_url(str(s))
+        for hit in data.get("xhr_hits") or []:
+            u = str(hit.get("url") or "")
+            if u:
+                self._add_route(u)
+                if hit.get("status_code") == 200 and hit.get("sample") is not None:
+                    self.cdp_json_hits.append({
+                        "url": u,
+                        "status_code": 200,
+                        "source": f"{source}_xhr",
+                        "sample": hit["sample"],
+                    })
+        for b in data.get("inline_scripts") or []:
+            if isinstance(b, str):
+                self._save_inline_script(b, source)
+
     # ------------------------------------------------------------------
     # STAGE 1: Stealth Fetch + RSC Hydration + CDP Interceptor + Fast Subdomains
     # ------------------------------------------------------------------
     def _stage1_static_and_rsc(self, deadline: float) -> None:
         t0 = time.monotonic()
         code, _hdrs, body = self._http_req(self.base_url, timeout=8)
+        if code in (403, 503) and hu.looks_like_cloudflare_challenge(body, _hdrs):
+            self.cf_challenged = True
         if code == 200 and body:
             html = body.decode("utf-8", "replace")
             for pat in (SCRIPT_SRC_RE, LINK_JS_RE):
                 for m in pat.findall(html):
                     self._add_chunk_url(m)
+
+            # Inline <script> bodies -> chunks_unique/inline_*.js (AST input in Stage 2)
+            for attrs, body_text in INLINE_SCRIPT_RE.findall(html):
+                low_attrs = attrs.lower()
+                if "json" in low_attrs or "importmap" in low_attrs:
+                    continue
+                self._save_inline_script(body_text, "static")
 
             # Parse __NEXT_DATA__
             m_nd = NEXT_DATA_RE.search(html)
@@ -254,6 +318,8 @@ xhr_hits = []
 seen_xhr = set()
 cookies_dict = {}
 ua_str = ""
+inline_scripts = []
+cf_challenged = False
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"])
@@ -299,9 +365,17 @@ with sync_playwright() as p:
                 pass
         page.wait_for_timeout(max(1000, wait_sec * 400))
         ua_str = page.evaluate("() => navigator.userAgent") or ""
+        try:
+            cf_challenged = "just a moment" in ((page.title() or "").lower())
+        except Exception:
+            pass
         for tag_src in page.evaluate("() => Array.from(document.querySelectorAll('script[src]')).map(s => s.src)") or []:
             if isinstance(tag_src, str) and tag_src:
                 scripts.add(tag_src)
+        try:
+            inline_scripts = page.evaluate("() => Array.from(document.querySelectorAll('script:not([src])')).map(s => s.textContent || '').filter(t => t.trim().length >= 20).slice(0, 40)") or []
+        except Exception:
+            inline_scripts = []
         for ck in context.cookies():
             cookies_dict[ck["name"]] = ck["value"]
     except Exception as exc:
@@ -310,7 +384,7 @@ with sync_playwright() as p:
         browser.close()
 
 with open(out_path, "w", encoding="utf-8") as fh:
-    json.dump({"scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str}, fh)
+    json.dump({"scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged}, fh)
 '''
         rc, _ = hu.run_cmd(
             [sys.executable, "-c", cdp_script, self.base_url, str(wait_sec), str(out_json)],
@@ -323,61 +397,203 @@ with open(out_path, "w", encoding="utf-8") as fh:
         if out_json.is_file():
             try:
                 data = json.loads(out_json.read_text(encoding="utf-8", errors="replace"))
-                if data.get("user_agent"):
-                    self.user_agent = data["user_agent"]
-                if isinstance(data.get("cookies"), dict):
-                    self.cookies.update(data["cookies"])
-                for s in data.get("scripts") or []:
-                    self._add_chunk_url(str(s))
-                for hit in data.get("xhr_hits") or []:
-                    u = str(hit.get("url") or "")
-                    if u:
-                        self._add_route(u)
-                        if hit.get("status_code") == 200 and hit.get("sample") is not None:
-                            self.cdp_json_hits.append({
-                                "url": u,
-                                "status_code": 200,
-                                "source": "cdp_xhr",
-                                "sample": hit["sample"],
-                            })
+                self._ingest_browser_capture(data, "cdp")
             except Exception:  # noqa: BLE001
                 pass
         self.record_status("stage1_cdp", rc, time.monotonic() - t0, f"scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
 
-    def _stage1_subdomains(self, deadline: float) -> None:
-        if not self.enabled("enable_subdomains") or not hu.which("subfinder") or self.timer.stopped():
+    def _stage1_camoufox(self, deadline: float) -> None:
+        """Camoufox (Scrapling StealthyFetcher fallback) when Patchright got <10 chunks or hit a CF challenge."""
+        if not self.enabled("enable_camoufox") or self.timer.stopped():
+            self.record_status("stage1_camoufox", 0, 0.0, "disabled")
             return
         t0 = time.monotonic()
-        sf_out = self.target_dir / "subfinder.txt"
+        remaining = deadline - time.monotonic()
+        if remaining < 8:
+            self.record_status("stage1_camoufox", 0, 0.0, "skipped: no stage1 time left")
+            return
+        cap = max(8, min(int(remaining), 120))
+        out_json = self.target_dir / "camoufox_capture.json"
+
+        cf_script = r'''
+import json, re, sys
+
+target, wait_sec, out_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+scripts = set()
+inline_scripts = []
+xhr_hits = []
+seen_xhr = set()
+cookies_dict = {}
+ua_str = ""
+cf_challenged = False
+mode = "camoufox"
+
+def harvest_html(html):
+    if not html:
+        return
+    for m in re.findall(r"<script[^>]+src=[\"'`]([^\"'`]+)[\"'`]", html, re.I):
+        scripts.add(m)
+    for m in re.findall(r"<script([^>]*)>(.*?)</script>", html, re.I | re.S):
+        attrs, body = m[0].lower(), m[1]
+        if "json" in attrs or "importmap" in attrs:
+            continue
+        if len(body.strip()) >= 20 and len(inline_scripts) < 40:
+            inline_scripts.append(body)
+
+try:
+    from camoufox.sync_api import Camoufox
+except Exception:
+    mode = "scrapling"
+    try:
+        from scrapling.fetchers import StealthyFetcher
+        resp = StealthyFetcher.fetch(target, headless=True)
+        html = ""
+        for attr in ("content", "text", "body", "html"):
+            v = getattr(resp, attr, None)
+            if isinstance(v, str) and v:
+                html = v
+                break
+            if isinstance(v, bytes) and v:
+                html = v.decode("utf-8", "replace")
+                break
+        harvest_html(html)
+        cf_challenged = "just a moment" in html.lower()
+    except Exception as exc:
+        mode = f"unavailable:{exc}"
+else:
+    with Camoufox(headless=True) as browser:
+        page = browser.new_page()
+        def on_response(resp):
+            try:
+                u = resp.url
+                if "/cdn-cgi/" in u:
+                    return
+                req_type = resp.request.resource_type
+                ct = (resp.headers.get("content-type") or "").lower()
+                if req_type == "script" or u.split("?", 1)[0].lower().endswith((".js", ".mjs")):
+                    scripts.add(u)
+                if req_type in ("xhr", "fetch") or ("json" in ct and resp.status == 200):
+                    if u not in seen_xhr and len(xhr_hits) < 120:
+                        seen_xhr.add(u)
+                        sample = None
+                        if resp.status == 200 and "json" in ct:
+                            try:
+                                body = resp.body()
+                                if body and len(body) <= 512 * 1024:
+                                    sample = json.loads(body.decode("utf-8", "replace"))
+                            except Exception:
+                                sample = None
+                        xhr_hits.append({"url": u, "method": resp.request.method, "status_code": resp.status, "content_type": ct, "sample": sample})
+            except Exception:
+                pass
+        page.on("response", on_response)
+        try:
+            page.goto(target, wait_until="domcontentloaded", timeout=20000)
+            page.wait_for_timeout(min(5000, wait_sec * 500))
+            try:
+                cf_challenged = "just a moment" in ((page.title() or "").lower())
+            except Exception:
+                pass
+            ua_str = page.evaluate("() => navigator.userAgent") or ""
+            for tag_src in page.evaluate("() => Array.from(document.querySelectorAll('script[src]')).map(s => s.src)") or []:
+                if isinstance(tag_src, str) and tag_src:
+                    scripts.add(tag_src)
+            try:
+                inline_scripts = page.evaluate("() => Array.from(document.querySelectorAll('script:not([src])')).map(s => s.textContent || '').filter(t => t.trim().length >= 20).slice(0, 40)") or []
+            except Exception:
+                inline_scripts = []
+            try:
+                for ctx in browser.contexts:
+                    for ck in ctx.cookies():
+                        cookies_dict[ck["name"]] = ck["value"]
+            except Exception:
+                pass
+        except Exception as exc:
+            print(f"camoufox nav error: {exc}", file=sys.stderr)
+
+with open(out_path, "w", encoding="utf-8") as fh:
+    json.dump({"mode": mode, "scripts": sorted(scripts), "xhr_hits": xhr_hits, "cookies": cookies_dict, "user_agent": ua_str, "inline_scripts": [s for s in inline_scripts if isinstance(s, str)][:40], "cf_challenged": cf_challenged}, fh)
+'''
         rc, _ = hu.run_cmd(
-            ["subfinder", "-d", self.subfinder_domain, "-silent", "-o", str(sf_out)],
-            self.logs_dir / "subfinder.log",
-            timeout=self.timer.cap(self.settings.get("subfinder_timeout", 20), deadline),
+            [sys.executable, "-c", cf_script, self.base_url, str(int(self.settings.get("cdp_wait_seconds", 10))), str(out_json)],
+            self.logs_dir / "camoufox.log",
+            timeout=cap,
             stop_event=self.timer.stop_event,
             read_stdout=False,
-            max_rss_mb=1500,
+            max_rss_mb=int(self.settings.get("max_child_rss_mb", 2000)),
         )
+        mode_str = ""
+        if out_json.is_file():
+            try:
+                data = json.loads(out_json.read_text(encoding="utf-8", errors="replace"))
+                mode_str = str(data.get("mode") or "")
+                self._ingest_browser_capture(data, "camoufox")
+            except Exception:  # noqa: BLE001
+                pass
+        self.record_status("stage1_camoufox", rc, time.monotonic() - t0, f"mode={mode_str} scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
+
+    def _stage1_subdomains(self, deadline: float) -> None:
+        if not self.enabled("enable_subdomains") or self.timer.stopped():
+            return
+        t0 = time.monotonic()
         max_subs = int(self.settings.get("max_subdomains", 400))
+        apex = self.subfinder_domain.lower()
         subs: list[str] = []
-        if sf_out.is_file():
-            seen: set[str] = set()
-            with sf_out.open("r", encoding="utf-8", errors="replace") as fh:
-                for line in fh:
-                    s = line.strip().lower()
-                    if s and s not in seen:
-                        seen.add(s)
-                        subs.append(s)
-                        if len(subs) >= max_subs:
-                            break
+        seen: set[str] = set()
+
+        def add_sub(raw: str) -> None:
+            s = (raw or "").strip().lower().lstrip("*.").rstrip(".")
+            if not s or len(subs) >= max_subs or s in seen:
+                return
+            if not re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", s):
+                return
+            if not (s == apex or s.endswith("." + apex)):
+                return
+            seen.add(s)
+            subs.append(s)
+
+        def time_left() -> float:
+            return max(0.0, deadline - time.monotonic())
+
+        # crt.sh Certificate Transparency (fast, hard timeout — fixes v2 exit=124 hangs)
+        ct_timeout = int(self.settings.get("crtsh_timeout", 12))
+        if time_left() > 3 and not self.timer.stopped():
+            try:
+                ct_url = "https://crt.sh/?q=%25." + apex + "&output=json"
+                req = urllib.request.Request(ct_url, headers={"User-Agent": self.user_agent, "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=max(2, min(ct_timeout, int(time_left())))) as resp:
+                    for entry in json.loads(resp.read(4 * 1024 * 1024).decode("utf-8", "replace")) or []:
+                        for name in str(entry.get("name_value") or "").splitlines():
+                            add_sub(name)
+            except Exception:  # noqa: BLE001
+                pass
+
+        # subfinder: -max-time is MINUTES upstream, so use 1m/-timeout 5s + hard run_cmd cap (15s default)
+        rc = 0
+        if hu.which("subfinder") and time_left() > 4 and not self.timer.stopped():
+            sf_out = self.target_dir / "subfinder.txt"
+            rc, _ = hu.run_cmd(
+                ["subfinder", "-d", apex, "-silent", "-max-time", "1", "-timeout", "5", "-o", str(sf_out)],
+                self.logs_dir / "subfinder.log",
+                timeout=self.timer.cap(self.settings.get("subfinder_timeout", 15), deadline),
+                stop_event=self.timer.stop_event,
+                read_stdout=False,
+                max_rss_mb=1500,
+            )
+            if sf_out.is_file():
+                for line in sf_out.read_text(encoding="utf-8", errors="replace").splitlines():
+                    add_sub(line)
+
         (self.target_dir / "subdomains_all.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
+        (self.target_dir / "subfinder.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
 
         live: list[str] = []
-        if subs and hu.which("dnsx") and not self.timer.stopped():
+        if subs and hu.which("dnsx") and not self.timer.stopped() and time_left() > 2:
             dns_out = self.target_dir / "dnsx.jsonl"
             hu.run_cmd(
                 ["dnsx", "-l", str(self.target_dir / "subdomains_all.txt"), "-silent", "-a", "-json", "-o", str(dns_out)],
                 self.logs_dir / "dnsx.log",
-                timeout=self.timer.cap(self.settings.get("dnsx_timeout", 10), deadline),
+                timeout=self.timer.cap(self.settings.get("dnsx_timeout", 8), deadline),
                 stop_event=self.timer.stop_event,
                 read_stdout=False,
                 max_rss_mb=1500,
@@ -386,7 +602,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 h = str(row.get("host") or "").strip().lower()
                 if h:
                     live.append(h)
-        else:
+        if not live:
             live = [s for s in subs if INTERESTING_SUB_RE.search(s)][:60]
 
         self.live_subdomains = sorted(set(live))
@@ -502,6 +718,12 @@ with open(out_path, "w", encoding="utf-8") as fh:
         t0 = time.monotonic()
         max_chunks = int(self.settings.get("max_chunks", 1500))
         seen_hashes: dict[str, Path] = {}
+        # Pre-seed with inline <script> chunks saved in Stage 1 so downloads dedupe against them
+        for p in sorted(self.chunks_dir.glob("inline_*.js")):
+            try:
+                seen_hashes[hu.sha256_bytes(p.read_bytes())] = p
+            except OSError:
+                pass
         downloaded: set[str] = set()
 
         # Round 1: initial chunks from HTML + CDP
@@ -525,6 +747,12 @@ with open(out_path, "w", encoding="utf-8") as fh:
             self._add_route(str(r))
         for du in ast_data.get("data_urls") or []:
             norm = hu.normalize_url(str(du), self.base_url)
+            if norm and not hu.is_noise_url(norm):
+                self.data_urls.add(norm)
+        for tpl in ast_data.get("template_urls") or []:
+            if "${" in str(tpl):
+                continue
+            norm = hu.normalize_url(str(tpl), self.base_url)
             if norm and not hu.is_noise_url(norm):
                 self.data_urls.add(norm)
 
@@ -582,10 +810,41 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 return True
         return False
 
+    def _custom_proxy_endpoints(self, ast_data: dict[str, Any]) -> tuple[list[str], list[str]]:
+        """First-party PostHog/StatSig proxy endpoints from AST proxy_hosts + CDP/JS routes."""
+        posthog_eps: list[str] = []
+        statsig_eps: list[str] = []
+
+        def add(lst: list[str], u: str) -> None:
+            u = u.strip()
+            if u and u not in lst and len(lst) < 10:
+                lst.append(u)
+
+        for ph in ast_data.get("proxy_hosts") or []:
+            host = str(ph.get("host") or "").strip().lower()
+            raw_url = str(ph.get("url") or "").strip()
+            hint = str(ph.get("provider_hint") or "").lower()
+            if hint == "posthog":
+                add(posthog_eps, raw_url if "/decide" in raw_url else f"https://{host}/decide?v=3")
+            elif hint == "statsig":
+                add(statsig_eps, raw_url if "/initialize" in raw_url else f"https://{host}/v1/initialize")
+            elif hint == "experimentation" and host:
+                add(posthog_eps, f"https://{host}/decide?v=3")
+                add(statsig_eps, f"https://{host}/v1/initialize")
+
+        for u in [str(x.get("url") or "") for x in self.cdp_json_hits] + sorted(self.discovered_routes):
+            low = u.lower()
+            if "/decide" in low:
+                add(posthog_eps, u)
+            if "/v1/initialize" in low:
+                add(statsig_eps, u)
+        return posthog_eps, statsig_eps
+
     def _stage3_replay_flag_sdks(self, ast_data: dict[str, Any], deadline: float) -> list[dict[str, Any]]:
         if not self.enabled("enable_flag_replay") or self.timer.stopped():
             return []
         replays: list[dict[str, Any]] = []
+        custom_posthog, custom_statsig = self._custom_proxy_endpoints(ast_data)
 
         for sdk in ast_data.get("flag_sdks") or []:
             if time.monotonic() >= deadline or self.timer.stopped():
@@ -595,7 +854,13 @@ with open(out_path, "w", encoding="utf-8") as fh:
             if not key:
                 continue
             if prov == "posthog":
-                for ep in ("https://us.i.posthog.com/decide?v=3", "https://app.posthog.com/decide?v=3"):
+                eps: list[str] = []
+                for ep in list(custom_posthog) + ["https://us.i.posthog.com/decide?v=3", "https://app.posthog.com/decide?v=3"]:
+                    if ep not in eps:
+                        eps.append(ep)
+                for ep in eps[:10]:
+                    if time.monotonic() >= deadline or self.timer.stopped():
+                        break
                     sc, _h, body = self._http_req(
                         ep,
                         method="POST",
@@ -611,20 +876,28 @@ with open(out_path, "w", encoding="utf-8") as fh:
                         except json.JSONDecodeError:
                             pass
             elif prov == "statsig":
-                sc, _h, body = self._http_req(
-                    "https://api.statsig.com/v1/initialize",
-                    method="POST",
-                    timeout=6,
-                    headers={"statsig-api-key": key},
-                    json_body={"statsigMetadata": {"sdkType": "js-client"}, "user": {"userID": "web-hunt-anon"}},
-                )
-                if sc == 200 and body:
-                    try:
-                        parsed = json.loads(body.decode("utf-8", "replace"))
-                        if isinstance(parsed, dict) and ("feature_gates" in parsed or "dynamic_configs" in parsed):
-                            replays.append({"provider": "statsig", "endpoint": "https://api.statsig.com/v1/initialize", "key": hu.redact_secret(key), "data": parsed})
-                    except json.JSONDecodeError:
-                        pass
+                eps2: list[str] = []
+                for ep in list(custom_statsig) + ["https://api.statsig.com/v1/initialize"]:
+                    if ep not in eps2:
+                        eps2.append(ep)
+                for ep in eps2[:10]:
+                    if time.monotonic() >= deadline or self.timer.stopped():
+                        break
+                    sc, _h, body = self._http_req(
+                        ep,
+                        method="POST",
+                        timeout=6,
+                        headers={"statsig-api-key": key},
+                        json_body={"statsigMetadata": {"sdkType": "js-client"}, "user": {"userID": "web-hunt-anon"}},
+                    )
+                    if sc == 200 and body:
+                        try:
+                            parsed = json.loads(body.decode("utf-8", "replace"))
+                            if isinstance(parsed, dict) and ("feature_gates" in parsed or "dynamic_configs" in parsed):
+                                replays.append({"provider": "statsig", "endpoint": ep, "key": hu.redact_secret(key), "data": parsed})
+                                break
+                        except json.JSONDecodeError:
+                            pass
 
         # Fetch staging / testing / dev endpoints from env_maps
         for em in (ast_data.get("env_maps") or [])[:15]:
@@ -644,6 +917,28 @@ with open(out_path, "w", encoding="utf-8") as fh:
                         except json.JSONDecodeError:
                             pass
 
+        # Resolve hash-valued env_maps against https template literals (v3 bug 3)
+        resolved_urls: set[str] = set()
+        for r in ast_data.get("resolved_env_urls") or []:
+            u = str(r.get("url") or "")
+            if u:
+                resolved_urls.add(u)
+        for u in hu.resolve_env_templates(ast_data.get("env_maps") or [], [str(t) for t in (ast_data.get("template_urls") or [])], self.base_url):
+            resolved_urls.add(u)
+        for u in sorted(resolved_urls)[:20]:
+            if time.monotonic() >= deadline or self.timer.stopped():
+                break
+            if hu.is_noise_url(u):
+                continue
+            sc, hdrs, body = self._http_req(u, timeout=5)
+            ct = str(hdrs.get("Content-Type") or hdrs.get("content-type") or "").lower()
+            if sc == 200 and body and ("json" in ct or body.lstrip()[:1] in (b"{", b"[")):
+                try:
+                    parsed = json.loads(body.decode("utf-8", "replace"))
+                    replays.append({"provider": "env_template", "endpoint": u, "data": parsed})
+                except json.JSONDecodeError:
+                    pass
+
         return replays
 
     def _stage3_probe_swaps_and_routes(self, deadline: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -660,20 +955,15 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 if h:
                     base_hosts.add(h)
             for h in base_hosts:
-                if h.startswith("www."):
-                    h = h[4:]
-                parts = h.split(".")
-                if len(parts) >= 2:
-                    prefix, rest = parts[0], ".".join(parts[1:])
-                    for tag in ("dev", "staging", "beta", "internal"):
-                        swap_hosts.add(f"{tag}-{prefix}.{rest}")
-                        swap_hosts.add(f"{prefix}-{tag}.{rest}")
+                # Apex-aware swaps: 2-label apex -> dev./staging./beta./dev-api./staging-api./dev-edge.
+                for sh in hu.apex_swap_hosts(h):
+                    swap_hosts.add(sh)
             for sub in self.live_subdomains:
                 if INTERESTING_SUB_RE.search(sub):
                     swap_hosts.add(sub)
 
             swap_urls = []
-            for sh in sorted(swap_hosts)[:40]:
+            for sh in sorted(swap_hosts)[:60]:
                 for p in ("/models", "/api/models", "/rest/models/config/v2", "/config", "/"):
                     swap_urls.append(f"https://{sh}{p}")
 
@@ -703,7 +993,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
         # 2. Static GET routes & data_urls without auth
         max_probe = int(self.settings.get("max_probe_routes", 800))
         probe_list = sorted(set(self.discovered_routes) | set(self.data_urls))
+        probe_list = [u for u in probe_list if not hu.is_noise_url(u)]
         probe_list = hu.prioritize_probe_urls({}, probe_list, max_probe=max_probe)
+        cf_403_count = 0
         if probe_list and not self.timer.stopped():
             pool = ThreadPoolExecutor(max_workers=int(self.settings.get("probe_concurrency", 30)))
             try:
@@ -725,7 +1017,13 @@ with open(out_path, "w", encoding="utf-8") as fh:
                         elif is_manifest and "html" not in ct:
                             live_json_hits.append({"url": u, "status_code": 200, "bytes": len(body), "preview": body[:1500].decode("utf-8", "replace")})
                     elif sc in (401, 403, 405):
-                        auth_gated_routes.append({"url": u, "status_code": sc})
+                        entry: dict[str, Any] = {"url": u, "status_code": sc}
+                        if sc == 403:
+                            is_cf = self.cf_challenged or hu.looks_like_cloudflare_challenge(body, hdrs)
+                            entry["_cf"] = bool(is_cf)
+                            if is_cf:
+                                cf_403_count += 1
+                        auth_gated_routes.append(entry)
             except Exception:  # noqa: BLE001
                 pass
             finally:
@@ -734,11 +1032,172 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 except TypeError:
                     pool.shutdown(wait=False)
 
+        # Zero-slop gate: suppress Cloudflare-challenge 403s (global block != auth-gated routes)
+        if cf_403_count >= 3 or self.cf_challenged:
+            auth_gated_routes = [r for r in auth_gated_routes if not r.get("_cf")]
+        for r in auth_gated_routes:
+            r.pop("_cf", None)
+
         return live_json_hits, auth_gated_routes, host_swap_hits
 
     # ------------------------------------------------------------------
-    # STAGE 4: Zero-Slop Ranker (LEAKS.md + leaks.json + REPORT.md + context.json)
+    # STAGE 4: Inside-Out Ranker (LEAKS.md + leaks.json + agent_context.json + top_chunks/)
     # ------------------------------------------------------------------
+    def _select_top_chunks(self, ast_data: dict[str, Any]) -> list[dict[str, Any]]:
+        """Copy the highest model/flag/API-density chunks into results/<host>/top_chunks/."""
+        count = max(1, int(self.settings.get("top_chunks_count", 20)))
+        files = sorted(p for p in self.chunks_dir.iterdir() if p.is_file() and p.suffix.lower() in (".js", ".mjs", ".cjs", ".json"))
+        try:
+            sig = (len(files), sum(p.stat().st_size for p in files))
+        except OSError:
+            sig = (len(files), 0)
+        if self._top_chunks_cache is not None and self._top_chunks_cache[0] == sig:
+            return self._top_chunks_cache[1]
+
+        bonus_files: set[str] = set()
+        for sdk in ast_data.get("flag_sdks") or []:
+            if sdk.get("file"):
+                bonus_files.add(str(sdk["file"]))
+        for arr in ast_data.get("peer_arrays") or []:
+            if arr.get("file"):
+                bonus_files.add(str(arr["file"]))
+        for call in ast_data.get("api_calls") or []:
+            if call.get("file"):
+                bonus_files.add(str(call["file"]))
+
+        scored: list[tuple[int, str, Path, int]] = []
+        for p in files:
+            try:
+                size = p.stat().st_size
+                head = p.read_bytes()[:512 * 1024]
+            except OSError:
+                continue
+            score = len(CHUNK_CLUE_RE.findall(head))
+            if p.name in bonus_files:
+                score += 25
+            if score > 0:
+                scored.append((score, p.name, p, size))
+        scored.sort(key=lambda t: (-t[0], t[1]))
+        top = scored[:count]
+
+        top_dir = self.target_dir / "top_chunks"
+        top_dir.mkdir(parents=True, exist_ok=True)
+        keep = {name for _s, name, _p, _z in top}
+        for old in top_dir.iterdir():
+            if old.is_file() and old.name not in keep:
+                try:
+                    old.unlink()
+                except OSError:
+                    pass
+        out: list[dict[str, Any]] = []
+        for score, name, src, size in top:
+            try:
+                shutil.copy2(src, top_dir / name)
+            except OSError:
+                continue
+            out.append({"file": name, "score": score, "bytes": size})
+        self._top_chunks_cache = (sig, out)
+        return out
+
+    def _write_agent_context(
+        self,
+        tier1_feeds: list[dict[str, Any]],
+        flag_replays: list[dict[str, Any]],
+        auth_gated_routes: list[dict[str, Any]],
+        ast_data: dict[str, Any],
+        top_chunks: list[dict[str, Any]],
+    ) -> int:
+        """Write <2MB agent_context.json handoff pack; return bytes written."""
+        limit = max(100_000, int(self.settings.get("agent_context_max_bytes", 1_900_000)))
+        budget = int(limit * 0.65)
+        feeds: list[dict[str, Any]] = []
+        spent = 0
+        for item in tier1_feeds[:100]:
+            payload = item.get("sample") if item.get("sample") is not None else item.get("preview")
+            entry: dict[str, Any] = {
+                "url": item.get("url"),
+                "status_code": item.get("status_code", 200),
+                "source": item.get("source", "probe"),
+                "inside_summary": item.get("inside_summary"),
+            }
+            if payload is not None:
+                blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+                if spent + len(blob) <= budget:
+                    entry["payload"] = payload
+                    spent += len(blob)
+                else:
+                    entry["payload_truncated"] = True
+                    entry["payload_preview"] = blob[:4000]
+            feeds.append(entry)
+
+        chunk_map: dict[str, Any] = {}
+        for arr in ast_data.get("peer_arrays") or []:
+            f = str(arr.get("file") or "")
+            if f:
+                chunk_map.setdefault(f, {}).setdefault("peer_arrays", []).append((arr.get("items") or [])[:10])
+        for call in ast_data.get("api_calls") or []:
+            f = str(call.get("file") or "")
+            if f:
+                chunk_map.setdefault(f, {}).setdefault("api_calls", []).append(
+                    {"method": call.get("method"), "url": call.get("url"), "body_keys": call.get("body_keys") or []}
+                )
+        for sm in ast_data.get("switch_maps") or []:
+            f = str(sm.get("file") or "")
+            if f:
+                chunk_map.setdefault(f, {})["switch_map"] = sm.get("map") or {}
+
+        ctx: dict[str, Any] = {
+            "target": self.base_url,
+            "host": self.exact_host,
+            "scope_apex": self.scope_apex,
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "cloudflare_challenged": bool(self.cf_challenged),
+            "json_feeds": feeds,
+            "feature_flag_replays": [
+                {
+                    "provider": r.get("provider"),
+                    "endpoint": r.get("endpoint"),
+                    "key": r.get("key"),
+                    "inside_summary": r.get("inside_summary"),
+                    "data": r.get("data"),
+                }
+                for r in flag_replays[:30]
+            ],
+            "auth_gated_genuine": auth_gated_routes[:150],
+            "env_maps": (ast_data.get("env_maps") or [])[:30],
+            "template_urls": (ast_data.get("template_urls") or [])[:100],
+            "resolved_env_urls": (ast_data.get("resolved_env_urls") or [])[:100],
+            "peer_arrays": (ast_data.get("peer_arrays") or [])[:80],
+            "api_calls": (ast_data.get("api_calls") or [])[:100],
+            "proxy_hosts": (ast_data.get("proxy_hosts") or [])[:80],
+            "switch_maps": (ast_data.get("switch_maps") or [])[:50],
+            "structural_maps": (ast_data.get("structural_maps") or [])[:50],
+            "flag_sdks": (ast_data.get("flag_sdks") or [])[:30],
+            "rsc_findings": self.rsc_findings[:100],
+            "live_subdomains": self.live_subdomains[:200],
+            "top_chunks": top_chunks,
+            "chunk_map": chunk_map,
+        }
+        blob = json.dumps(ctx, ensure_ascii=False, separators=(",", ":"))
+        if len(blob.encode("utf-8")) > limit:
+            for f in feeds:
+                f.pop("payload", None)
+            ctx["json_feeds"] = feeds
+            blob = json.dumps(ctx, ensure_ascii=False, separators=(",", ":"))
+        if len(blob.encode("utf-8")) > limit:
+            ctx["feature_flag_replays"] = [
+                {k: v for k, v in r.items() if k != "data"} for r in ctx["feature_flag_replays"]
+            ]
+            blob = json.dumps(ctx, ensure_ascii=False, separators=(",", ":"))
+        if len(blob.encode("utf-8")) > limit:
+            ctx["peer_arrays"] = (ctx.get("peer_arrays") or [])[:20]
+            ctx["api_calls"] = (ctx.get("api_calls") or [])[:30]
+            ctx["chunk_map"] = {}
+            blob = json.dumps(ctx, ensure_ascii=False, separators=(",", ":"))
+        data = (blob + "\n").encode("utf-8")
+        (self.target_dir / "agent_context.json").write_bytes(data)
+        return len(data)
+
     def _write_outputs(
         self,
         total_duration: float,
@@ -760,6 +1219,25 @@ with open(out_path, "w", encoding="utf-8") as fh:
             seen_t1.add(u)
             tier1_feeds.append(item)
 
+        # Inside-out summaries: what is actually inside the 200 JSONs (models/flags/pricing/config)
+        for item in tier1_feeds:
+            payload = item.get("sample") if item.get("sample") is not None else item.get("preview")
+            if isinstance(payload, (dict, list)):
+                item["inside_summary"] = hu.summarize_json_payload(payload)
+            else:
+                item["inside_summary"] = {
+                    "top_keys": [], "model_ids": [], "flag_names": [],
+                    "pricing_tier_keys": [], "config_fields": [],
+                }
+        for rep in flag_replays:
+            if isinstance(rep.get("data"), (dict, list)):
+                rep["inside_summary"] = hu.summarize_json_payload(rep["data"])
+
+        top_chunks = self._select_top_chunks(ast_data)
+        agent_bytes = self._write_agent_context(
+            tier1_feeds, flag_replays, auth_gated_routes, ast_data, top_chunks
+        )
+
         tier1 = {
             "live_unauthenticated_json_and_manifests": tier1_feeds[:150],
             "feature_flag_sdk_replays": flag_replays[:50],
@@ -771,6 +1249,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "switch_route_maps": (ast_data.get("switch_maps") or [])[:50],
             "env_maps": (ast_data.get("env_maps") or [])[:30],
             "flag_sdks_detected": (ast_data.get("flag_sdks") or [])[:30],
+            "peer_arrays": (ast_data.get("peer_arrays") or [])[:80],
+            "api_calls": (ast_data.get("api_calls") or [])[:100],
+            "proxy_hosts": (ast_data.get("proxy_hosts") or [])[:80],
+            "template_urls": (ast_data.get("template_urls") or [])[:80],
+            "resolved_env_urls": (ast_data.get("resolved_env_urls") or [])[:50],
             "auth_gated_routes": auth_gated_routes[:150],
             "interesting_subdomains": [s for s in self.live_subdomains if INTERESTING_SUB_RE.search(s)][:80],
         }
@@ -789,6 +1272,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 "tier2_auth_gated": len(auth_gated_routes),
                 "subdomains": len(self.live_subdomains),
                 "chunks_downloaded": len(list(self.chunks_dir.iterdir())),
+                "inline_chunks": len(self.inline_files),
+                "top_chunks": len(top_chunks),
+                "agent_context_bytes": agent_bytes,
+                "cloudflare_challenged": bool(self.cf_challenged),
             },
             "tier1_elite": tier1,
             "tier2_high": tier2,
@@ -834,7 +1321,49 @@ with open(out_path, "w", encoding="utf-8") as fh:
             for rsc in self.rsc_findings[:30]:
                 lines.append(f"- `{rsc.get('source')}`: `{rsc.get('value')}`")
 
-        lines += ["", "## Tier 2 (HIGH) — AST Maps, Sourcemaps & Auth-Gated Routes", ""]
+        # Inside-out: extracted models/flags/pricing/config from every 200 JSON
+        lines += ["", "## Inside the 200 JSONs (models / flags / pricing / config)", ""]
+        inside_lines: list[str] = []
+        for it in tier1_feeds[:30]:
+            summ = it.get("inside_summary") or {}
+            models = summ.get("model_ids") or []
+            flags = summ.get("flag_names") or []
+            pricing = summ.get("pricing_tier_keys") or []
+            cfg = summ.get("config_fields") or []
+            if not (models or flags or pricing or cfg):
+                continue
+            parts = []
+            if models:
+                parts.append("models: " + ", ".join(f"`{m}`" for m in models[:15]))
+            if flags:
+                parts.append("flags: " + ", ".join(f"`{f}`" for f in flags[:15]))
+            if pricing:
+                parts.append("pricing/tier: " + ", ".join(f"`{p}`" for p in pricing[:10]))
+            if cfg:
+                parts.append("config: " + ", ".join(cfg[:10]))
+            inside_lines.append(f"- `{it.get('url', '')}` — " + "; ".join(parts))
+        for rep in flag_replays[:20]:
+            summ = rep.get("inside_summary") or {}
+            flags = summ.get("flag_names") or []
+            models = summ.get("model_ids") or []
+            if flags or models:
+                parts = []
+                if flags:
+                    parts.append("flags: " + ", ".join(f"`{f}`" for f in flags[:15]))
+                if models:
+                    parts.append("models: " + ", ".join(f"`{m}`" for m in models[:15]))
+                inside_lines.append(f"- `{rep.get('provider')}` via `{rep.get('endpoint')}` — " + "; ".join(parts))
+        if inside_lines:
+            lines += inside_lines
+        else:
+            lines.append("_No model/flag/pricing keys extracted from captured JSONs._")
+        lines += [
+            "",
+            f"- **Agent handoff:** `agent_context.json` ({agent_bytes} bytes) + `top_chunks/` ({len(top_chunks)} chunks)",
+            "",
+        ]
+
+        lines += ["## Tier 2 (HIGH) — AST Maps, Sourcemaps & Auth-Gated Routes", ""]
         if public_maps:
             lines += ["### Public Sourcemaps (`.js.map`)", ""]
             for pm in public_maps[:20]:
@@ -845,6 +1374,13 @@ with open(out_path, "w", encoding="utf-8") as fh:
             for sm in tier2["structural_ast_maps"][:25]:
                 keys = ", ".join(list((sm.get("data") or {}).keys())[:6])
                 lines.append(f"- `{sm.get('kind')}` in `{sm.get('file')}` (`{keys}`)")
+
+        if self.cf_challenged:
+            lines += [
+                "",
+                "_Cloudflare challenge detected on this host — global `403` responses suppressed "
+                "as auth-gated routes; genuine `401`/`405` routes retained below._",
+            ]
 
         if auth_gated_routes:
             lines += ["", "### Auth-Gated Internal Routes (`401`/`403`/`405`)", "", "| Status | URL |", "|---:|---|"]
@@ -870,6 +1406,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "secrets": len(flag_replays),
             "flags": len(self.rsc_findings) + len(ast_data.get("flag_sdks") or []),
             "ai_endpoints": len(tier1_feeds) + len(tier2["structural_ast_maps"]),
+            "peer_arrays": len(ast_data.get("peer_arrays") or []),
+            "api_calls": len(ast_data.get("api_calls") or []),
+            "top_chunks": len(top_chunks),
             "nuclei": 0,
             "duration_seconds": round(total_duration, 1),
         }
@@ -895,7 +1434,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 self.timer.request_stop()
                 hu.kill_all_active_procs()
 
-        threading.Thread(target=watchdog, name="hunt-v2-watchdog", daemon=True).start()
+        threading.Thread(target=watchdog, name="hunt-v3-watchdog", daemon=True).start()
 
         ast_data: dict[str, Any] = {}
         public_maps: list[str] = []
@@ -925,6 +1464,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
                         pool.shutdown(wait=False, cancel_futures=True)
                     except TypeError:
                         pool.shutdown(wait=False)
+                # Camoufox fallback: Patchright yielded <10 chunks or hit a Cloudflare challenge
+                min_chunks = int(self.settings.get("camoufox_min_chunks", 10))
+                if (len(self.chunk_urls) < min_chunks or self.cf_challenged) and time.monotonic() < s1_dl and not self.timer.stopped():
+                    hu.log(f"STAGE 1 fallback (Camoufox) chunks={len(self.chunk_urls)} cf={self.cf_challenged}")
+                    self._stage1_camoufox(s1_dl)
                 stage_timings["Stage 1 (CDP + RSC)"] = time.monotonic() - s1_t0
                 self._write_outputs(self.timer.elapsed(), stage_timings, ast_data, public_maps, flag_replays, live_json_hits, auth_gated_routes, host_swap_hits)
 
@@ -969,7 +1513,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Web-Hunt v2 — 4-Stage Automated Reverse-Engineering Engine")
+    parser = argparse.ArgumentParser(description="Web-Hunt v3 — 4-Stage Automated Reverse-Engineering Engine")
     parser.add_argument("--url", required=True, help="Target URL")
     parser.add_argument("--out", default="results", help="Results output directory")
     parser.add_argument("--settings", default="config/settings.json", help="Settings JSON path")

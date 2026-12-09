@@ -89,20 +89,21 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Cache v2 runtime toolchain
+      - name: Cache v3 runtime toolchain
         id: cache
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v5
+            ~/.cache/hunt-tools-ready-v6
+            ~/.cache/camoufox
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v5-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v6-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v5-${{ runner.os }}-
+            hunt-tools-v6-${{ runner.os }}-
 
-      - name: Verify or build v2 tool cache
+      - name: Verify or build v3 tool cache
         run: bash scripts/install_tools.sh
 
   hunt:
@@ -125,17 +126,18 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Restore v2 runtime toolchain
+      - name: Restore v3 runtime toolchain
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v5
+            ~/.cache/hunt-tools-ready-v6
+            ~/.cache/camoufox
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v5-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v6-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v5-${{ runner.os }}-
+            hunt-tools-v6-${{ runner.os }}-
 
       - name: Activate cached toolchain
         run: bash scripts/install_tools.sh

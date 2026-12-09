@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lean v2 toolchain installer: Python (curl_cffi, aiohttp, patchright),
+# Lean v3 toolchain installer: Python (curl_cffi, aiohttp, patchright, optional camoufox),
 # Node (acorn, source-map), and optional prebuilt subfinder/dnsx binaries.
 set -uo pipefail
 
@@ -22,7 +22,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v5"
+MARKER="$HOME/.cache/hunt-tools-ready-v6"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -48,7 +48,7 @@ all_present() {
 }
 
 if [ -f "$MARKER" ] && all_present; then
-  echo "Cached v2 toolchain complete — zero installs needed."
+  echo "Cached v3 toolchain complete — zero installs needed."
   exit 0
 fi
 
@@ -59,7 +59,7 @@ if ! have jq || ! have unzip || ! have curl; then
 fi
 echo "::endgroup::"
 
-echo "::group::Python packages (curl_cffi, aiohttp, patchright)"
+echo "::group::Python packages (curl_cffi, aiohttp, patchright, camoufox-optional)"
 python3 -m pip install --user --upgrade pip >/dev/null 2>&1 || true
 has_py_pkg curl_cffi || python3 -m pip install --user curl_cffi
 has_py_pkg aiohttp || python3 -m pip install --user aiohttp
@@ -67,6 +67,13 @@ has_py_pkg patchright || python3 -m pip install --user patchright
 if has_py_pkg patchright && ! has_patchright_browser; then
   python3 -m patchright install chromium || patchright install chromium || true
   python3 -m patchright install-deps chromium >/dev/null 2>&1 || true
+fi
+# Camoufox is an OPTIONAL fallback (Patchright <10 chunks / Cloudflare challenge). Never fail the build on it.
+if ! has_py_pkg camoufox; then
+  python3 -m pip install --user camoufox >/dev/null 2>&1 || echo "WARN camoufox pip install skipped (optional)"
+fi
+if has_py_pkg camoufox; then
+  python3 -m camoufox fetch >/dev/null 2>&1 || echo "WARN camoufox browser fetch skipped (optional fallback)"
 fi
 echo "::endgroup::"
 
@@ -104,7 +111,7 @@ install_pd_bin subfinder subfinder
 install_pd_bin dnsx dnsx
 echo "::endgroup::"
 
-echo "::group::Verify v2 toolchain"
+echo "::group::Verify v3 toolchain"
 MISSING=0
 for pkg in curl_cffi aiohttp patchright; do
   if has_py_pkg "$pkg"; then echo "  OK   python:$pkg"; else echo "  MISS python:$pkg"; MISSING=1; fi
@@ -113,12 +120,13 @@ if has_patchright_browser; then echo "  OK   patchright-chromium"; else echo "  
 if have node && has_node_pkg acorn; then echo "  OK   node:acorn"; else echo "  MISS node:acorn"; MISSING=1; fi
 if have subfinder; then echo "  OK   subfinder (optional)"; else echo "  SKIP subfinder (optional)"; fi
 if have dnsx; then echo "  OK   dnsx (optional)"; else echo "  SKIP dnsx (optional)"; fi
+if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; else echo "  SKIP python:camoufox (optional fallback)"; fi
 echo "::endgroup::"
 
 if [ "$MISSING" -ne 0 ]; then
-  echo "::error::Required v2 tools missing."
+  echo "::error::Required v3 tools missing."
   exit 1
 fi
 
 touch "$MARKER"
-echo "v2 toolchain ready."
+echo "v3 toolchain ready."

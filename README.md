@@ -1,37 +1,41 @@
-# web-hunt — High-Speed Concurrent Web & Early-Signal Hunt Pipeline
+# web-hunt — High-Speed Concurrent Web & Early-Signal Hunt Pipeline (v3)
 
-A fast, 4-wave parallel reconnaissance and client-side intelligence pipeline built for GitHub Actions (`<= 10-12 min` hard cap per target URL).
+A fast, 4-stage parallel reconnaissance and client-side intelligence pipeline built for GitHub Actions (per-target wall-clock budget, checkpoint-saved after every stage).
 
 ## Architecture Overview
 
-1. **Wave 1 — Parallel Discovery (`<= 210s`)**
-   - `subfinder` (apex-aware) + `dnsx` + direct well-known AI/discovery probes (`/llms.txt`, `/openapi.json`, `/.well-known/ai-plugin.json`, `/$discovery/rest?version=v1alpha`, etc.)
-   - `Scrapling` (`StealthyFetcher` + `AsyncFetcher`) for Cloudflare Turnstile bypass, live `XHR`/`fetch`/WebSocket capture, `<script>` tags, import maps, and framework manifests
-   - `katana` (`chrome-headless-shell`, `-jsl`, similarity dedup)
-   - `waymore` (`-mode U` + filtered JS/JSON/map `-mode R`) + fixed `urlfinder` (`-max-time 2 -v`)
-2. **Wave 2 — Chunk Download & SHA-256 Deduplication (`<= 120s`)**
-   - Up to 3 manifest/import hops via a 32-thread HTTP pool with automatic Scrapling cookie/session fallback on `403`/`503`
-   - Deduplicates identical JS/JSON/map payloads into `chunks_unique/` via SHA-256 and tracks provenance in `chunk_manifest.jsonl`
-3. **Wave 3 — Offline Parallel Analysis (`<= 150s`)**
-   - `jsluice` (`urls` + `secrets`, batched)
-   - `xnLinkFinder` (endpoints + params + `-os` secrets)
-   - `sourcemapper` + inline base64 `sourceMappingURL` unpacker -> `sourcemaps/`
-   - `Jscope` (with `sys.setrecursionlimit(10000)` + per-file size/timeout safety) -> feature flags, role guards, dataflows
-   - `trufflehog` + `titus` scanning both `chunks_unique/` and `sourcemaps/`
-4. **Wave 4 — Live Verification, Targeted Fuzz & `ai_feed.json` (`<= 180s`)**
-   - `uro` deduplication + `httpx` full status verification (`200`, `301/302/401/403/405`, `other`)
-   - Adaptive `wordlist.py` (HTML-escape junk filtered + AI discovery seeds) -> targeted `feroxbuster`/`ffuf` + targeted `x8` on live `/api/` routes + curated `nuclei` (`exposure,misconfig,tech,panel`)
-   - Preserves 100% of raw discoveries on disk while emitting a compact, ranked `ai_feed.json` and `REPORT.md`
+1. **Stage 1 — Multi-Layer Capture (<= 180s default)**
+   - `curl_cffi` static fetch + Next.js `__NEXT_DATA__` / `self.__next_f.push(...)` RSC parsing
+   - Inline `<script>` bodies saved to `chunks_unique/inline_*.js` so bootstrap config (e.g. `window.__HF_I18N__`) reaches the AST
+   - Patchright CDP (XHR/fetch capture + script/inline harvest); **automatic Camoufox fallback** (Scrapling StealthyFetcher second fallback) when CDP yields `< 10` chunks or a Cloudflare challenge is detected
+   - Fast subdomains: `crt.sh` Certificate Transparency (12s cap) + `subfinder -max-time 1 -timeout 5` under a hard 15s `run_cmd` cap + capped `dnsx` — no more stage timeouts
+2. **Stage 2 — Chunk Graph + Deep AST (`<= 420s` default)**
+   - Concurrent chunk downloader with SHA-256 dedup (inline chunks pre-seeded into the hash set)
+   - Node `acorn` AST (`scripts/ast_extract.mjs`): routes, `https://` template literals, env maps (including bare-hash values resolved against templates), peer model/flag arrays, `switch/case` maps, `fetch`/`axios` calls (method + body keys), first-party PostHog/StatSig proxy hosts, sourcemap refs
+   - Structural maps filtered: pure UI/icon/nav objects dropped unless they carry an AI/model/flag/pricing/API clue
+3. **Stage 3 — Active Smart Prober (`<= 480s` default)**
+   - PostHog/StatSig replay against default endpoints **and** every custom first-party proxy host discovered in CDP/JS (e.g. `e.higgsfield.ai/decide?v=3`, `ab.chatgpt.com/v1/initialize`)
+   - Env-map URL fetch + hash env values substituted into template URLs
+   - Apex-aware host swaps: 2-label apex → `dev.`, `staging.`, `beta.`, `dev-api.`, `staging-api.`, `dev-edge.` (+ discovered live subdomains)
+   - Zero-slop gate: consent/auth/tracking hosts (`securiti.ai`, `accounts.google.com`, `onetrust`, `cookiebot`, sentry/datadog/stripe), `sitemap*.xml`, `/assets/favicon`, and locale roots (`/ar/`, `/ko/`, …) never surface; Cloudflare-challenge `403`s are suppressed instead of flooding “auth-gated” lists
+4. **Stage 4 — Inside-Out Reporting + Agent Handoff (checkpointed after every stage)**
+   - `LEAKS.md` summarizes **what is inside** every `200 OK` JSON: extracted model IDs, feature-flag names, pricing/tier keys, and config fields
+   - `agent_context.json` (< 2 MB): compact 200 JSON payloads + inside summaries, flag replays, genuine `401`/`405` routes, env maps + template substitutions, AST peer arrays/`switch_maps`/`api_calls`/proxy hosts, live subdomains, and chunk-to-finding mappings
+   - `top_chunks/`: top ~20 chunks by model/flag/API hit density for direct agent reading
+
+Slow/noisy engines (`waymore`, `nuclei`, `feroxbuster`, `x8`, `trufflehog`) stay **OFF** in v3.
 
 ## Concurrency & Caching
 
 - **Per-run concurrency group** (`web-hunt-${{ github.run_id }}`): trigger multiple workflow dispatches back-to-back without queuing.
-- **Matrix parallelism** (`max_parallel: 10` default): every URL in `urls.txt` (or ad-hoc `urls_inline` input) runs simultaneously with race-safe `git push` retries.
-- **Runtime-only cache** (`hunt-tools-v3`): Go compile caches (`~/go/pkg/mod`, `~/.cache/go-build`) stay isolated in the `tools` builder job so `hunt` runners restore only ready binaries & browsers in ~15-20s.
+- **Matrix parallelism** (`max_parallel: 10` default): every URL in `urls.txt` (or ad-hoc `urls_inline` input) runs simultaneously with race-safe `git push` retries; each target's results are pushed immediately when its job finishes.
+- **Runtime-only cache** (`hunt-tools-v6`): Go/binary + browser toolchain cache stays isolated in the `tools` builder job so `hunt` runners restore only ready binaries & browsers in ~15-20s. Camoufox is an optional fallback — its absence never fails the build.
 
 ## Outputs (`results/<host>/`)
 
-- `ai_feed.json` — compact, prioritized intelligence feed for LLM analysis (secrets, feature flags, AI/API routes, unpacked sourcemaps, live subdomains/vhosts, collapsed route patterns)
-- `REPORT.md` — structured human/AI summary with wave timings, tool status, and counts
+- `LEAKS.md` / `REPORT.md` — human/AI summary with stage timings, Tier 1 live feeds, **inside-200-JSON summaries** (models/flags/pricing/config), Tier 2 AST/auth-gated sections, and tool status
+- `leaks.json` — tiered structured findings (live feeds with inside summaries, flag replays, AST maps incl. peer arrays/api_calls/proxy hosts/templates)
+- `agent_context.json` — < 2 MB agent handoff pack (see Stage 4 above)
+- `top_chunks/` — compact highest-signal raw JS subset
 - `context.json` — summary metadata consumed by `scripts/make_index.py`
-- Raw `.jsonl` / `.txt` artifacts (`accessible_200.jsonl`, `exists_blocked.jsonl`, `other_status.jsonl`, `data_files.jsonl`, `subdomains.jsonl`, `vhost_real.jsonl`, `vhost_blocked.jsonl`, `js_endpoints.jsonl`, `params.jsonl`, `secrets.jsonl`, `nuclei.jsonl`, `third_party_routes.jsonl`, `method_responses.jsonl`, `chunk_manifest.jsonl`, `logs/`)
+- Raw artifacts: `ast_findings.json`, `cdp_capture.json`, `camoufox_capture.json`, `subfinder.txt`, `subdomains_all.txt`, `dnsx.jsonl`, `chunks_unique/` (not pushed), `logs/`
