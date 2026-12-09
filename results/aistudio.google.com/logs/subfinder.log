@@ -1,0 +1,2 @@
+$ subfinder -d aistudio.google.com -silent -max-time 1 -timeout 5 -o results/aistudio.google.com/subfinder.txt
+exit=0

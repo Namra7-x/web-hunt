@@ -1,0 +1,65 @@
+{
+  "target": "https://aistudio.google.com/",
+  "host": "aistudio.google.com",
+  "scope_apex": "aistudio.google.com",
+  "duration_seconds": 27.0,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 24.602865107,
+    "Stage 2 (Chunks + AST)": 0.5286191029999969,
+    "Stage 3 (Active Prober)": 1.8462189630000125,
+    "Stage 4 (Rank & Save)": 1.4519999922413263e-06
+  },
+  "stats": {
+    "collected": 22,
+    "live200": 2,
+    "liveother": 1,
+    "subdomains": 1,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 2,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 1,
+    "nuclei": 0,
+    "duration_seconds": 27.0
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.0,
+      "detail": "chunks=1 rsc=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 7.6,
+      "detail": "1 found -> 1 live"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 14.5,
+      "detail": "scripts=1 xhr_json=1"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 10.1,
+      "detail": "mode=camoufox scripts=1 xhr_json=2"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=13 routes=0 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 0.5,
+      "detail": "downloaded=15 public_maps=0"
+    }
+  ]
+}
