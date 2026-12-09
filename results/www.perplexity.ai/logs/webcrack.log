@@ -1,0 +1,468 @@
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/9c51968d57a82082_SearchModelMenu__v2-CSIBxumB.js -o results/www.perplexity.ai/webcrack_out/9c51968d57a82082_SearchModelMenu__v2-CSIBxumB
+exit=0
+2026-12-09T17:31:27.520Z webcrack:transforms prepare: started
+2026-12-09T17:31:27.582Z webcrack:transforms prepare: finished with 130 changes
+2026-12-09T17:31:27.582Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:27.672Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:27.672Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:27.672Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:27.738Z webcrack:transforms transpile, unminify: finished with 1095 changes
+2026-12-09T17:31:27.738Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:28.258Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 252 changes
+2026-12-09T17:31:28.258Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:28.293Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/195ec4cc3825e8e1_connectors-runtime__v2-7FIuXH3B.js -o results/www.perplexity.ai/webcrack_out/195ec4cc3825e8e1_connectors-runtime__v2-7FIuXH3B
+exit=0
+2026-12-09T17:31:29.187Z webcrack:transforms prepare: started
+2026-12-09T17:31:29.286Z webcrack:transforms prepare: finished with 453 changes
+2026-12-09T17:31:29.287Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:29.423Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:29.424Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:29.424Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:29.562Z webcrack:transforms transpile, unminify: finished with 1237 changes
+2026-12-09T17:31:29.562Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:29.597Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:29.598Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:29.692Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/a100c3d6f9a264fe_SearchModelMenuItems__v2-KG-aKQwb.js -o results/www.perplexity.ai/webcrack_out/a100c3d6f9a264fe_SearchModelMenuItems__v2-KG-aKQwb
+exit=0
+2026-12-09T17:31:30.312Z webcrack:transforms prepare: started
+2026-12-09T17:31:30.351Z webcrack:transforms prepare: finished with 50 changes
+2026-12-09T17:31:30.351Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:30.396Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:30.397Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:30.397Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:30.436Z webcrack:transforms transpile, unminify: finished with 289 changes
+2026-12-09T17:31:30.436Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:30.538Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 98 changes
+2026-12-09T17:31:30.539Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:30.551Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/a228ebfee8e9db75_SearchModelMenuItems__v2-nLFHN8Lk.js -o results/www.perplexity.ai/webcrack_out/a228ebfee8e9db75_SearchModelMenuItems__v2-nLFHN8Lk
+exit=0
+2026-12-09T17:31:31.122Z webcrack:transforms prepare: started
+2026-12-09T17:31:31.158Z webcrack:transforms prepare: finished with 50 changes
+2026-12-09T17:31:31.158Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:31.209Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:31.209Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:31.209Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:31.247Z webcrack:transforms transpile, unminify: finished with 289 changes
+2026-12-09T17:31:31.247Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:31.354Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 98 changes
+2026-12-09T17:31:31.354Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:31.366Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/0a18ca5a8294a888_ask-input__v2-DsGDlSnA.js -o results/www.perplexity.ai/webcrack_out/0a18ca5a8294a888_ask-input__v2-DsGDlSnA
+exit=0
+2026-12-09T17:31:32.054Z webcrack:transforms prepare: started
+2026-12-09T17:31:32.212Z webcrack:transforms prepare: finished with 667 changes
+2026-12-09T17:31:32.212Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:32.428Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:32.428Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:32.428Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:32.632Z webcrack:transforms transpile, unminify: finished with 2730 changes
+2026-12-09T17:31:32.633Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:36.543Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 384 changes
+2026-12-09T17:31:36.544Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:36.692Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/b4c45ca674a51f4c_AutomationModal__v2-Ofvcz809.js -o results/www.perplexity.ai/webcrack_out/b4c45ca674a51f4c_AutomationModal__v2-Ofvcz809
+exit=0
+2026-12-09T17:31:37.594Z webcrack:transforms prepare: started
+2026-12-09T17:31:37.653Z webcrack:transforms prepare: finished with 119 changes
+2026-12-09T17:31:37.653Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:37.733Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:37.733Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:37.733Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:37.789Z webcrack:transforms transpile, unminify: finished with 740 changes
+2026-12-09T17:31:37.790Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:38.356Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 194 changes
+2026-12-09T17:31:38.356Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:38.390Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/83c2ebedfb858fc7_RealtimeVoiceSideEffects__v2-WqZ7pjof.js -o results/www.perplexity.ai/webcrack_out/83c2ebedfb858fc7_RealtimeVoiceSideEffects__v2-WqZ7pjof
+exit=0
+2026-12-09T17:31:39.229Z webcrack:transforms prepare: started
+2026-12-09T17:31:39.310Z webcrack:transforms prepare: finished with 453 changes
+2026-12-09T17:31:39.311Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:39.449Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:39.449Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:39.450Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:39.571Z webcrack:transforms transpile, unminify: finished with 1027 changes
+2026-12-09T17:31:39.571Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:39.603Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:39.603Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:39.677Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/c8c8fc69b9c1f1ff_spa-metadata__v2-e8JgV8AV.js -o results/www.perplexity.ai/webcrack_out/c8c8fc69b9c1f1ff_spa-metadata__v2-e8JgV8AV
+exit=0
+2026-12-09T17:31:40.452Z webcrack:transforms prepare: started
+2026-12-09T17:31:40.545Z webcrack:transforms prepare: finished with 306 changes
+2026-12-09T17:31:40.545Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:40.675Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:40.675Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:40.675Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:40.803Z webcrack:transforms transpile, unminify: finished with 1347 changes
+2026-12-09T17:31:40.803Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:40.837Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 1 changes
+2026-12-09T17:31:40.837Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:40.914Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/c500d2f1ef873cd3_page-components-home__v2-XC49Nf9b.js -o results/www.perplexity.ai/webcrack_out/c500d2f1ef873cd3_page-components-home__v2-XC49Nf9b
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (3:84940)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8436:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 3, column: 84940, index: 163949 },
+  pos: 163949,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/3aef6b24f7039695_ArtifactAdapter__v2-CF09hVKa.js -o results/www.perplexity.ai/webcrack_out/3aef6b24f7039695_ArtifactAdapter__v2-CF09hVKa
+exit=0
+2026-12-09T17:31:42.496Z webcrack:transforms prepare: started
+2026-12-09T17:31:42.592Z webcrack:transforms prepare: finished with 405 changes
+2026-12-09T17:31:42.593Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:42.736Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:42.737Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:42.737Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:42.870Z webcrack:transforms transpile, unminify: finished with 2095 changes
+2026-12-09T17:31:42.870Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:44.984Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 276 changes
+2026-12-09T17:31:44.984Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:45.084Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/6e28fa43fbe635fb_SearchThreadFooter__v2-DW4V5MAL.js -o results/www.perplexity.ai/webcrack_out/6e28fa43fbe635fb_SearchThreadFooter__v2-DW4V5MAL
+exit=0
+2026-12-09T17:31:45.657Z webcrack:transforms prepare: started
+2026-12-09T17:31:45.714Z webcrack:transforms prepare: finished with 92 changes
+2026-12-09T17:31:45.714Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:45.789Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:45.789Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:45.790Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:45.834Z webcrack:transforms transpile, unminify: finished with 665 changes
+2026-12-09T17:31:45.835Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:46.058Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 103 changes
+2026-12-09T17:31:46.058Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:46.084Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/7a8cf5aa80fe35db_SearchThreadFooter__v2-DP432Nu2.js -o results/www.perplexity.ai/webcrack_out/7a8cf5aa80fe35db_SearchThreadFooter__v2-DP432Nu2
+exit=0
+2026-12-09T17:31:46.869Z webcrack:transforms prepare: started
+2026-12-09T17:31:46.928Z webcrack:transforms prepare: finished with 92 changes
+2026-12-09T17:31:46.928Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:47.005Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:47.005Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:47.006Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:47.052Z webcrack:transforms transpile, unminify: finished with 665 changes
+2026-12-09T17:31:47.053Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:47.237Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 103 changes
+2026-12-09T17:31:47.238Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:47.267Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/inline_sw_93051cc1b9.js -o results/www.perplexity.ai/webcrack_out/inline_sw_93051cc1b9
+exit=0
+2026-12-09T17:31:48.118Z webcrack:transforms prepare: started
+2026-12-09T17:31:48.188Z webcrack:transforms prepare: finished with 256 changes
+2026-12-09T17:31:48.189Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:48.268Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:48.268Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:48.268Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:48.358Z webcrack:transforms transpile, unminify: finished with 14772 changes
+2026-12-09T17:31:48.358Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:48.379Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:31:48.379Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:48.432Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/c7d3b79ca7e7a8eb_experimentation__v2-BrBJUvtX.js -o results/www.perplexity.ai/webcrack_out/c7d3b79ca7e7a8eb_experimentation__v2-BrBJUvtX
+exit=0
+2026-12-09T17:31:48.906Z webcrack:transforms prepare: started
+2026-12-09T17:31:48.965Z webcrack:transforms prepare: finished with 217 changes
+2026-12-09T17:31:48.965Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:49.047Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:49.047Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:49.047Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:49.106Z webcrack:transforms transpile, unminify: finished with 585 changes
+2026-12-09T17:31:49.106Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:49.122Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 2 changes
+2026-12-09T17:31:49.122Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:49.173Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/359172e39beef744_ProjectSettingsModal__v2-Aj23JcLr.js -o results/www.perplexity.ai/webcrack_out/359172e39beef744_ProjectSettingsModal__v2-Aj23JcLr
+exit=0
+2026-12-09T17:31:49.676Z webcrack:transforms prepare: started
+2026-12-09T17:31:49.700Z webcrack:transforms prepare: finished with 23 changes
+2026-12-09T17:31:49.700Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:49.749Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:49.749Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:49.749Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:49.777Z webcrack:transforms transpile, unminify: finished with 781 changes
+2026-12-09T17:31:49.777Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:49.867Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 81 changes
+2026-12-09T17:31:49.868Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:49.876Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/16e003976359ea2d_RealtimeVoiceSideEffects__v2-BwLGV0tT.js -o results/www.perplexity.ai/webcrack_out/16e003976359ea2d_RealtimeVoiceSideEffects__v2-BwLGV0tT
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:13492)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8436:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 13492, index: 13492 },
+  pos: 13492,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/3ecacbde75bac9c4_sidebar-host-shared__v2-yg1g7zz9.js -o results/www.perplexity.ai/webcrack_out/3ecacbde75bac9c4_sidebar-host-shared__v2-yg1g7zz9
+exit=0
+2026-12-09T17:31:50.976Z webcrack:transforms prepare: started
+2026-12-09T17:31:51.085Z webcrack:transforms prepare: finished with 446 changes
+2026-12-09T17:31:51.086Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:51.257Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:51.257Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:51.258Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:51.395Z webcrack:transforms transpile, unminify: finished with 2096 changes
+2026-12-09T17:31:51.395Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:56.463Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 441 changes
+2026-12-09T17:31:56.464Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:56.581Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/2e9a8aea894e73ce_SubagentsPaneSection__v2-Cl4srchB.js -o results/www.perplexity.ai/webcrack_out/2e9a8aea894e73ce_SubagentsPaneSection__v2-Cl4srchB
+exit=0
+2026-12-09T17:31:57.356Z webcrack:transforms prepare: started
+2026-12-09T17:31:57.397Z webcrack:transforms prepare: finished with 73 changes
+2026-12-09T17:31:57.397Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:57.465Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:57.465Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:57.465Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:57.514Z webcrack:transforms transpile, unminify: finished with 482 changes
+2026-12-09T17:31:57.514Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:57.657Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 72 changes
+2026-12-09T17:31:57.657Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:57.680Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/2fb07b9df9a323bc_ComputerThreadContent__v2-Cdtqyx8a.js -o results/www.perplexity.ai/webcrack_out/2fb07b9df9a323bc_ComputerThreadContent__v2-Cdtqyx8a
+exit=0
+2026-12-09T17:31:58.186Z webcrack:transforms prepare: started
+2026-12-09T17:31:58.245Z webcrack:transforms prepare: finished with 117 changes
+2026-12-09T17:31:58.245Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:58.337Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:58.337Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:58.338Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:31:58.407Z webcrack:transforms transpile, unminify: finished with 1046 changes
+2026-12-09T17:31:58.408Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:31:59.106Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 179 changes
+2026-12-09T17:31:59.106Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:31:59.156Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/f13893d75dbfa3ed_layout-sidebar__v2-CTnZFSr4.js -o results/www.perplexity.ai/webcrack_out/f13893d75dbfa3ed_layout-sidebar__v2-CTnZFSr4
+exit=0
+2026-12-09T17:31:59.827Z webcrack:transforms prepare: started
+2026-12-09T17:31:59.893Z webcrack:transforms prepare: finished with 149 changes
+2026-12-09T17:31:59.893Z webcrack:transforms deobfuscate: started
+2026-12-09T17:31:59.987Z webcrack:deobfuscate String Array: no
+2026-12-09T17:31:59.987Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:31:59.987Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:00.053Z webcrack:transforms transpile, unminify: finished with 910 changes
+2026-12-09T17:32:00.053Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:00.215Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 60 changes
+2026-12-09T17:32:00.215Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:00.249Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/432f3e51a610321a_layout-banner__v2-Dw9TBadW.js -o results/www.perplexity.ai/webcrack_out/432f3e51a610321a_layout-banner__v2-Dw9TBadW
+exit=0
+2026-12-09T17:32:01.085Z webcrack:transforms prepare: started
+2026-12-09T17:32:01.172Z webcrack:transforms prepare: finished with 291 changes
+2026-12-09T17:32:01.172Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:01.316Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:01.316Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:01.316Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:01.433Z webcrack:transforms transpile, unminify: finished with 1442 changes
+2026-12-09T17:32:01.433Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:01.569Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 11 changes
+2026-12-09T17:32:01.569Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:01.647Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/3470262bc2246f35_SubscriptionPromotionModal__v2-DH4a29k7.js -o results/www.perplexity.ai/webcrack_out/3470262bc2246f35_SubscriptionPromotionModal__v2-DH4a29k7
+exit=0
+2026-12-09T17:32:02.206Z webcrack:transforms prepare: started
+2026-12-09T17:32:02.215Z webcrack:transforms prepare: finished with 8 changes
+2026-12-09T17:32:02.215Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:02.232Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:02.232Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:02.232Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:02.248Z webcrack:transforms transpile, unminify: finished with 57 changes
+2026-12-09T17:32:02.248Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:02.305Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 32 changes
+2026-12-09T17:32:02.305Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:02.315Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/9600a423976dfb6c_SubagentsPaneSection__v2-Cc2XaljN.js -o results/www.perplexity.ai/webcrack_out/9600a423976dfb6c_SubagentsPaneSection__v2-Cc2XaljN
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token, expected "," (7:10063)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.expect (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6953:12)
+    at JSXParserMixin.parseParenAndDistinguishExpression (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8655:14)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8323:23)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 7, column: 10063, index: 23267 },
+  pos: 23267,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/d66c10f269ce627f_SubscriptionPromotionModal__v2-PAYJT0oc.js -o results/www.perplexity.ai/webcrack_out/d66c10f269ce627f_SubscriptionPromotionModal__v2-PAYJT0oc
+exit=0
+2026-12-09T17:32:03.399Z webcrack:transforms prepare: started
+2026-12-09T17:32:03.407Z webcrack:transforms prepare: finished with 8 changes
+2026-12-09T17:32:03.408Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:03.423Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:03.423Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:03.423Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:03.437Z webcrack:transforms transpile, unminify: finished with 57 changes
+2026-12-09T17:32:03.437Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:03.480Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 32 changes
+2026-12-09T17:32:03.480Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:03.485Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/7434336998331c2e_bootstrap__v2-BYetPpLX.js -o results/www.perplexity.ai/webcrack_out/7434336998331c2e_bootstrap__v2-BYetPpLX
+exit=0
+2026-12-09T17:32:04.266Z webcrack:transforms prepare: started
+2026-12-09T17:32:04.316Z webcrack:transforms prepare: finished with 123 changes
+2026-12-09T17:32:04.316Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:04.384Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:04.385Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:04.385Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:04.433Z webcrack:transforms transpile, unminify: finished with 3542 changes
+2026-12-09T17:32:04.433Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:04.577Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 80 changes
+2026-12-09T17:32:04.578Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:04.600Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/7eedac341016be78_SubmitOmniboxComposer__v2-CT-24I9t.js -o results/www.perplexity.ai/webcrack_out/7eedac341016be78_SubmitOmniboxComposer__v2-CT-24I9t
+exit=0
+2026-12-09T17:32:05.029Z webcrack:transforms prepare: started
+2026-12-09T17:32:05.044Z webcrack:transforms prepare: finished with 25 changes
+2026-12-09T17:32:05.044Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:05.072Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:05.072Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:05.072Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:05.096Z webcrack:transforms transpile, unminify: finished with 97 changes
+2026-12-09T17:32:05.096Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:05.104Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:32:05.104Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:05.111Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/a33a379055cf7f9e_eppo-sdk__v2-DX1HSTzJ.js -o results/www.perplexity.ai/webcrack_out/a33a379055cf7f9e_eppo-sdk__v2-DX1HSTzJ
+exit=0
+2026-12-09T17:32:05.906Z webcrack:transforms prepare: started
+2026-12-09T17:32:06.020Z webcrack:transforms prepare: finished with 538 changes
+2026-12-09T17:32:06.020Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:06.149Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:06.149Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:06.150Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:06.278Z webcrack:transforms transpile, unminify: finished with 1644 changes
+2026-12-09T17:32:06.278Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:06.310Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:32:06.310Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:06.384Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/a6fd57b545d49a08_SearchModelMenu__v2-Dzl_VZvE.js -o results/www.perplexity.ai/webcrack_out/a6fd57b545d49a08_SearchModelMenu__v2-Dzl_VZvE
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (2:9348)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 2, column: 9348, index: 15472 },
+  pos: 15472,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/daeb4594db25cb16_SubmitOmniboxComposer__v2-ZYMULHKK.js -o results/www.perplexity.ai/webcrack_out/daeb4594db25cb16_SubmitOmniboxComposer__v2-ZYMULHKK
+exit=0
+2026-12-09T17:32:07.471Z webcrack:transforms prepare: started
+2026-12-09T17:32:07.487Z webcrack:transforms prepare: finished with 25 changes
+2026-12-09T17:32:07.487Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:07.516Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:07.516Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:07.516Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:07.538Z webcrack:transforms transpile, unminify: finished with 97 changes
+2026-12-09T17:32:07.538Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:07.543Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-09T17:32:07.543Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:07.550Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/www.perplexity.ai/chunks_unique/49486f91b4e05438_accountRouteMapShared__v2-D5lXlYJQ.js -o results/www.perplexity.ai/webcrack_out/49486f91b4e05438_accountRouteMapShared__v2-D5lXlYJQ
+exit=0
+2026-12-09T17:32:08.296Z webcrack:transforms prepare: started
+2026-12-09T17:32:08.323Z webcrack:transforms prepare: finished with 5 changes
+2026-12-09T17:32:08.323Z webcrack:transforms deobfuscate: started
+2026-12-09T17:32:08.365Z webcrack:deobfuscate String Array: no
+2026-12-09T17:32:08.366Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-09T17:32:08.366Z webcrack:transforms transpile, unminify: started
+2026-12-09T17:32:08.399Z webcrack:transforms transpile, unminify: finished with 3173 changes
+2026-12-09T17:32:08.400Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-09T17:32:08.443Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 10 changes
+2026-12-09T17:32:08.444Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-09T17:32:08.454Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
