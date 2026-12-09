@@ -1,0 +1,7 @@
+# Summary
+
+- `antigravity.google` (https://antigravity.google/): {"ai_endpoints": 3, "api_calls": 0, "collected": 225, "duration": "0:40", "duration_seconds": 39.8, "flags": 0, "js_endpoints": 5, "live200": 3, "liveother": 1, "nuclei": 0, "peer_arrays": 0, "secrets": 0, "subdomains": 0, "top_chunks": 14}
+- `chatgpt.com` (https://chatgpt.com/): {"ai_endpoints": 6, "api_calls": 4, "collected": 90, "duration": "0:59", "duration_seconds": 59.3, "flags": 0, "js_endpoints": 2, "live200": 6, "liveother": 3, "nuclei": 0, "peer_arrays": 5, "secrets": 0, "subdomains": 57, "top_chunks": 20}
+- `claude.ai` (https://claude.ai/): {"ai_endpoints": 10, "api_calls": 2, "collected": 18, "duration": "0:31", "duration_seconds": 30.9, "flags": 0, "js_endpoints": 4, "live200": 10, "liveother": 0, "nuclei": 0, "peer_arrays": 0, "secrets": 0, "subdomains": 12, "top_chunks": 9}
+- `higgsfield.ai` (https://higgsfield.ai/): {"ai_endpoints": 30, "api_calls": 4, "collected": 1068, "duration": "2:47", "duration_seconds": 166.8, "flags": 1, "js_endpoints": 4, "live200": 30, "liveother": 2, "nuclei": 0, "peer_arrays": 5, "secrets": 1, "subdomains": 0, "top_chunks": 20}
+- `openai.com` (https://openai.com/): {"ai_endpoints": 7, "api_calls": 14, "collected": 76, "duration": "0:53", "duration_seconds": 53.2, "flags": 1, "js_endpoints": 13, "live200": 7, "liveother": 3, "nuclei": 0, "peer_arrays": 12, "secrets": 0, "subdomains": 0, "top_chunks": 20}
