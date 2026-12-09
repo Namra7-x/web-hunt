@@ -1,0 +1,65 @@
+{
+  "target": "https://notebook.google.com/",
+  "host": "notebook.google.com",
+  "scope_apex": "notebook.google.com",
+  "duration_seconds": 31.3,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 29.210846670000002,
+    "Stage 2 (Chunks + AST)": 0.5106094209999981,
+    "Stage 3 (Active Prober)": 1.3917740539999954,
+    "Stage 4 (Rank & Save)": 1.8129999972416044e-06
+  },
+  "stats": {
+    "collected": 0,
+    "live200": 1,
+    "liveother": 0,
+    "subdomains": 0,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 1,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 5,
+    "nuclei": 0,
+    "duration_seconds": 31.3
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.4,
+      "detail": "chunks=1 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 12.1,
+      "detail": "scripts=1 xhr_json=1"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 124,
+      "duration_s": 15.5,
+      "detail": "0 found -> 0 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 13.7,
+      "detail": "mode=camoufox scripts=1 xhr_json=2"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "parsed=11 routes=0 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 0.5,
+      "detail": "downloaded=13 public_maps=0"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+$ subfinder -d notebook.google.com -silent -max-time 1 -timeout 5 -o results/notebook.google.com/subfinder.txt
+TIMEOUT after 15s
