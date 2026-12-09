@@ -93,7 +93,9 @@ install_pd_bin() {
   local tool="$1"
   local repo="$2"
   local tag="${3:-}"
-  if have "$tool"; then
+  # Skip only when OUR pinned binary already sits in TOOLS_BIN. A same-named binary elsewhere
+  # on PATH (e.g. Python's `httpx` CLI on GH runners) must NOT shadow the PD tool.
+  if [ -x "$TOOLS_BIN/$tool" ]; then
     return 0
   fi
   local api_url="https://api.github.com/repos/projectdiscovery/$repo/releases/latest"
@@ -122,7 +124,7 @@ install_pd_bin httpx httpx v1.13.1
 echo "::endgroup::"
 
 echo "::group::Optional trufflehog (pinned v3.100.1)"
-if ! have trufflehog; then
+if [ ! -x "$TOOLS_BIN/trufflehog" ]; then
   TH_URL=$(curl -sSfL "https://api.github.com/repos/trufflesecurity/trufflehog/releases/tags/v3.100.1" 2>/dev/null \
     | jq -r '.assets[]?.browser_download_url | select(test("linux_amd64\\.tar\\.gz$"; "i"))' | head -n 1 || true)
   if [ -n "$TH_URL" ] && curl -sSfL "$TH_URL" -o /tmp/trufflehog.tar.gz; then
