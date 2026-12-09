@@ -1,0 +1,2 @@
+$ dnsx -l results/epoch.ai/subdomains_all.txt -silent -a -json -o results/epoch.ai/dnsx.jsonl
+exit=0

@@ -1,0 +1,67 @@
+var e={id:`eci`,title:`Epoch Capabilities Index`,slug:`eci`,non_percentage_score:!0,score_precision:0,short_description:`The Epoch Capabilities Index (ECI) combines scores from many different AI benchmarks into a single “general capability” scale, allowing comparisons between models even over timespans long enough for single benchmarks to reach saturation.
+`,overview:`The general ECI is a composite metric which uses scores from over 50 distinct benchmarks to generate a single, general capability scale. At a high level, ECI stitches together its component benchmarks, determining their relative difficulty by making comparisons wherever models are evaluated on multiple benchmarks. Individual models obtain higher ECI scores if they perform better on harder benchmarks.
+
+We give an overview of our methodology [here](/data/eci-documentation); further technical details are available in our [report](/publications/eci-bayesian-methodology) and original [paper](https://www.arxiv.org/abs/2512.00193), A Rosetta Stone for AI Benchmarks, which was funded by Google DeepMind, and written in collaboration with researchers from their AGI Safety & Alignment team. However, the ECI is an independent Epoch AI product that Epoch has full rights over.
+
+The Domain-specific ECIs show how LLMs’ ECI scores are influenced by the selection of benchmarks used to calculate them. It largely uses the methodology from the general ECI but only incorporates benchmarks from a specific domain, such as software engineering (SWE) or math. In particular, we keep the benchmark difficulty and slopes from the general ECI fit, and only refit the LLM capability parameters.
+
+The Cyber ECI is constructed differently from other domain-specific ECIs, as it incorporates many cyber benchmarks that are not part of the general ECI. Due to this, it is updated less frequently than the general ECI. See [our methodology](/data/eci-documentation/domain-specific-eci#cyber-eci) for more details.
+
+The results are given on a scale comparable to the general ECI, so if an LLM has a higher Math ECI than general ECI, this means it performs better on math benchmarks than non-math benchmarks. However this scaling means that the results cannot be used to assess long term progress trends in different domains, as they are all scaled to increase at the same overall pace as the general ECI (but it is possible to detect one-off capability jumps, or for e.g. one family of LLMs to go from underperforming to overperforming within a domain). See the [methodology](/data/eci-documentation/domain-specific-eci#methodology) for the full details.
+
+Code for the ECI is available in a public repository [here](https://github.com/epoch-research/eci-public).
+`,about:{methodology:`The general ECI is a composite metric which uses scores from over 50 distinct benchmarks to generate a single, general capability scale. At a high level, ECI stitches together its component benchmarks, determining their relative difficulty by making comparisons wherever models are evaluated on multiple benchmarks. Individual models obtain higher ECI scores if they perform better on harder benchmarks.
+
+We give an overview of our methodology [here](/data/eci-documentation); further technical details are available in our [report](/publications/eci-bayesian-methodology) and original [paper](https://www.arxiv.org/abs/2512.00193), A Rosetta Stone for AI Benchmarks, which was funded by Google DeepMind, and written in collaboration with researchers from their AGI Safety & Alignment team. However, the ECI is an independent Epoch AI product that Epoch has full rights over.
+
+The Domain-specific ECIs show how LLMs’ ECI scores are influenced by the selection of benchmarks used to calculate them. It largely uses the methodology from the general ECI but only incorporates benchmarks from a specific domain, such as software engineering (SWE) or math. In particular, we keep the benchmark difficulty and slopes from the general ECI fit, and only refit the LLM capability parameters.
+
+The Cyber ECI is constructed differently from other domain-specific ECIs, as it incorporates many cyber benchmarks that are not part of the general ECI. Due to this, it is updated less frequently than the general ECI. See [our methodology](/data/eci-documentation/domain-specific-eci#cyber-eci) for more details.
+
+The results are given on a scale comparable to the general ECI, so if an LLM has a higher Math ECI than general ECI, this means it performs better on math benchmarks than non-math benchmarks. However this scaling means that the results cannot be used to assess long term progress trends in different domains, as they are all scaled to increase at the same overall pace as the general ECI (but it is possible to detect one-off capability jumps, or for e.g. one family of LLMs to go from underperforming to overperforming within a domain). See the [methodology](/data/eci-documentation/domain-specific-eci#methodology) for the full details.
+
+Code for the ECI is available in a public repository [here](https://github.com/epoch-research/eci-public).
+`,documentation:`/data/eci-documentation`,"download-data":[{title:`ECI model scores`,url:`/data/eci_scores.csv`,type:`CSV`,description:`ECI estimates, credible intervals, release dates, and model metadata.`,"update-date-pcd":`benchmark-dashboard:update-date`},{title:`ECI benchmark results`,url:`/data/processed_data_for_eci.csv`,type:`CSV`,description:`Model-by-benchmark scores used to fit the ECI.`,"update-date-pcd":`benchmark-dashboard:update-date`},{title:`Cyber ECI benchmark results`,url:`/data/cyber/processed_data_for_eci.csv`,type:`CSV`,description:`Processed model-by-benchmark scores used to fit the Cyber ECI.`,updateDate:new Date(17937504e5)},{title:`Benchmark difficulty and slopes`,url:`/data/edi_scores.csv`,type:`CSV`,description:`Fitted difficulty and discriminability parameters for ECI benchmarks.`,"update-date-pcd":`benchmark-dashboard:update-date`}],citation:{key:`EpochEci2025`,title:`Epoch Capabilities Index`,year:2025,month:10}},model:`The technical foundation for the ECI comes from [Item Response Theory (IRT)](https://en.wikipedia.org/wiki/Item_response_theory), a statistical framework originally developed for educational testing. IRT enables comparisons between students, even when they took tests from different years, and one test might be harder than another.
+
+The core of our model is a simple logistic function:
+
+$$\\textrm{performance}(m,b) = \\sigma(\\alpha_b [C_m - D_b])$$
+
+Here, $$\\sigma$$ represents the [logistic function](https://en.wikipedia.org/wiki/Logistic_function), $$C_m$$ is the model’s capability, $$D_b$$ is the benchmark’s difficulty, and $$\\alpha_b$$ is a slope parameter related to the distribution of difficulty across questions within the benchmark. The formula says that a model’s performance on a given benchmark is dependent on how capable it is relative to the difficulty of the benchmark, and how “steep” the benchmark is. Higher $$\\alpha_b$$ values correspond to “steeper” benchmarks, where individual questions have a narrower range of difficulties, and there is no long tail of much harder questions. These benchmarks tend to saturate quickly as soon as models are able to gain some headway.
+
+
+We fit model capability ($$C_m$$), benchmark difficulty ($$D_b$$), and benchmark slope ($$\\alpha_b$$) parameters that best explain the full set of observed scores. We do not assume any relationship between capability and time or compute inside the model.
+
+We fit the model via non-linear least-squares estimation, using a ridge regularization penalty to discourage overfitting. The scale of the resultant values is arbitrary; we currently rescale so that Claude 3.5 Sonnet is fixed at 130, and GPT-5 is fixed at 150, in order to allow for consistent scoring over recent models in a way that balances communicating our uncertainty with providing detailed information. 
+`,data:`We fit the model to benchmark scores covering over 50 benchmarks spanning 2023–present, drawn from the Epoch Benchmarking Hub. We use the following benchmarks:
+<p><b>Internal evaluations</b></p>
+
+<p class="paragraph-2">Chess Puzzles, EBR-bench, FrontierMath Tiers 1-3, FrontierMath Tier 4, Furniture Assembly, GPQA Diamond, MATH Level 5, MirrorCode, Mystery Game Puzzles, OTIS Mock AIME 2024-2025, SimpleQA Verified, SpireClimb</p>
+
+<p><b>External benchmark leaderboards</b></p>
+
+<p class="paragraph-2">Aider polyglot, APEX-Agents, ARC-AGI, ARC-AGI-2, BALROG, CadEval, CL-bench, CL-bench Life, DeepResearch Bench, ExploitBench, Fiction.liveBench, FrontierCode, FrontierSWE, GDPval, GeoBench, GSO, METR Time Horizons, OS World, OSWorld 2.0, PostTrainBench, ProofBench, Remote Labor Index, SimpleBench, Surface Evolver Bench, Terminal-Bench, The Agent Company, VPCT, WeirdML, WeirdML v3</p>
+
+<p><b>Developer reported scores</b></p>
+
+<p class="paragraph-2">ANLI, ARC AI2, BIG-Bench Hard, Cybench, GSM8K, HellaSwag, LAMBADA, MMLU, OpenBookQA, PIQA, SuperGLUE, TriviaQA, WinoGrande</p>
+
+To be used in our methodology, benchmarks need to be scored on a 0-1 scale (or equivalently, 0% to 100%). For benchmarks where random guessing would score above 0 (e.g. those with multiple choice responses), we rescale so that random guessing performance is scaled to zero. 
+
+In order to capture the upper end of each model’s capabilities, we aggregate across model evaluation settings (e.g. thinking effort and inference provider), taking the highest score for each benchmark. We only aggregate over models released on the same day with the same name (e.g. we do not aggregate across versions of GPT-4o released on different days). We drop any models with fewer than 4 benchmark scores from our model fit, to avoid low-certainty estimates. We also exclude models released before 2023 due to data sparsity; we hope to increase coverage in the future.
+`,faq:[{title:`What does the ECI represent?`,content:`Similar to an IQ test, ECI is designed to capture a broad, underlying capability useful across many tasks, rather than performance on specific skills. ECI summarizes a model’s capability across benchmarks it has been evaluated on, giving more weight to the benchmarks that carry the most signal. 
+
+ECI scores are abstract values that can’t be interpreted in isolation, but they can be compared across models to judge meaningful differences in underlying capabilities. See the next question for more details.
+`},{title:`How should I interpret ECI values?`,content:`Absolute ECI values are meaningless by themselves, but meaningful comparisons can be made between models. The ECI scale is linear; in theory, a 10 point jump should be equally “impressive” when moving from 100 to 110 as it is going from 140 to 150. That said, just because ECI is linear doesn’t mean that other things we care about are linear _in ECI units_. For instance, at the time of ECI’s launch, a 5 point gain in ECI appeared to roughly correspond to a doubling of the METR Time Horizon. Similar principles hold when looking at trends in ECI; absolute slope values are meaningless, but relative changes in slope indicate faster or slower progress.
+
+The scale of ECI scores is arbitrary. To put values in a convenient range, we have scaled the raw scores so that Claude 3.5 Sonnet = 130 and GPT-5 = 150. As future models and benchmarks are incorporated, these calibration points may be revisited. Note that as with Elo scores, there is no maximum achievable ECI.
+
+Values are not linearly related to benchmark accuracy, since benchmarks differ in both difficulty and slope.
+`},{title:`Why isn’t this model’s ECI higher, if it leads some benchmarks?`,content:`ECI reflects how well a model performs across many benchmarks. Performance on harder benchmarks is more informative about general capability, with benchmark difficulty inferred statistically from overlapping model results (not set by hand).
+
+Models which are highly specialized may receive low ECI scores, despite being very capable within their domain.
+`},{title:`How do you decide which benchmarks to use?`,id:`how-do-you-decide-which-benchmarks-to-use`,content:`As a general principle, Epoch aims to collect benchmarks that are diverse, economically valuable, unsaturated, and widely used. We supplemented our existing set of internally run and benchmark-developer reported scores with a set of older benchmarks, with scores obtained from developer reports (i.e. model cards and technical reports). Having a wider range of benchmark difficulties allows us to obtain more precise ECI estimates.
+
+Benchmarks need to be scored between 0 and 1; for this reason, we left out “ELO” style benchmarks like WebDev Arena.
+`},{title:`Why did the ECI score of a model change?`,content:`The model used to produce ECI scores is fit jointly across all data. As new models and new benchmark evaluations are obtained, values may shift slightly even for models whose data have not changed. 
+`},{title:`Isn’t it a problem if model developers release only their best scores?`,content:`It is true that evaluations from model developer reports might be cherry-picked in order to make the model look better. Relying on these evaluations alone could lead to bias in our estimation. We mitigate against this by running models on our own internal evaluations, and by collecting evaluations from independently-run leaderboards. Since these sources are 
