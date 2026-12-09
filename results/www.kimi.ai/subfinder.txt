@@ -1,0 +1,12 @@
+code-rc.kimi.ai
+kimi.ai
+www.kimi.ai
+auth.kimi.ai
+careers.kimi.ai
+appsupport.kimi.ai
+test-platform.kimi.ai
+code.kimi.ai
+app.kimi.ai
+api.kimi.ai
+platform.kimi.ai
+staging.kimi.ai
