@@ -1,0 +1,1 @@
+{"host":"www.labs.google","ttl":300,"resolver":["149.112.112.112:53"],"a":["142.251.111.141"],"all":["www.labs.google.\t300\tIN\tA\t142.251.111.141"],"status_code":"NOERROR","timestamp":"2026-12-10T09:37:37.255785874Z","query-time":"7ms"}

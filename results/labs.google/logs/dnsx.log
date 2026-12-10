@@ -1,0 +1,6 @@
+$ dnsx -l results/labs.google/brute_probe.txt -silent -a -json -o results/labs.google/brute_probe.jsonl
+exit=0
+$ dnsx -l results/labs.google/brute_candidates.txt -silent -a -json -o results/labs.google/brute_resolved.jsonl -auto-wildcard
+exit=0
+$ dnsx -l results/labs.google/subdomains_all.txt -silent -a -json -o results/labs.google/dnsx.jsonl
+exit=0
