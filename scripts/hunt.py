@@ -1853,7 +1853,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     "--depth", str(depth), "--threads", str(threads),
                     "--auto-bail", "--scan-limit", "10",
                     "--time-limit", f"{max(10, per_target - 10)}s",
-                    "--json", "-q",
+                    "--json", "--silent",
                 ],
                 self.logs_dir / "feroxbuster.log",
                 timeout=self.timer.cap(per_target + 10, deadline),
