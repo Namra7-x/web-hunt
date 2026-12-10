@@ -1,0 +1,695 @@
+{
+  "target": "https://ai.google/build",
+  "host": "ai.google",
+  "generated_at": "2026-12-10T09:40:09Z",
+  "duration_seconds": 172.8,
+  "summary": {
+    "tier1_live_feeds": 2,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 2,
+    "chunks_downloaded": 56,
+    "inline_chunks": 9,
+    "top_chunks": 3,
+    "agent_context_bytes": 1234,
+    "cloudflare_challenged": false,
+    "katana_urls": 1267,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 0,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 98,
+    "manifest_entries": 50,
+    "ferox_findings": 0,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://ai.google/api/newsletter/double-opt-in/",
+        "status_code": 200,
+        "bytes": 41,
+        "sample": {
+          "country": "US",
+          "double_opt_in": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "country",
+            "double_opt_in"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [],
+    "katana_urls": [
+      "https://ai.google/build",
+      "https://ai.google/creativity/",
+      "https://ai.google/safety/",
+      "https://ai.google/our-ai-journey/",
+      "https://ai.google/principles/",
+      "https://ai.google/public-policy-perspectives/",
+      "https://ai.google/products/",
+      "https://ai.google/learn-ai-skills/",
+      "https://ai.google/for-organizations/",
+      "https://ai.google/societal-impact/",
+      "https://ai.google/why-ai/",
+      "https://ai.google/static/dist/site/site-db45d2ba3631b7ba52db.js",
+      "https://ai.google",
+      "https://ai.google/principles/gtm.js",
+      "https://ai.google/economy/atlas/",
+      "https://ai.google/economy/atlas/embed-report-2026",
+      "https://ai.google/principles/gtm.js/gtm.js/",
+      "https://ai.google/economy/atlas/gtm.js/",
+      "https://ai.google/prompts/create-custom-soundtracks/",
+      "https://ai.google/prompts/get-real-time-help/",
+      "https://ai.google/prompts/generate-realistic-interactive-animated-web-components-in-a-single-shot/",
+      "https://ai.google/prompts/have-sub-agents-collaborate-and-solve-problems/",
+      "https://ai.google/prompts/minimize-your-jet-lag/",
+      "https://ai.google/prompts/use-sub-agents-to-execute-multiple-tasks-in-parallel/",
+      "https://ai.google/prompts/batch-edit/",
+      "https://ai.google/prompts/iterate-conversationally/",
+      "https://ai.google/prompts/find-the-best-rated-espresso-machines/",
+      "https://ai.google/prompts/get-real-time-help/gtm.js/",
+      "https://ai.google/prompts/remix-videos-as-many-times-as-you-want/",
+      "https://ai.google/prompts/seamlessly-switch-across-languages-while-accurately-transcribing-complex-numbers/",
+      "https://ai.google/prompts/create-custom-soundtracks/gtm.js/",
+      "https://ai.google/prompts/generate-realistic-interactive-animated-web-components-in-a-single-shot/gtm.js/",
+      "https://ai.google/prompts/have-sub-agents-collaborate-and-solve-problems/gtm.js/",
+      "https://ai.google/prompts/minimize-your-jet-lag/gtm.js/",
+      "https://ai.google/prompts/use-sub-agents-to-execute-multiple-tasks-in-parallel/gtm.js/",
+      "https://ai.google/prompts/create-a-playable-3d-game-with-google-antigravity-38/",
+      "https://ai.google/prompts/iterate-conversationally/gtm.js/",
+      "https://ai.google/prompts/find-the-best-rated-espresso-machines/gtm.js/",
+      "https://ai.google/prompts/batch-edit/gtm.js/",
+      "https://ai.google/prompts/seamlessly-switch-across-languages-while-accurately-transcribing-complex-numbers/gtm.js/",
+      "https://ai.google/prompts/remix-videos-as-many-times-as-you-want/gtm.js/",
+      "https://ai.google/prompts/build-an-app-that-lets-you-input-a-location/",
+      "https://ai.google/prompts/build-custom-cyberdecks/",
+      "https://ai.google/prompts/simulate-fur/",
+      "https://ai.google/prompts/create-a-playable-3d-game-with-google-antigravity-38/gtm.js/",
+      "https://ai.google/prompts/desk-racer/",
+      "https://ai.google/prompts/create-a-3d-model-from-a-single-image/",
+      "https://ai.google/prompts/build-a-polished-storefront-website-in-a-single-shot/",
+      "https://ai.google/prompts/turn-a-spreadsheet-into-a-living-pixel-art-canvas/",
+      "https://ai.google/prompts/build-a-3d-voxel-world-from-natural-language/",
+      "https://ai.google/prompts/neon-2/",
+      "https://ai.google/prompts/build-an-app-that-lets-you-input-a-location/gtm.js/",
+      "https://ai.google/prompts/build-custom-cyberdecks/gtm.js/",
+      "https://ai.google/prompts/simulate-fur/gtm.js/",
+      "https://ai.google/prompts/desk-racer/gtm.js/",
+      "https://ai.google/prompts/turn-a-spreadsheet-into-a-living-pixel-art-canvas/gtm.js/",
+      "https://ai.google/prompts/build-a-polished-storefront-website-in-a-single-shot/gtm.js/",
+      "https://ai.google/prompts/create-a-3d-model-from-a-single-image/gtm.js/",
+      "https://ai.google/prompts/build-a-3d-voxel-world-from-natural-language/gtm.js/",
+      "https://ai.google/prompts/neon-2/gtm.js/",
+      "https://ai.google/aitimeline/",
+      "https://ai.google/static/dist/css/site.e2c26dd6.css",
+      "https://ai.google/building-for-everyone/",
+      "https://ai.google/aitimeline/assets/main.DsvbmUrh.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-timeline-desktop.CdgCgKlv.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/class-map.B1Pc3RCh.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/lit.BP6uROVi.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/directive.BSZPiF1A.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/custom-element.DfQM5z2l.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-desktop-raf.DFzZmHgq.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/raf.DzcfmcLp.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-window.DI6w5hFh.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/query.Df4-SAIv.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/query-assigned-elements.Osj3vT1Q.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/lib.BfaZWa9r.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/keyboard-navigation-watcher.CmLnDy5f.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-timeline-section-desktop.CTcVjgB1.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/rolldown-runtime.Dl_DZoUm.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/dom-watcher.Bg7t1-tW.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/defer.DQzdok1f.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/style-map.Py8CxQEC.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/decorate.PAvr88lJ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/intro-svg.CBeVvhcJ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-expander.BDtrx6iJ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/query-child.DB-8ShjS.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-lottie.D93HlSeZ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/global-settings.C06M8YMQ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-timeline-nav-desktop.CKP1SHP8.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/mathf.DtgNhOGr.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/utils.bqt8ED6Y.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/vector.C6O81SPW.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/three.module.CgUJzJ6s.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/func.D3BOfXmx.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/perlin-noise.DVMa_gAx.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/swipe.BjeAzsKr.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/analytics.Dw9O2mHm.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/url-params.DvK8jsmZ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/global-events.DTK4zZzz.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/chunks/helpers.B1se2RUQ.min.js",
+      "https://ai.google/aitimeline/assets/aitimeline/assets/ai-timeline-mobile.C84vanPK.min.js"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [],
+    "gitleaks_findings": [],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-expander.BDtrx6iJ.min.js",
+        "status_code": 200,
+        "content_length": 3639
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-section-mobile.Bjp3SGgi.min.js",
+        "status_code": 200,
+        "content_length": 15002
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-number-flipper.BoALAN78.min.js",
+        "status_code": 200,
+        "content_length": 2788
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-mobile-raf.DKItGAB5.min.js",
+        "status_code": 200,
+        "content_length": 462
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline.B-9J1VHQ.min.js",
+        "status_code": 200,
+        "content_length": 854
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-desktop-raf.DFzZmHgq.min.js",
+        "status_code": 200,
+        "content_length": 463
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-draggable-nav.BqJW5MQ_.min.js",
+        "status_code": 200,
+        "content_length": 6586
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-mobile.C84vanPK.min.js",
+        "status_code": 200,
+        "content_length": 6134
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-desktop.CdgCgKlv.min.js",
+        "status_code": 200,
+        "content_length": 33139
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-nav-desktop.CKP1SHP8.min.js",
+        "status_code": 200,
+        "content_length": 6529
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-window.DI6w5hFh.min.js",
+        "status_code": 200,
+        "content_length": 1021
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-timeline-section-desktop.CTcVjgB1.min.js",
+        "status_code": 200,
+        "content_length": 21873
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-gemini-particles.DJu2jnb2.min.js",
+        "status_code": 200,
+        "content_length": 39422
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/ai-lottie.D93HlSeZ.min.js",
+        "status_code": 200,
+        "content_length": 3915
+      },
+      {
+        "url": "https://ai.google/",
+        "status_code": 200,
+        "content_length": 460027
+      },
+      {
+        "url": "https://ai.google/aitimeline/",
+        "status_code": 200,
+        "content_length": 178138
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/global-events.DTK4zZzz.min.js",
+        "status_code": 200,
+        "content_length": 635
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/global-settings.C06M8YMQ.min.js",
+        "status_code": 200,
+        "content_length": 5100
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/intro-svg.CBeVvhcJ.min.js",
+        "status_code": 200,
+        "content_length": 1168
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/decorate.PAvr88lJ.min.js",
+        "status_code": 200,
+        "content_length": 1251
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/cubic-bezier.ZB66A4qZ.min.js",
+        "status_code": 200,
+        "content_length": 712
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/main.DsvbmUrh.min.js",
+        "status_code": 200,
+        "content_length": 4368
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/dom-watcher.Bg7t1-tW.min.js",
+        "status_code": 200,
+        "content_length": 1611
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/analytics.Dw9O2mHm.min.js",
+        "status_code": 200,
+        "content_length": 697
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/custom-element.DfQM5z2l.min.js",
+        "status_code": 200,
+        "content_length": 122
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/dom.aT66LkvW.min.js",
+        "status_code": 200,
+        "content_length": 212
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/class-map.B1Pc3RCh.min.js",
+        "status_code": 200,
+        "content_length": 852
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/directive.BSZPiF1A.min.js",
+        "status_code": 200,
+        "content_length": 318
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/func.D3BOfXmx.min.js",
+        "status_code": 200,
+        "content_length": 495
+      },
+      {
+        "url": "https://ai.google/aitimeline/assets/query-child.DB-8ShjS.min.js",
+        "status_code": 200,
+        "content_length": 373
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/helpers.B1se2RUQ.min.js",
+        "status_code": 200,
+        "content_length": 84
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/mathf.DtgNhOGr.min.js",
+        "status_code": 200,
+        "content_length": 663
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/perlin-noise.DVMa_gAx.min.js",
+        "status_code": 200,
+        "content_length": 1602
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/query-assigned-elements.Osj3vT1Q.min.js",
+        "status_code": 200,
+        "content_length": 290
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/lit.BP6uROVi.min.js",
+        "status_code": 200,
+        "content_length": 14903
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/poisson-disk-sampling.DHa5Xp9Q.min.js",
+        "status_code": 200,
+        "content_length": 9744
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/lib.BfaZWa9r.min.js",
+        "status_code": 200,
+        "content_length": 36281
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/keyboard-navigation-watcher.CmLnDy5f.min.js",
+        "status_code": 200,
+        "content_length": 1738
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/query.Df4-SAIv.min.js",
+        "status_code": 200,
+        "content_length": 493
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/vector.C6O81SPW.min.js",
+        "status_code": 200,
+        "content_length": 4256
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/rolldown-runtime.Dl_DZoUm.min.js",
+        "status_code": 200,
+        "content_length": 590
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/style-map.Py8CxQEC.min.js",
+        "status_code": 200,
+        "content_length": 935
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/swipe.BjeAzsKr.min.js",
+        "status_code": 200,
+        "content_length": 4274
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/utils.bqt8ED6Y.min.js",
+        "status_code": 200,
+        "content_length": 2659
+      },
+      {
+        "url": "https://ai.google/api/newsletter/double-opt-in/",
+        "status_code": 200,
+        "content_length": 41
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/url-params.DvK8jsmZ.min.js",
+        "status_code": 200,
+        "content_length": 188
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/raf.DzcfmcLp.min.js",
+        "status_code": 200,
+        "content_length": 4678
+      },
+      {
+        "url": "https://ai.google/economy/atlas/embed-report-2026",
+        "status_code": 200,
+        "content_length": 401
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/defer.DQzdok1f.min.js",
+        "status_code": 200,
+        "content_length": 306412
+      },
+      {
+        "url": "https://ai.google/health/",
+        "status_code": 200,
+        "content_length": 166370
+      },
+      {
+        "url": "https://ai.google/build/",
+        "status_code": 200,
+        "content_length": 231116
+      },
+      {
+        "url": "https://ai.google/economy/atlas/",
+        "status_code": 200,
+        "content_length": 136407
+      },
+      {
+        "url": "https://ai.google/creativity/",
+        "status_code": 200,
+        "content_length": 232178
+      },
+      {
+        "url": "https://ai.google/aitimeline/chunks/three.module.CgUJzJ6s.min.js",
+        "status_code": 200,
+        "content_length": 447934
+      },
+      {
+        "url": "https://ai.google/economy/atlas/methodology/",
+        "status_code": 200,
+        "content_length": 147882
+      },
+      {
+        "url": "https://ai.google/building-for-everyone/",
+        "status_code": 200,
+        "content_length": 269747
+      },
+      {
+        "url": "https://ai.google/our-ai-journey/",
+        "status_code": 200,
+        "content_length": 136091
+      },
+      {
+        "url": "https://ai.google/gemini-for-science/",
+        "status_code": 200,
+        "content_length": 190851
+      },
+      {
+        "url": "https://ai.google/partnerships-to-improve-our-ai-products/",
+        "status_code": 200,
+        "content_length": 140671
+      },
+      {
+        "url": "https://ai.google/economy/ai-economy-researchers/",
+        "status_code": 200,
+        "content_length": 160390
+      },
+      {
+        "url": "https://ai.google/prompts/",
+        "status_code": 200,
+        "content_length": 133300
+      },
+      {
+        "url": "https://ai.google/helpful-tools/",
+        "status_code": 200,
+        "content_length": 244960
+      },
+      {
+        "url": "https://ai.google/learn-ai-skills/",
+        "status_code": 200,
+        "content_length": 238184
+      },
+      {
+        "url": "https://ai.google/principles/",
+        "status_code": 200,
+        "content_length": 171261
+      },
+      {
+        "url": "https://ai.google/literacy/",
+        "status_code": 200,
+        "content_length": 240063
+      },
+      {
+        "url": "https://ai.google/for-organizations/",
+        "status_code": 200,
+        "content_length": 312227
+      },
+      {
+        "url": "https://ai.google/earth-ai/",
+        "status_code": 200,
+        "content_length": 362776
+      },
+      {
+        "url": "https://ai.google/economy/",
+        "status_code": 200,
+        "content_length": 422101
+      },
+      {
+        "url": "https://ai.google/prompts/build-a-3d-voxel-world-from-natural-language/",
+        "status_code": 200,
+        "content_length": 143701
+      },
+      {
+        "url": "https://ai.google/prompts/batch-edit/",
+        "status_code": 200,
+        "content_length": 178815
+      },
+      {
+        "url": "https://ai.google/prompts/create-a-3d-model-from-a-single-image/",
+        "status_code": 200,
+        "content_length": 144987
+      },
+      {
+        "url": "https://ai.google/prompts/build-a-polished-storefront-website-in-a-single-shot/",
+        "status_code": 200,
+        "content_length": 143807
+      },
+      {
+        "url": "https://ai.google/prompts/build-an-app-that-lets-you-input-a-location/",
+        "status_code": 200,
+        "content_length": 144169
+      },
+      {
+        "url": "https://ai.google/prompts/create-a-playable-3d-game-with-google-antigravity-38/",
+        "status_code": 200,
+        "content_length": 146330
+      },
+      {
+        "url": "https://ai.google/prompts/desk-racer/",
+        "status_code": 200,
+        "content_length": 145277
+      },
+      {
+        "url": "https://ai.google/prompts/build-custom-cyberdecks/",
+        "status_code": 200,
+        "content_length": 143873
+      },
+      {
+        "url": "https://ai.google/prompts/create-custom-soundtracks/",
+        "status_code": 200,
+        "content_length": 141649
+      },
+      {
+        "url": "https://ai.google/prompts/find-the-best-rated-espresso-machines/",
+        "status_code": 200,
+        "content_length": 144536
+      },
+      {
+        "url": "https://ai.google/prompts/generate-realistic-interactive-animated-web-components-in-a-single-shot/",
+        "status_code": 200,
+        "content_length": 142165
+      },
+      {
+        "url": "https://ai.google/prompts/have-sub-agents-collaborate-and-solve-problems/",
+        "status_code": 200,
+        "content_length": 141887
+      },
+      {
+        "url": "https://ai.google/prompts/get-real-time-help/",
+        "status_code": 200,
+        "content_length": 139908
+      },
+      {
+        "url": "https://ai.google/prompts/minimize-your-jet-lag/",
+        "status_code": 200,
+        "content_length": 141609
+      },
+      {
+        "url": "https://ai.google/products/",
+        "status_code": 200,
+        "content_length": 577297
+      },
+      {
+        "url": "https://ai.google/prompts/remix-videos-as-many-times-as-you-want/",
+        "status_code": 200,
+        "content_length": 163205
+      },
+      {
+        "url": "https://ai.google/public-policy-perspectives/",
+        "status_code": 200,
+        "content_length": 177895
+      },
+      {
+        "url": "https://ai.google/prompts/simulate-fur/",
+        "status_code": 200,
+        "content_length": 143915
+      },
+      {
+        "url": "https://ai.google/prompts/iterate-conversationally/",
+        "status_code": 200,
+        "content_length": 146140
+      },
+      {
+        "url": "https://ai.google/prompts/neon-2/",
+        "status_code": 200,
+        "content_length": 143433
+      },
+      {
+        "url": "https://ai.google/prompts/turn-a-spreadsheet-into-a-living-pixel-art-canvas/",
+        "status_code": 200,
+        "content_length": 143785
+      },
+      {
+        "url": "https://ai.google/prompts/seamlessly-switch-across-languages-while-accurately-transcribing-complex-numbers/",
+        "status_code": 200,
+        "content_length": 144180
+      },
+      {
+        "url": "https://ai.google/prompts/use-sub-agents-to-execute-multiple-tasks-in-parallel/",
+        "status_code": 200,
+        "content_length": 142084
+      },
+      {
+        "url": "https://ai.google/science/",
+        "status_code": 200,
+        "content_length": 259176
+      },
+      {
+        "url": "https://ai.google/research/",
+        "status_code": 200,
+        "content_length": 213125
+      },
+      {
+        "url": "https://ai.google/safety/",
+        "status_code": 200,
+        "content_length": 209495
+      },
+      {
+        "url": "https://ai.google/societal-impact/",
+        "status_code": 200,
+        "content_length": 273088
+      },
+      {
+        "url": "https://ai.google/static/dist/site/site-db45d2ba3631b7ba52db.js",
+        "status_code": 200,
+        "content_length": 306241
+      },
+      {
+        "url": "https://ai.google/sustainability/",
+        "status_code": 200,
+        "content_length": 192756
+      },
+      {
+        "url": "https://ai.google/why-ai/",
+        "status_code": 200,
+        "content_length": 199063
+      }
+    ],
+    "ferox_findings": [],
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  }
+}

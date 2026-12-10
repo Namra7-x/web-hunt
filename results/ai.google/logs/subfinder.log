@@ -1,0 +1,2 @@
+$ subfinder -d ai.google -silent -max-time 1 -timeout 5 -o results/ai.google/subfinder_raw.txt
+TIMEOUT after 15s

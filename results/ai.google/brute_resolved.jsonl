@@ -1,0 +1,1 @@
+{"host":"www.ai.google","ttl":300,"resolver":["9.9.9.9:53"],"a":["142.251.215.241"],"all":["www.ai.google.\t300\tIN\tA\t142.251.215.241"],"status_code":"NOERROR","timestamp":"2026-12-10T09:37:33.161324899Z","query-time":"22ms"}

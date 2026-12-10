@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/katana -u https://ai.google/build -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/ai.google/katana_std_urls.txt
+exit=0
+$ /home/runner/tools/bin/katana -u https://ai.google/build -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/ai.google/katana_urls.txt -max-scroll-steps 3
+TIMEOUT after 90s

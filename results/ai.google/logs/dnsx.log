@@ -1,0 +1,8 @@
+$ dnsx -l results/ai.google/brute_probe.txt -silent -a -json -o results/ai.google/brute_probe.jsonl
+exit=0
+$ dnsx -l results/ai.google/brute_candidates.txt -silent -a -json -o results/ai.google/brute_resolved.jsonl -auto-wildcard
+exit=0
+[WRN] 1 domains failed to resolve (consider increasing -retry or reducing -threads)
+
+$ dnsx -l results/ai.google/subdomains_all.txt -silent -a -json -o results/ai.google/dnsx.jsonl
+exit=0
