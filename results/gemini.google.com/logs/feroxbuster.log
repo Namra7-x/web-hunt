@@ -1,0 +1,9 @@
+$ /home/runner/tools/bin/feroxbuster -u https://gemini.google.com -w results/gemini.google.com/ferox_words.txt --depth 2 --threads 50 --auto-bail --scan-limit 10 --time-limit 110s --json -q
+exit=2
+error: the following required arguments were not provided:
+  <--debug-log <FILE>|--output <FILE>|--silent>
+
+Usage: feroxbuster --url <URL> --wordlist <FILE>... --depth <RECURSION_DEPTH> --threads <THREADS> --auto-bail --scan-limit <SCAN_LIMIT> --time-limit <TIME_SPEC> --json --quiet <--debug-log <FILE>|--output <FILE>|--silent>
+
+For more information, try '--help'.
+
