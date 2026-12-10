@@ -1,0 +1,1318 @@
+{
+  "target": "https://cloud.google.com/",
+  "host": "cloud.google.com",
+  "generated_at": "2026-12-10T14:40:19Z",
+  "duration_seconds": 266.4,
+  "summary": {
+    "tier1_live_feeds": 7,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 8,
+    "chunks_downloaded": 23,
+    "inline_chunks": 22,
+    "top_chunks": 7,
+    "agent_context_bytes": 5582,
+    "cloudflare_challenged": false,
+    "katana_urls": 3213,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 6,
+    "gitleaks_findings": 3,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 622,
+    "manifest_entries": 41,
+    "ferox_findings": 73,
+    "brute_subs_new": 8,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://feedback-pa.clients6.google.com/v1/survey/startup_config?key=AIzaSyCB6OnnfuitFnaYWu4BvtGKaoLFk4cm-GE",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          [
+            1
+          ]
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=1>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://feedback-pa.clients6.google.com/v1/survey/trigger/trigger_anonymous?key=AIzaSyD3LJeW4Q6gtdgJlyeFZUp-GhpIoc6EUeg",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          null,
+          null,
+          "NO_ELIGIBLE_SURVEYS"
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=3>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://www.google.com/log?format=json&hasfast=true&authuser=0",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://cloud.google.com/log?format=json&hasfast=true&authuser=0",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://docs.cloud.google.com/_pwa/clouddocs/manifest.json",
+        "status_code": 200,
+        "bytes": 1079,
+        "sample": {
+          "name": "Google Cloud Documentation",
+          "short_name": "Google Cloud Docs",
+          "start_url": "/",
+          "display": "standalone",
+          "orientation": "portrait",
+          "background_color": "#fff",
+          "theme_color": "#1a73e8",
+          "icons": [
+            {
+              "src": "icons/icon-72x72.png",
+              "sizes": "72x72",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-96x96.png",
+              "sizes": "96x96",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-128x128.png",
+              "sizes": "128x128",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-144x144.png",
+              "sizes": "144x144",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-152x152.png",
+              "sizes": "152x152",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-192x192.png",
+              "sizes": "192x192",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-384x384.png",
+              "sizes": "384x384",
+              "type": "image/png"
+            },
+            {
+              "src": "icons/icon-512x512.png",
+              "sizes": "512x512",
+              "type": "image/png"
+            }
+          ],
+          "splash_pages": null
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "start_url",
+            "display",
+            "orientation",
+            "background_color",
+            "theme_color",
+            "icons",
+            "splash_pages"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url"
+          ]
+        }
+      },
+      {
+        "url": "https://cloud.google.com/robots.txt",
+        "status_code": 200,
+        "bytes": 2529,
+        "preview": "User-agent: *\nDisallow: /console?*getstarted=*\nDisallow: /landing/\nDisallow: /walkthroughs/\nDisallow: /terms/looker/legal/sccs/\nDisallow: /terms/looker/legal/customers/mobile-governing-agreement\nDisallow: /terms/looker/legal/customers/aup\nDisallow: /terms/looker/dpst\nDisallow: /terms/looker/legal/eu-modelclauses-nov16\nDisallow: /terms/looker/legal/suppliers/supplier-code-of-conduct\nDisallow: /terms/looker/legal/suppliers/partner-assignment-faq\nDisallow: /terms/looker/legal/rapid-deployment-terms\nDisallow: /terms/looker/legal/partner-success-services-agreement\nDisallow: /terms/looker/additional-product-terms\nDisallow: /log?*\nDisallow: /partners/resources/gartner-dbms-mq-report\nDisallow: /partners/resources/forrester-dsp-wave-report\nDisallow: /cpp/docs/reference/*\nAllow: /cpp/docs/reference/\nAllow: /cpp/docs/reference/*/latest/\nAllow: /cpp/docs/reference/*/latest$\nAllow: /cpp/docs/reference/help/\nDisallow: /dotnet/docs/reference/*\nAllow: /dotnet/docs/reference/\nAllow: /dotnet/docs/reference/*/latest/\nAllow: /dotnet/docs/reference/*/latest$\nAllow: /dotnet/docs/reference/help/\nDisallow: /go/docs/reference/*\nAllow: /go/docs/reference/\nAllow: /go/docs/reference/*/latest/\nAllow: /go/docs/reference/*/latest$\nAllow: /go/docs/reference/help/\nDisallow: /java/docs/reference/*\nAllow: /java/docs/reference/\nAllow: /java/docs/reference/*/latest/\nAllow: /java/docs/reference/*/latest$\nAllow: /java/docs/reference/help/\nDisallow: /nodejs/docs/reference/*\nAllow: /nodejs/docs/reference/\nAllow: /no",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [
+      "dev.cloud.google.com"
+    ],
+    "katana_urls": [
+      "https://cloud.google.com/sitemaps/sitemap_7_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_107_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_18_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_49_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_28_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_82_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_71_of_180.xml",
+      "https://cloud.google.com/sitemaps/sitemap_43_of_180.xml",
+      "https://docs.cloud.google.com/java/docs",
+      "https://cloud.google.com/java/docs",
+      "https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs/attached/eks/reference/versions/v1.28.0-gke.8/metrics?hl=ko",
+      "https://docs.cloud.google.com/",
+      "https://docs.cloud.google.com/docs",
+      "https://docs.cloud.google.com/docs/get-started",
+      "https://docs.cloud.google.com/docs/product-list",
+      "https://docs.cloud.google.com/support/docs",
+      "https://docs.cloud.google.com/products/gemini-enterprise-agent-platform",
+      "https://docs.cloud.google.com/apigee",
+      "https://docs.cloud.google.com/bigquery",
+      "https://docs.cloud.google.com/products/compute",
+      "https://docs.cloud.google.com/cdn",
+      "https://docs.cloud.google.com/run",
+      "https://docs.cloud.google.com/storage",
+      "https://docs.cloud.google.com/sql",
+      "https://docs.cloud.google.com/gemini/enterprise/docs",
+      "https://docs.cloud.google.com/kubernetes-engine",
+      "https://docs.cloud.google.com/looker",
+      "https://docs.cloud.google.com/docs/access-resources",
+      "https://docs.cloud.google.com/docs/costs-usage",
+      "https://docs.cloud.google.com/docs/iac",
+      "https://docs.cloud.google.com/docs/devtools",
+      "https://docs.cloud.google.com/docs/ai-ml",
+      "https://docs.cloud.google.com/docs/application-development",
+      "https://docs.cloud.google.com/docs/application-hosting",
+      "https://docs.cloud.google.com/docs/compute-area",
+      "https://docs.cloud.google.com/docs/data",
+      "https://docs.cloud.google.com/docs/databases",
+      "https://docs.cloud.google.com/docs/dhm-cloud",
+      "https://docs.cloud.google.com/docs/industry",
+      "https://docs.cloud.google.com/docs/migration",
+      "https://docs.cloud.google.com/docs/networking",
+      "https://docs.cloud.google.com/docs/observability",
+      "https://docs.cloud.google.com/docs/security",
+      "https://docs.cloud.google.com/docs/storage",
+      "https://console.cloud.google.com/",
+      "https://docs.cloud.google.com/sdk/docs",
+      "https://console.cloud.google.com/freetrial",
+      "https://docs.cloud.google.com/java/docs/setup",
+      "https://docs.cloud.google.com/java/docs/reference",
+      "https://docs.cloud.google.com/docs/samples/?language=java",
+      "https://docs.cloud.google.com/gemini/docs",
+      "https://docs.cloud.google.com/docs/whats-new",
+      "https://docs.cloud.google.com/release-notes",
+      "https://docs.cloud.google.com/identity/docs",
+      "https://docs.cloud.google.com/identity-platform/docs",
+      "https://docs.cloud.google.com/managed-microsoft-ad/docs",
+      "https://docs.cloud.google.com/assured-workloads/access-approval/docs",
+      "https://docs.cloud.google.com/marketplace/docs",
+      "https://docs.cloud.google.com/service-catalog/docs",
+      "https://docs.cloud.google.com/service-usage/docs",
+      "https://docs.cloud.google.com/hub/docs",
+      "https://docs.cloud.google.com/recommender/docs",
+      "https://docs.cloud.google.com/config-connector/docs",
+      "https://docs.cloud.google.com/billing/docs",
+      "https://docs.cloud.google.com/app-optimize",
+      "https://docs.cloud.google.com/free/docs/free-cloud-features",
+      "https://docs.cloud.google.com/docs/quotas",
+      "https://docs.cloud.google.com/carbon-footprint/docs/view-carbon-data",
+      "https://docs.cloud.google.com/docs/authentication",
+      "https://docs.cloud.google.com/sdk/gcloud",
+      "https://docs.cloud.google.com/dotnet/docs",
+      "https://docs.cloud.google.com/cpp/docs",
+      "https://docs.cloud.google.com/go/docs",
+      "https://docs.cloud.google.com/nodejs/docs",
+      "https://docs.cloud.google.com/php/docs",
+      "https://docs.cloud.google.com/python/docs",
+      "https://docs.cloud.google.com/ruby/docs",
+      "https://docs.cloud.google.com/rust",
+      "https://docs.cloud.google.com/swift",
+      "https://docs.cloud.google.com/java/docs/spring",
+      "https://docs.cloud.google.com/stackdriver/docs/managed-prometheus",
+      "https://docs.cloud.google.com/apis/docs/overview",
+      "https://docs.cloud.google.com/infrastructure-manager/docs",
+      "https://docs.cloud.google.com/docs/terraform",
+      "https://developer.hashicorp.com/terraform/cdktf",
+      "https://www.pulumi.com/registry/packages/gcp/",
+      "https://docs.ansible.com/ansible/latest/collections/google/cloud",
+      "https://docs.crossplane.io/latest/",
+      "https://docs.cloud.google.com/deployment-manager/docs",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio",
+      "https://docs.cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction",
+      "https://docs.cloud.google.com/enterprise-knowledge-graph/docs",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_cdp_5f70f40219.js",
+        "redacted": "AIzaSy...EUeg"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_static_71b90bf5c1.js",
+        "redacted": "AIzaSy...EUeg"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_camoufox_2e4413d875.js",
+        "redacted": "AIzaSy...EUeg"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_camoufox_a8dfd0040e.js",
+        "redacted": "AIzaSy...EUeg"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_cdp_73bb9c863b.js",
+        "redacted": "AIzaSy...EUeg"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/cloud.google.com/chunks_unique/inline_static_65c9e10b8d.js",
+        "redacted": "AIzaSy...EUeg"
+      }
+    ],
+    "gitleaks_findings": [
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_camoufox_2e4413d875.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_cdp_73bb9c863b.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_static_65c9e10b8d.js",
+        "line": 1
+      }
+    ],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://cloud.google.com/__/pingz?page=%2F&platform=boq",
+        "status_code": 200,
+        "content_length": 130
+      },
+      {
+        "url": "https://cloud.google.com/__/json/customers",
+        "status_code": 200,
+        "content_length": 41131
+      },
+      {
+        "url": "https://cloud.google.com/_/GoogleCloudUxWebAppCgcUi",
+        "status_code": 200,
+        "content_length": 41160
+      },
+      {
+        "url": "https://cloud.google.com/affiliate-program&quot",
+        "status_code": 200,
+        "content_length": 41175
+      },
+      {
+        "url": "https://cloud.google.com/about/locations&quot",
+        "status_code": 200,
+        "content_length": 41154
+      },
+      {
+        "url": "https://cloud.google.com/access-transparency&quot",
+        "status_code": 200,
+        "content_length": 41163
+      },
+      {
+        "url": "https://cloud.google.com/_/BeyondCorpDeniedUi",
+        "status_code": 200,
+        "content_length": 94268
+      },
+      {
+        "url": "https://cloud.google.com/agent-assist&quot",
+        "status_code": 200,
+        "content_length": 41161
+      },
+      {
+        "url": "https://cloud.google.com/ai\\",
+        "status_code": 200,
+        "content_length": 41113
+      },
+      {
+        "url": "https://cloud.google.com/agent-assist\\",
+        "status_code": 200,
+        "content_length": 41129
+      },
+      {
+        "url": "https://cloud.google.com/ai&quot",
+        "status_code": 200,
+        "content_length": 41111
+      },
+      {
+        "url": "https://cloud.google.com/ai-infrastructure&quot",
+        "status_code": 200,
+        "content_length": 41174
+      },
+      {
+        "url": "https://cloud.google.com/analyst-reports&quot",
+        "status_code": 200,
+        "content_length": 41153
+      },
+      {
+        "url": "https://cloud.google.com/alloydb/\\",
+        "status_code": 200,
+        "content_length": 41117
+      },
+      {
+        "url": "https://cloud.google.com/ai/gemini\\",
+        "status_code": 200,
+        "content_length": 94245
+      },
+      {
+        "url": "https://cloud.google.com/ai/gen-app-builder",
+        "status_code": 200,
+        "content_length": 41149
+      },
+      {
+        "url": "https://cloud.google.com/analytics-hub\\",
+        "status_code": 200,
+        "content_length": 41133
+      },
+      {
+        "url": "https://cloud.google.com/anti-money-laundering-ai\\",
+        "status_code": 200,
+        "content_length": 94301
+      },
+      {
+        "url": "https://cloud.google.com/anthos&quot",
+        "status_code": 200,
+        "content_length": 41126
+      },
+      {
+        "url": "https://cloud.google.com/analytics-hub&quot",
+        "status_code": 200,
+        "content_length": 41146
+      },
+      {
+        "url": "https://cloud.google.com/api-gateway/docs&quot",
+        "status_code": 200,
+        "content_length": 41173
+      },
+      {
+        "url": "https://cloud.google.com/anti-money-laundering-ai&quot",
+        "status_code": 200,
+        "content_length": 41196
+      },
+      {
+        "url": "https://cloud.google.com/apis&quot",
+        "status_code": 200,
+        "content_length": 41121
+      },
+      {
+        "url": "https://cloud.google.com/apigee&quot",
+        "status_code": 200,
+        "content_length": 41138
+      },
+      {
+        "url": "https://cloud.google.com/apigee\\",
+        "status_code": 200,
+        "content_length": 41126
+      },
+      {
+        "url": "https://cloud.google.com/appengine\\",
+        "status_code": 200,
+        "content_length": 41119
+      },
+      {
+        "url": "https://cloud.google.com/application-integration\\",
+        "status_code": 200,
+        "content_length": 41171
+      },
+      {
+        "url": "https://cloud.google.com/appengine&quot",
+        "status_code": 200,
+        "content_length": 41136
+      },
+      {
+        "url": "https://cloud.google.com/about/locations",
+        "status_code": 200,
+        "content_length": 759086
+      },
+      {
+        "url": "https://cloud.google.com/application-integration&quot",
+        "status_code": 200,
+        "content_length": 41192
+      },
+      {
+        "url": "https://cloud.google.com/appsheet&quot",
+        "status_code": 200,
+        "content_length": 97222
+      },
+      {
+        "url": "https://cloud.google.com/appsheet/automation\\",
+        "status_code": 200,
+        "content_length": 41150
+      },
+      {
+        "url": "https://cloud.google.com/appsheet/automation&quot",
+        "status_code": 200,
+        "content_length": 41165
+      },
+      {
+        "url": "https://cloud.google.com/architecture&quot",
+        "status_code": 200,
+        "content_length": 94270
+      },
+      {
+        "url": "https://cloud.google.com/armor\\",
+        "status_code": 200,
+        "content_length": 41109
+      },
+      {
+        "url": "https://cloud.google.com/artifact-registry/docs&quot",
+        "status_code": 200,
+        "content_length": 41189
+      },
+      {
+        "url": "https://cloud.google.com/assured-open-source-software&quot",
+        "status_code": 200,
+        "content_length": 41193
+      },
+      {
+        "url": "https://cloud.google.com/assured-workloads&quot",
+        "status_code": 200,
+        "content_length": 41174
+      },
+      {
+        "url": "https://cloud.google.com/backup-disaster-recovery\\",
+        "status_code": 200,
+        "content_length": 41164
+      },
+      {
+        "url": "https://cloud.google.com/?hl=id",
+        "status_code": 200,
+        "content_length": 2054959
+      },
+      {
+        "url": "https://cloud.google.com/backup-disaster-recovery&quot",
+        "status_code": 200,
+        "content_length": 41182
+      },
+      {
+        "url": "https://cloud.google.com/?hl=it",
+        "status_code": 200,
+        "content_length": 2102587
+      },
+      {
+        "url": "https://cloud.google.com/?hl=zh-CN",
+        "status_code": 200,
+        "content_length": 2277721
+      },
+      {
+        "url": "https://cloud.google.com/",
+        "status_code": 200,
+        "content_length": 2105412
+      },
+      {
+        "url": "https://cloud.google.com/?hl=en",
+        "status_code": 200,
+        "content_length": 2066978
+      },
+      {
+        "url": "https://cloud.google.com/?hl=es-419",
+        "status_code": 200,
+        "content_length": 2056902
+      },
+      {
+        "url": "https://cloud.google.com/?hl=zh-TW",
+        "status_code": 200,
+        "content_length": 2046208
+      },
+      {
+        "url": "https://cloud.google.com/bare-metal&quot",
+        "status_code": 200,
+        "content_length": 41140
+      },
+      {
+        "url": "https://cloud.google.com/analyst-reports",
+        "status_code": 200,
+        "content_length": 1996255
+      },
+      {
+        "url": "https://cloud.google.com/?hl=pt-BR",
+        "status_code": 200,
+        "content_length": 2062610
+      },
+      {
+        "url": "https://cloud.google.com/bare-metal\\",
+        "status_code": 200,
+        "content_length": 41123
+      },
+      {
+        "url": "https://cloud.google.com/ai-infrastructure",
+        "status_code": 200,
+        "content_length": 2252562
+      },
+      {
+        "url": "https://cloud.google.com/?hl=ko",
+        "status_code": 200,
+        "content_length": 2064633
+      },
+      {
+        "url": "https://cloud.google.com/?hl=es",
+        "status_code": 200,
+        "content_length": 2062163
+      },
+      {
+        "url": "https://cloud.google.com/?hl=fr",
+        "status_code": 200,
+        "content_length": 2076676
+      },
+      {
+        "url": "https://cloud.google.com/batch\\",
+        "status_code": 200,
+        "content_length": 41108
+      },
+      {
+        "url": "https://cloud.google.com/batch&quot",
+        "status_code": 200,
+        "content_length": 41137
+      },
+      {
+        "url": "https://cloud.google.com/affiliate-program",
+        "status_code": 200,
+        "content_length": 2120950
+      },
+      {
+        "url": "https://cloud.google.com/?hl=ja",
+        "status_code": 200,
+        "content_length": 2076403
+      },
+      {
+        "url": "https://cloud.google.com/?hl=de",
+        "status_code": 200,
+        "content_length": 2068276
+      },
+      {
+        "url": "https://cloud.google.com/beyondcorp-enterprise&quot",
+        "status_code": 200,
+        "content_length": 96151
+      },
+      {
+        "url": "https://cloud.google.com/bigquery/pricing&quot",
+        "status_code": 200,
+        "content_length": 41172
+      },
+      {
+        "url": "https://cloud.google.com/bigquery\\",
+        "status_code": 200,
+        "content_length": 41118
+      },
+      {
+        "url": "https://cloud.google.com/analytics-hub",
+        "status_code": 200,
+        "content_length": 1946256
+      },
+      {
+        "url": "https://cloud.google.com/biglake&quot",
+        "status_code": 200,
+        "content_length": 41144
+      },
+      {
+        "url": "https://cloud.google.com/bigquery&quot",
+        "status_code": 200,
+        "content_length": 41139
+      },
+      {
+        "url": "https://cloud.google.com/biglake\\",
+        "status_code": 200,
+        "content_length": 41113
+      },
+      {
+        "url": "https://cloud.google.com/bigtable\\",
+        "status_code": 200,
+        "content_length": 41117
+      },
+      {
+        "url": "https://cloud.google.com/bigtable&quot",
+        "status_code": 200,
+        "content_length": 41147
+      },
+      {
+        "url": "https://cloud.google.com/blockchain-node-engine\\",
+        "status_code": 200,
+        "content_length": 41160
+      },
+      {
+        "url": "https://cloud.google.com/blog&quot",
+        "status_code": 200,
+        "content_length": 41122
+      },
+      {
+        "url": "https://cloud.google.com/blog\\",
+        "status_code": 200,
+        "content_length": 41103
+      },
+      {
+        "url": "https://cloud.google.com/blockchain-node-engine&quot",
+        "status_code": 200,
+        "content_length": 41176
+      },
+      {
+        "url": "https://cloud.google.com/appengine",
+        "status_code": 200,
+        "content_length": 1908703
+      },
+      {
+        "url": "https://cloud.google.com/apigee",
+        "status_code": 200,
+        "content_length": 2121023
+      },
+      {
+        "url": "https://cloud.google.com/build\\",
+        "status_code": 200,
+        "content_length": 41122
+      },
+      {
+        "url": "https://cloud.google.com/build&quot",
+        "status_code": 200,
+        "content_length": 41124
+      },
+      {
+        "url": "https://cloud.google.com/blog/de?hl=de",
+        "status_code": 200,
+        "content_length": 172825
+      },
+      {
+        "url": "https://cloud.google.com/blog",
+        "status_code": 200,
+        "content_length": 240561
+      },
+      {
+        "url": "https://cloud.google.com/apis",
+        "status_code": 200,
+        "content_length": 1994439
+      },
+      {
+        "url": "https://cloud.google.com/blog/topics/consulting&quot",
+        "status_code": 200,
+        "content_length": 176805
+      },
+      {
+        "url": "https://cloud.google.com/batch",
+        "status_code": 200,
+        "content_length": 643998
+      },
+      {
+        "url": "https://cloud.google.com/carbon-footprint\\",
+        "status_code": 200,
+        "content_length": 41143
+      },
+      {
+        "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud",
+        "status_code": 200,
+        "content_length": 209766
+      },
+      {
+        "url": "https://cloud.google.com/carbon-footprint&quot",
+        "status_code": 200,
+        "content_length": 41158
+      },
+      {
+        "url": "https://cloud.google.com/cdn\\",
+        "status_code": 200,
+        "content_length": 41103
+      },
+      {
+        "url": "https://cloud.google.com/application-integration",
+        "status_code": 200,
+        "content_length": 2051891
+      },
+      {
+        "url": "https://cloud.google.com/blog/transform",
+        "status_code": 200,
+        "content_length": 218838
+      },
+      {
+        "url": "https://cloud.google.com/blog/topics/developers-practitioners/how-to-fix-your-teams-api-keys",
+        "status_code": 200,
+        "content_length": 302054
+      },
+      {
+        "url": "https://cloud.google.com/cdn/&quot",
+        "status_code": 200,
+        "content_length": 41121
+      },
+      {
+        "url": "https://cloud.google.com/appsheet/automation",
+        "status_code": 200,
+        "content_length": 1907921
+      },
+      {
+        "url": "https://cloud.google.com/cdn&quot",
+        "status_code": 200,
+        "content_length": 41118
+      },
+      {
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+        "status_code": 200,
+        "content_length": 303396
+      },
+      {
+        "url": "https://cloud.google.com/certification&quot",
+        "status_code": 200,
+        "content_length": 41163
+      },
+      {
+        "url": "https://cloud.google.com/cdn/\\",
+        "status_code": 200,
+        "content_length": 41102
+      },
+      {
+        "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+        "status_code": 200,
+        "content_length": 433234
+      },
+      {
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/what-google-cloud-announced-in-ai-this-month",
+        "status_code": 200,
+        "content_length": 432172
+      },
+      {
+        "url": "https://cloud.google.com/chronicle-security-operations\\",
+        "status_code": 200,
+        "content_length": 41195
+      },
+      {
+        "url": "https://cloud.google.com/blog/topics/developers-practitioners/introducing-the-google-cloud-developer-plugin-for-ai-coding-agents",
+        "status_code": 200,
+        "content_length": 253503
+      },
+      {
+        "url": "https://cloud.google.com/cloud-console&quot",
+        "status_code": 200,
+        "content_length": 41149
+      }
+    ],
+    "ferox_findings": [
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/suppliers/supplier-code-of-conduct",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/suppliers/partner-assignment-faq",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/partner-success-services-agreement",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/console%3F*getstarted=*",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/sccs",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/customers/aup",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/additional-product-terms",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/terms/looker/legal/customers/mobile-governing-agreement",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/robots.txt",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/billing",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/api/v2",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/openapi.json",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/swagger.json",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/ready",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/experiments",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/releases",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/catalog",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/updates",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/pricing",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/changelog",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/status",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/flags",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/metrics",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/openapi.yaml",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/build-manifest.json",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/version",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/graphiql",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/admin",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/internal",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/versions",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/models",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/rest",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/api",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/asset-manifest.json",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/redoc",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/config",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/release",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/manifest.json",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/features",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/document-ai",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/debug",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/api/v3",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/v1",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/.env",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/api/bricks/redirector/*",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/swagger",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/v2",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/api/v1",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/projects/gweb-cloud-chat-prod/locations/us/omnichannelTokenBrokers/53210861-40e4-40fa-b162-ee4d39e3069e",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/env",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/products/conversational-agents",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/dns",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/ai/gen-app-builder/*",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/sdk",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/products/dataflow",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/distributed-cloud",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/cgc/sitemap/:pageTemplateType",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/products/observability",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/contact",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/transform",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/ai/gen-app-builder",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/storage-transfer-service",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/identity",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/googleclouduxwebappcgcui",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/security/products/certificate-authority-service",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://cloud.google.com/actuator/health",
+        "status": 200,
+        "target": "https://cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/nodejs/docs/reference",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/php/docs/reference",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/java/docs/reference",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/dotnet/docs/reference",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/python/docs/reference",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      },
+      {
+        "url": "https://docs.cloud.google.com/robots.txt",
+        "status": 200,
+        "target": "https://docs.cloud.google.com"
+      }
+    ],
+    "brute_subs_new": 8,
+    "alterx_subs_new": 0
+  }
+}
