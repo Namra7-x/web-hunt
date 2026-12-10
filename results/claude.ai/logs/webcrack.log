@@ -1,0 +1,780 @@
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/3cba5abed83a65c8_de2f766177c8652fc2659bb22ee3677dd2e9b45ed0ace750-BCjCts3m.js -o results/claude.ai/webcrack_out/3cba5abed83a65c8_de2f766177c8652fc2659bb22ee3677dd2e9b45ed0ace750-BCjCts3m
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/fcf495d293837b54_.js -o results/claude.ai/webcrack_out/fcf495d293837b54_
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/7f311170d2e97738_shared-989-zf0u4V20.js -o results/claude.ai/webcrack_out/7f311170d2e97738_shared-989-zf0u4V20
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/067193b88f8fb645_12c91af1da85f29cab1388e8d2166cd0e6930f6b1a773317-BD8h9bHk.js -o results/claude.ai/webcrack_out/067193b88f8fb645_12c91af1da85f29cab1388e8d2166cd0e6930f6b1a773317-BD8h9bHk
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/0f0c4d6108c8230c_shared-985-DyClMle5.js -o results/claude.ai/webcrack_out/0f0c4d6108c8230c_shared-985-DyClMle5
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/3df99a34170c99ce_shared-970-B_dbn68H.js -o results/claude.ai/webcrack_out/3df99a34170c99ce_shared-970-B_dbn68H
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/625029de69e91e23_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k.js -o results/claude.ai/webcrack_out/625029de69e91e23_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/664599179e121cef_shared-989-zf0u4V20.js -o results/claude.ai/webcrack_out/664599179e121cef_shared-989-zf0u4V20
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/c2bf0f765672b4f9_92b6c5e5f60e69a537a63de461a08574b0eb48e58b4d116a-DsMdQuXs.js -o results/claude.ai/webcrack_out/c2bf0f765672b4f9_92b6c5e5f60e69a537a63de461a08574b0eb48e58b4d116a-DsMdQuXs
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/cf5db7e4edd9e8cd_353ca59cc9f284a7e6561da29b6c538a0d8f97a518745d73-kyQJMXp3.js -o results/claude.ai/webcrack_out/cf5db7e4edd9e8cd_353ca59cc9f284a7e6561da29b6c538a0d8f97a518745d73-kyQJMXp3
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/eb9ee9d0fe2aa6c9_shared-986-CHqKxtms.js -o results/claude.ai/webcrack_out/eb9ee9d0fe2aa6c9_shared-986-CHqKxtms
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/9698a9d9a5a970bd_shared-916-CphQ44yC.js -o results/claude.ai/webcrack_out/9698a9d9a5a970bd_shared-916-CphQ44yC
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/a0de14ee7a58b510_cf422f56e-B0en8QY_.js -o results/claude.ai/webcrack_out/a0de14ee7a58b510_cf422f56e-B0en8QY_
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/16934bd5b5fc6820_92b6c5e5f60e69a537a63de461a08574b0eb48e58b4d116a-DsMdQuXs.js -o results/claude.ai/webcrack_out/16934bd5b5fc6820_92b6c5e5f60e69a537a63de461a08574b0eb48e58b4d116a-DsMdQuXs
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/25242ddb731ae0c1_shared-l-p-m-w-973-CIhUkyY7.js -o results/claude.ai/webcrack_out/25242ddb731ae0c1_shared-l-p-m-w-973-CIhUkyY7
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/3cbbec9661c1e82d_0.js -o results/claude.ai/webcrack_out/3cbbec9661c1e82d_0
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/ae9a0ab7378707cb_0318405ca206f95b7b8d78e9b7a7595f03569a5f98cbe274-8Z1VPa3w.js -o results/claude.ai/webcrack_out/ae9a0ab7378707cb_0318405ca206f95b7b8d78e9b7a7595f03569a5f98cbe274-8Z1VPa3w
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/afde7c3bc17bce76_12c91af1da85f29cab1388e8d2166cd0e6930f6b1a773317-BD8h9bHk.js -o results/claude.ai/webcrack_out/afde7c3bc17bce76_12c91af1da85f29cab1388e8d2166cd0e6930f6b1a773317-BD8h9bHk
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/c25d26326aa2078e_353ca59cc9f284a7e6561da29b6c538a0d8f97a518745d73-kyQJMXp3.js -o results/claude.ai/webcrack_out/c25d26326aa2078e_353ca59cc9f284a7e6561da29b6c538a0d8f97a518745d73-kyQJMXp3
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/fb346708c0b3fb9e_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k.js -o results/claude.ai/webcrack_out/fb346708c0b3fb9e_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/4db47e73471e6e42_shared-979-GAczdvYM.js -o results/claude.ai/webcrack_out/4db47e73471e6e42_shared-979-GAczdvYM
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/c6d9327519935552_shared-970-B_dbn68H.js -o results/claude.ai/webcrack_out/c6d9327519935552_shared-970-B_dbn68H
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/09b57fbc688fafea_shared-979-GAczdvYM.js -o results/claude.ai/webcrack_out/09b57fbc688fafea_shared-979-GAczdvYM
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/11a77fa5007801df_de2f766177c8652fc2659bb22ee3677dd2e9b45ed0ace750-BCjCts3m.js -o results/claude.ai/webcrack_out/11a77fa5007801df_de2f766177c8652fc2659bb22ee3677dd2e9b45ed0ace750-BCjCts3m
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/1506217761dec7b8_cd07be9d5c1e2159dec3289f7552d85d008c5016ba6cbbd6-BDnUXLeF.js -o results/claude.ai/webcrack_out/1506217761dec7b8_cd07be9d5c1e2159dec3289f7552d85d008c5016ba6cbbd6-BDnUXLeF
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/1ad8ff059de260bb_shared-962-CRzjD-hx.js -o results/claude.ai/webcrack_out/1ad8ff059de260bb_shared-962-CRzjD-hx
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/1c2a952a29ccb5b7_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k.js -o results/claude.ai/webcrack_out/1c2a952a29ccb5b7_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/224bf5168473eeaa_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k.js -o results/claude.ai/webcrack_out/224bf5168473eeaa_3e420fbcd51a2d94085af58b501e3861a24db368a237cdad-DIqtlv5k
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/2fb69b2677c6e1ea_shared-972-CnQGN6o5.js -o results/claude.ai/webcrack_out/2fb69b2677c6e1ea_shared-972-CnQGN6o5
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/claude.ai/chunks_unique/44f50b282c93fdc1_shared-980-CRzVBHnO.js -o results/claude.ai/webcrack_out/44f50b282c93fdc1_shared-980-CRzVBHnO
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:0)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8394:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 0, index: 0 },
+  pos: 0,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
