@@ -181,8 +181,14 @@ jobs:
               echo "Pushed $TARGET_DIR immediately on attempt $i"
               exit 0
             fi
-            echo "Push rejected for $TARGET_DIR, rebasing (attempt $i/10)"
-            git pull --rebase --autostash origin main || true
+            # Rebase deadlocks on modify/delete when main moved (e.g. results dir deleted
+            # mid-run). Instead: reset to latest main (our results stay untracked in worktree),
+            # re-add only this host's files, fresh commit, retry push.
+            echo "Push rejected for $TARGET_DIR, resetting to latest main and recommitting (attempt $i/10)"
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            find "$TARGET_DIR" -type f ! -path "*/chunks_unique/*" ! -path "*/raw_responses/*" ! -path "*/sourcemaps_unpacked/*" ! -path "*/webcrack_out/*" -print0 | xargs -0 -r git add -f
+            git commit -m "Hunt results $HOST $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
             sleep $((RANDOM % 4 + 1))
           done
           echo "::warning::Could not push $TARGET_DIR after 10 attempts; preserved in artifact."

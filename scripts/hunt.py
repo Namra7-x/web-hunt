@@ -2023,23 +2023,17 @@ with open(out_path, "w", encoding="utf-8") as fh:
         return len(hits)
 
     def _stage2_linkfinder(self, deadline: float) -> int:
-        """Regex endpoint extraction (LinkFinder) on the largest chunks; URLs join data pool for stage3 verify."""
+        """Regex endpoint extraction (LinkFinder-equivalent, in-pipeline) on largest chunks.
+
+        Original linkfinder repo is gone (404) — equivalent patterns run natively here:
+        absolute URLs + quoted API-ish paths. Hits join pools for stage3 live verification.
+        """
         if not self.enabled("enable_linkfinder"):
             self.record_status("stage2_linkfinder", 0, 0.0, "disabled")
             return 0
-        lf_path: Path | None = None
-        for cand in (Path.home() / "tools" / "bin" / "linkfinder.py",):
-            if cand.is_file():
-                lf_path = cand
-                break
-        if lf_path is None:
-            w = self._pd_binary("linkfinder")
-            if w and str(w).endswith(".py"):
-                lf_path = Path(w)
-        if lf_path is None:
-            self.record_status("stage2_linkfinder", 0, 0.0, "linkfinder missing (optional)")
-            return 0
         t0 = time.monotonic()
+        url_re = re.compile(r"https?://[A-Za-z0-9\-._~%]+(?::\d+)?[^\s\"'<>)\]]*")
+        path_re = re.compile(r"""["']((?:/api|/v\d+|/graphql|/auth|/admin|/internal|/billing|/config|/models?|/pricing|/features?|/rest|/backend)[^"'\s]*)["']""")
         try:
             files = sorted(self.chunks_dir.glob("*.js"), key=lambda p: p.stat().st_size if p.is_file() else 0, reverse=True)[:15]
         except OSError:
@@ -2049,16 +2043,13 @@ with open(out_path, "w", encoding="utf-8") as fh:
         for f in files:
             if time.monotonic() >= deadline or self.timer.stopped():
                 break
-            _rc, out = hu.run_cmd(
-                [sys.executable, str(lf_path), "-i", str(f), "-o", "cli"],
-                self.logs_dir / "linkfinder.log",
-                timeout=self.timer.cap(20, deadline),
-                stop_event=self.timer.stop_event,
-                read_stdout=True,
-                max_rss_mb=1200,
-            )
-            for m in re.findall(r"https?://[^\s\"'<>)\]]+|/[A-Za-z0-9_\-./~%]+", out or ""):
-                u = m.strip()
+            try:
+                text = f.read_text(encoding="utf-8", errors="replace")[:2097152]
+            except OSError:
+                continue
+            cands = url_re.findall(text) + path_re.findall(text)
+            for u in cands:
+                u = u.strip()
                 if not u or u in seen_u:
                     continue
                 seen_u.add(u)
@@ -2075,7 +2066,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
             if len(found) >= 300:
                 break
         self.linkfinder_urls = found[:300]
-        self.record_status("stage2_linkfinder", 0, time.monotonic() - t0, f"urls={len(found)} files={len(files)}")
+        self.record_status("stage2_linkfinder", 0, time.monotonic() - t0, f"urls={len(found)} files={len(files)} (in-pipeline regex)")
         return len(found)
 
     def _stage3_nuclei(self, deadline: float) -> None:
