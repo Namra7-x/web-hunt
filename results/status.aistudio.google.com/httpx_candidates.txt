@@ -1,0 +1,2 @@
+https://status.aistudio.google.com/
+https://status.aistudio.google.com/manifest.json

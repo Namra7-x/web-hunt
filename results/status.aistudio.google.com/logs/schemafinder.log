@@ -1,0 +1,2 @@
+$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/status.aistudio.google.com/chunks_unique/*.js -o results/status.aistudio.google.com/graphql_ops.json
+exit=0

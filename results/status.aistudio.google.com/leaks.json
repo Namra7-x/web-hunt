@@ -1,0 +1,2148 @@
+{
+  "target": "https://status.aistudio.google.com/",
+  "host": "status.aistudio.google.com",
+  "generated_at": "2026-12-10T14:38:20Z",
+  "duration_seconds": 140.4,
+  "summary": {
+    "tier1_live_feeds": 3,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 0,
+    "chunks_downloaded": 10,
+    "inline_chunks": 9,
+    "top_chunks": 3,
+    "agent_context_bytes": 22625,
+    "cloudflare_challenged": false,
+    "katana_urls": 1514,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 5,
+    "gitleaks_findings": 5,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 0,
+    "manifest_entries": 7,
+    "ferox_findings": 0,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://alkalimakersuite-pa.clients6.google.com/$rpc/google.internal.alkali.applications.makersuite.v1.MakerSuiteService/ListIncidentsHistory",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          [
+            [
+              [
+                "AIStudio-api-keys-outage-20261030",
+                "Major outage affecting API key traffic in AI Studio",
+                2,
+                [
+                  [
+                    1,
+                    "2026-10-30 04:42",
+                    [
+                      "1793360520"
+                    ],
+                    "We are experiencing an outage in AI Studio affecting all traffic using API keys. All requests using API keys are currently failing. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-10-30 07:18",
+                    [
+                      "1793369880"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-build-apps-20261022",
+                "Issues with apps in AI Studio Build",
+                1,
+                [
+                  [
+                    1,
+                    "2026-10-22 14:21",
+                    [
+                      "1792704060"
+                    ],
+                    "We are experiencing issues with apps in AI Studio Build. Users may see errors or timeouts when attempting to create, open, run, or deploy apps. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-10-22 15:42",
+                    [
+                      "1792708920"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-voice-replication-20261001",
+                "Issues creating replicated voices in Gemini API and AI Studio",
+                1,
+                [
+                  [
+                    1,
+                    "2026-10-01 07:31",
+                    [
+                      "1790865060"
+                    ],
+                    "Requests to create replicated voices (voice cloning from an audio sample) are failing with a 404 \"Requested entity was not found.\" error in both the Gemini API and AI Studio. Prompted voices and text-to-speech generation are not affected. Investigation is underway."
+                  ],
+                  [
+                    2,
+                    "2026-10-01 08:28",
+                    [
+                      "1790868480"
+                    ],
+                    "We have identified the root cause and a fix is being rolled out."
+                  ],
+                  [
+                    4,
+                    "2026-10-01 10:20",
+                    [
+                      "1790875200"
+                    ],
+                    "Issue has been resolved. Creating replicated voices is working again in the Gemini API and AI Studio."
+                  ]
+                ],
+                1,
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                "AIStudio-billing-issues-20260916",
+                "Issues with AI Studio Billing and payment settings",
+                1,
+                [
+                  [
+                    1,
+                    "2026-09-16 08:13",
+                    [
+                      "1789571580"
+                    ],
+                    "We are experiencing issues with the Billing page in AI Studio. Users may see errors when viewing or managing payment details. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-09-16 11:02",
+                    [
+                      "1789581720"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-batch-delays-20260914",
+                "Gemini API Batch requests not finishing in 24 hours",
+                1,
+                [
+                  [
+                    1,
+                    "2026-09-14 00:00",
+                    [
+                      "1789369200"
+                    ],
+                    "We are experiencing issues where Gemini API batch requests are not finishing within 24 hours. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-09-15 21:11",
+                    [
+                      "1789531860"
+                    ],
+                    "Batch processing has returned to normal, but Batches scheduled between 2026-09-14 12:14:48 PDT (Mon) and 2026-09-15 21:11:46 PDT (Tue) could have been dropped. Customers will not be charged for those, nor their quota impacted."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-build-environments-20260714",
+                "Issues with apps in AI Studio Build.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-07-14 19:46",
+                    [
+                      "1784083560"
+                    ],
+                    "We are experiencing issues with apps in AI Studio Build. Users may see errors or timeouts when attempting to create, open, run, or deploy applications. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-07-15 08:39",
+                    [
+                      "1784129940"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-context-caching-issue-20260619",
+                "Issues with Nano Banana",
+                1,
+                [
+                  [
+                    1,
+                    "2026-06-19 00:54",
+                    [
+                      "1781855640"
+                    ],
+                    "We are experiencing issues with Nano Banana 2 and Nano Banana Pro models on Gemini API and AI Studio when using 2k or 4k resolution. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-06-19 05:30",
+                    [
+                      "1781872200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-context-caching-issue-20260607",
+                "Issues with Gemini API context caching",
+                1,
+                [
+                  [
+                    1,
+                    "2026-06-07 08:47",
+                    [
+                      "1780847220"
+                    ],
+                    "We are experiencing issues with Gemini API context caching resulting in higher token usage than expected. Mitigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-06-07 14:39",
+                    [
+                      "1780868340"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-batch-outage-20260603",
+                "Issues with Gemini API batch",
+                1,
+                [
+                  [
+                    1,
+                    "2026-06-03 21:30",
+                    [
+                      "1780547400"
+                    ],
+                    "Gemini API is experiencing issues on batch endpoints. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-06-04 22:19",
+                    [
+                      "1780636740"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-partial-outage-20260530",
+                "Partial outage impacting some AI Studio features",
+                1,
+                [
+                  [
+                    1,
+                    "2026-05-30 21:00",
+                    [
+                      "1780200000"
+                    ],
+                    "Multiple AI Studio features are experiencing issues. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-05-31 00:15",
+                    [
+                      "1780211700"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "Spanner-outage-20260521",
+                "Infrastructure outage",
+                2,
+                [
+                  [
+                    2,
+                    "2026-05-21 00:30",
+                    [
+                      "1779348600"
+                    ],
+                    "Infrastructure outage affecting AI Studio and Gemini API. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-05-21 02:20",
+                    [
+                      "1779355200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                "GeminiAPI-deep-research-breakages-20260503",
+                "Issues with streaming Deep Research",
+                1,
+                [
+                  [
+                    1,
+                    "2026-05-03 11:23",
+                    [
+                      "1777832580"
+                    ],
+                    "Issues with streaming Deep Research. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-05-05 06:37",
+                    [
+                      "1777988220"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-create-dataset-failures-20260503",
+                "CreateDataset failures in AI Studio",
+                1,
+                [
+                  [
+                    1,
+                    "2026-05-03 07:10",
+                    [
+                      "1777817400"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-05-05 07:17",
+                    [
+                      "1777990620"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-20260429",
+                "AI Studio Build outage",
+                2,
+                [
+                  [
+                    1,
+                    "2026-04-29 09:20",
+                    [
+                      "1777479600"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-04-29 11:10",
+                    [
+                      "1777486200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-postpay-upgrade-20260422",
+                "Customer upgrade to postpay experiencing service disruption",
+                1,
+                [
+                  [
+                    1,
+                    "2026-04-21 16:24",
+                    [
+                      "1776813840"
+                    ],
+                    "Investigation is underway."
+                  ],
+                  [
+                    5,
+                    "2026-04-22 10:00",
+                    [
+                      "1776877200"
+                    ],
+                    "Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-04-23 12:46",
+                    [
+                      "1776973560"
+                    ],
+                    "Issue has been mitigated."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "GeminiAPI-new-keys-20260417",
+                "Gemini API is having some issues serving recently created keys",
+                1,
+                [
+                  [
+                    1,
+                    "2026-04-17 16:00",
+                    [
+                      "1776466800"
+                    ],
+                    "Gemini API is having some issues serving recently created keys, including when used via OpenAI libraries. Investigation is underway. You can create a new key in AI Studio if your recently created key is not working."
+                  ],
+                  [
+                    4,
+                    "2026-04-27 18:00",
+                    [
+                      "1777338000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-model-errors-20260417",
+                "AI Studio experiencing increased error rates.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-04-17 05:00",
+                    [
+                      "1776427200"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-04-20 08:00",
+                    [
+                      "1776697200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-latency-issue-20260402",
+                "AI Studio Build experiencing latency issues.",
+                1,
+                [
+                  [
+                    2,
+                    "2026-04-02 06:00",
+                    [
+                      "1775134800"
+                    ],
+                    "We are experiencing increased latency for Gemini API requests. Additionally, users on API keys may be charged for more tokens than usual due to decreased cache efficiency."
+                  ],
+                  [
+                    4,
+                    "2026-04-16 17:00",
+                    [
+                      "1776384000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-batch-issue-20260403",
+                "Gemini API Batch experiencing issues.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-04-03 13:41",
+                    [
+                      "1775248860"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-04-06 06:58",
+                    [
+                      "1775483880"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-spend-cap-issue-20260321",
+                "AI Studio Spend Cap experiencing intermittent issues.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-03-21 17:30",
+                    [
+                      "1774139400"
+                    ],
+                    "Some users may see temporary errors when viewing Spend Cap. Investigation is underway."
+                  ],
+                  [
+                    5,
+                    "2026-03-21 21:00",
+                    [
+                      "1774152000"
+                    ],
+                    "Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-03-21 23:00",
+                    [
+                      "1774159200"
+                    ],
+                    "Issue has been mitigated."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-api-issues-20260317",
+                "Increased error rates and latency for Gemini API.",
+                1,
+                [
+                  [
+                    2,
+                    "2026-03-17 06:10",
+                    [
+                      "1773753000"
+                    ],
+                    "Increased error rates and latency for Gemini API. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-03-17 06:50",
+                    [
+                      "1773755400"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-model-quota-issues-20260303",
+                "Increased error rates for model quota.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-03-03 16:30",
+                    [
+                      "1772584200"
+                    ],
+                    "Issue has been detected involving increased quota errors for multiple models. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-03-04 16:00",
+                    [
+                      "1772668800"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-issues-20260302",
+                "Increased error rates for Build requests.",
+                1,
+                [
+                  [
+                    2,
+                    "2026-03-02 08:00",
+                    [
+                      "1772467200"
+                    ],
+                    "Issue has been detected affecting the Build experience."
+                  ],
+                  [
+                    4,
+                    "2026-03-02 11:00",
+                    [
+                      "1772478000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "GeminiApi-Batch-outage-20260225",
+                "Gemini API Batch experiencing an outage.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-02-27 15:45",
+                    [
+                      "1772235900"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-27 20:04",
+                    [
+                      "1772251440"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-build-fixes-20260224",
+                "AI Studio Build experiencing intermittent issues.",
+                1,
+                [
+                  [
+                    2,
+                    "2026-02-24 09:00",
+                    [
+                      "1771952400"
+                    ],
+                    "Several issues have been identified affecting the Build experience. Users may notice slower agent responses when using an API key, occasional response clipping, and intermittent errors. Multiple mitigations are being deployed."
+                  ],
+                  [
+                    4,
+                    "2026-02-26 17:00",
+                    [
+                      "1772154000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-loading-20260223",
+                "AI Studio Build experiencing intermittent issues.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-02-23 05:24",
+                    [
+                      "1771853040"
+                    ],
+                    "Issues have been detected. Users may experience hanging requests. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-23 17:00",
+                    [
+                      "1771894800"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-index-20260220",
+                "AI Studio Build outage. 10% of agent requests are hanging.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-02-20 09:00",
+                    [
+                      "1771606800"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    5,
+                    "2026-02-20 14:00",
+                    [
+                      "1771624800"
+                    ],
+                    "Number of impacted requests has reduced from 20% to 10%. Mitigiations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-21 20:37",
+                    [
+                      "1771735020"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-index-20260219",
+                "AI Studio Build outage. Apps may not load. Mitigations are underway.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-02-19 21:20",
+                    [
+                      "1771564800"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-20 05:25",
+                    [
+                      "1771593900"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-20260219",
+                "AI Studio Build outage. Apps may not load. Mitigations are underway.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-02-19 02:20",
+                    [
+                      "1771496400"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-19 16:12",
+                    [
+                      "1771546320"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-20260218",
+                "AI Studio Build outage. Apps may not load. Mitigations are underway.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-02-18 11:14",
+                    [
+                      "1771442040"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-02-18 20:37",
+                    [
+                      "1771475820"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "Gemini-API-DR-20260204",
+                "Increased error rates for DeepResearch requests on Interactions API",
+                1,
+                [
+                  [
+                    1,
+                    "2026-02-04 01:00",
+                    [
+                      "1770195600"
+                    ],
+                    "Users are experiencing increased error rates for DeepResearch requests on Interactions API."
+                  ],
+                  [
+                    4,
+                    "2026-02-04 04:30",
+                    [
+                      "1770208200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "GeminiApi-Batch-outage-20260108",
+                "Batch API outage.",
+                2,
+                [
+                  [
+                    1,
+                    "2026-01-08 02:00",
+                    [
+                      "1767866400"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2026-01-09 02:00",
+                    [
+                      "1767952800"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-20260107",
+                "Apps in Build may not load due to esm.sh outage. Investigation is underway.",
+                1,
+                [
+                  [
+                    1,
+                    "2026-01-07 10:15",
+                    [
+                      "1767809700"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2026-01-07 11:06",
+                    [
+                      "1767812760"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "GeminiApi-NBP-outage-20251203",
+                "Nano Banana Pro outage.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-12-03 09:00",
+                    [
+                      "1764781200"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-12-03 12:00",
+                    [
+                      "1764792000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                "AIStudio-applets-outage-20251118",
+                "Apps in Build may not load due to global Cloudflare outage. Mitigations are underway.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-11-18 04:35",
+                    [
+                      "1763469300"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-11-18 07:09",
+                    [
+                      "1763478540"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-logs-and-datasets-outage-20251111",
+                "Gemini API Logs may not appear for some users. Investigation is underway.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-11-11 10:15",
+                    [
+                      "1762884900"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-11-11 18:15",
+                    [
+                      "1762913700"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "YT-video-outage-20251022",
+                "YouTube url handling outage.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-10-22 14:01",
+                    [
+                      "1761166860"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-10-22 16:32",
+                    [
+                      "1761175920"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                "Process-PDF-outage-20251020",
+                "File API document processing outage.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-10-21 18:55",
+                    [
+                      "1761098100"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-10-22 00:00",
+                    [
+                      "1761116400"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                "AIStudio-code-assistant-outage-20251016",
+                "AI Studio Code Assistant outage.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-10-16 07:45",
+                    [
+                      "1760625900"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-10-16 11:00",
+                    [
+                      "1760637600"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-live-outage-20251009",
+                "AI Studio Realtime and Gemini Live API outage.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-10-09 07:00",
+                    [
+                      "1760018400"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-10-09 09:15",
+                    [
+                      "1760026500"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  2,
+                  3
+                ]
+              ],
+              [
+                "AIStudio-batch-outage-20251004",
+                "Gemini Batch API outages.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-10-04 15:00",
+                    [
+                      "1759615200"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-10-08 06:30",
+                    [
+                      "1759930200"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-file-service-outage-20250929",
+                "Gemini API and AI Studio File Service / Veo outages.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-09-29 17:00",
+                    [
+                      "1759190400"
+                    ],
+                    "Issue has been detected. Mitigations are underway."
+                  ],
+                  [
+                    4,
+                    "2025-09-29 18:30",
+                    [
+                      "1759195800"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                "AIStudio-unavailability-20250929",
+                "Gemini API and AI Studio outage.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-09-29 11:00",
+                    [
+                      "1759168800"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2025-09-29 11:53",
+                    [
+                      "1759171980"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3,
+                  1,
+                  2
+                ]
+              ],
+              [
+                "AIStudio-initial-load-issue-20250904",
+                "AI Studio may not load for some users.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-09-04 08:30",
+                    [
+                      "1756999800"
+                    ],
+                    "Issue has been detected. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2025-09-04 09:30",
+                    [
+                      "1757003400"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-listmodels-outage-20250904",
+                "ListModels requests fail for all users. Investigation is underway.",
+                2,
+                [
+                  [
+                    1,
+                    "2025-09-04 03:20",
+                    [
+                      "1756981200"
+                    ],
+                    "ListModels requests fail for all users. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2025-09-04 04:00",
+                    [
+                      "1756983600"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-apikeys-quota-issue-20250903",
+                "API key requests may fail for some users. Investigation is underway.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-09-02 22:00",
+                    [
+                      "1756875600"
+                    ],
+                    "API key requests may fail for some users. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2025-09-05 11:00",
+                    [
+                      "1757095200"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "AIStudio-erroneous charges-20250824",
+                "A bug in the billing system is causing erroneous charges on 'Gemini 2.5 Flash Native Image Generation' for some users. All such charges will be refunded.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-08-23 17:00",
+                    [
+                      "1755993600"
+                    ],
+                    "Erroneous charges have been reported for some users."
+                  ],
+                  [
+                    4,
+                    "2025-09-03 17:00",
+                    [
+                      "1756944000"
+                    ],
+                    "The issue has been resolved. Refunds have been issued and we expect the changes to be displayed on customer accounts within 48 hours."
+                  ]
+                ],
+                3,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-video-understanding-unavailability-20250702",
+                "Video Understanding is unavailable for some users. Investigation is underway.",
+                1,
+                [
+                  [
+                    1,
+                    "2025-07-01 17:00",
+                    [
+                      "1751414400"
+                    ],
+                    "Video Understanding is unavailable for some users. Investigation is underway."
+                  ],
+                  [
+                    4,
+                    "2025-07-02 17:00",
+                    [
+                      "1751500800"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  1,
+                  3
+                ]
+              ],
+              [
+                "AIStudio-intermittent-unavailability-20250612",
+                "Gemini API and AI Studio outage",
+                2,
+                [
+                  [
+                    1,
+                    "2025-06-12 11:10",
+                    [
+                      "1749751800"
+                    ],
+                    "Gemini API and AI Studio are unavailable for some users. We are investigating the issue."
+                  ],
+                  [
+                    4,
+                    "2025-06-12 14:05",
+                    [
+                      "1749762300"
+                    ],
+                    "The issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              [
+                "GeminiAPI-intermittent-unavailability-20250605",
+                "Intermittent unavailability of Gemini API 2.5 Pro",
+                1,
+                [
+                  [
+                    1,
+                    "2025-06-05 04:00",
+                    [
+                      "1749121200"
+                    ],
+                    "Gemini 2.5 Pro is unavailable for some users."
+                  ],
+                  [
+                    4,
+                    "2025-06-05 07:30",
+                    [
+                      "1749133800"
+                    ],
+                    "The issue affecting Gemini 2.5 Pro has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "GeminiAPI-intermittent-unavailability-20250512",
+                "Intermittent unavailability of Gemini API 2.5 Pro",
+                1,
+                [
+                  [
+                    1,
+                    "2025-05-11 23:15",
+                    [
+                      "1747030500"
+                    ],
+                    "Gemini 2.5 Pro is unavailable for some users."
+                  ],
+                  [
+                    4,
+                    "2025-05-12 03:15",
+                    [
+                      "1747044900"
+                    ],
+                    "The issue is mitigated. We are keeping the incident open to monitor the situation."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "GeminiAPI-intermittent-unavailability-20250509",
+                "Intermittent unavailability of Gemini API",
+                1,
+                [
+                  [
+                    1,
+                    "2025-05-09 04:55",
+                    [
+                      "1746791700"
+                    ],
+                    "Some requests across all models were failing with 500 or 503 errors."
+                  ],
+                  [
+                    4,
+                    "2025-05-09 07:30",
+                    [
+                      "1746801000"
+                    ],
+                    "Mitigations were deployed, and error levels are back to nominal levels."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AIStudio-video-extraction-failures-20250506",
+                "Video processing failures in AI Studio",
+                1,
+                [
+                  [
+                    1,
+                    "2025-05-01 01:00",
+                    [
+                      "1746086400"
+                    ],
+                    "Detected an issue with video processing in AI Studio."
+                  ],
+                  [
+                    4,
+                    "2025-05-08 10:45",
+                    [
+                      "1746726300"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "Gemini-2.5-extra-text-returned-20250506",
+                "Extra text returned with Gemini 2.5 models",
+                1,
+                [
+                  [
+                    1,
+                    "2025-05-06 18:00",
+                    [
+                      "1746579600"
+                    ],
+                    "Extra text was returned in Gemini API responses and on AI Studio with Gemini 2.5 models."
+                  ],
+                  [
+                    4,
+                    "2025-05-06 20:15",
+                    [
+                      "1746587700"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.5-Pro-Unavailability-20250415",
+                "Gemini 2.5 Pro Unavailability Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-04-15 07:30",
+                    [
+                      "1744727400"
+                    ],
+                    "Users are experiencing unavailability issues with Gemini 2.5 Pro"
+                  ],
+                  [
+                    4,
+                    "2025-04-15 08:30",
+                    [
+                      "1744731000"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.5-Pro-Unavailability-20250414",
+                "Gemini 2.5 Pro Unavailability Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-04-14 19:10",
+                    [
+                      "1744683000"
+                    ],
+                    "Users are experiencing unavailability issues with Gemini 2.5 Pro."
+                  ],
+                  [
+                    4,
+                    "2025-04-14 19:40",
+                    [
+                      "1744684800"
+                    ],
+                    "Issue has been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-1.5-Pro-Throttling-20250219",
+                "Gemini 1.5 Pro Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-02-19 09:00",
+                    [
+                      "1739984400"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 1.5 Pro."
+                  ],
+                  [
+                    4,
+                    "2025-02-21 06:00",
+                    [
+                      "1740146400"
+                    ],
+                    "Throttling issues with Gemini 1.5 Pro have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-1.5-Pro-Flash-Throttling-20250205",
+                "Gemini 1.5 Pro and Flash Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-02-05 00:00",
+                    [
+                      "1738742400"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 1.5 Pro and Flash models."
+                  ],
+                  [
+                    4,
+                    "2025-02-10 00:00",
+                    [
+                      "1739174400"
+                    ],
+                    "Throttling issues with Gemini 1.5 Pro and Flash models have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-1.5-Pro-Throttling-20250126",
+                "Gemini 1.5 Pro Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-01-26 05:00",
+                    [
+                      "1737896400"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 1.5 Pro."
+                  ],
+                  [
+                    4,
+                    "2025-01-29 20:00",
+                    [
+                      "1738209600"
+                    ],
+                    "Throttling issues with Gemini 1.5 Pro have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.0-Flash-1.5-Pro-Throttling-20250128",
+                "Gemini 2.0 Flash and 1.5 Pro Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-01-28 16:00",
+                    [
+                      "1738108800"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 2.0 Flash and 1.5 Pro models."
+                  ],
+                  [
+                    4,
+                    "2025-02-01 10:00",
+                    [
+                      "1738432800"
+                    ],
+                    "Throttling issues with Gemini 2.0 Flash and 1.5 Pro models have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.0-Flash-Throttling-20250114",
+                "Gemini 2.0 Flash Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-01-14 00:00",
+                    [
+                      "1736841600"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 2.0 Flash."
+                  ],
+                  [
+                    4,
+                    "2025-01-15 02:00",
+                    [
+                      "1736935200"
+                    ],
+                    "Throttling issues with Gemini 2.0 Flash have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.0-Flash-Throttling-20250107",
+                "Gemini 2.0 Flash Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2025-01-07 05:00",
+                    [
+                      "1736254800"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 2.0 Flash."
+                  ],
+                  [
+                    4,
+                    "2025-01-09 12:00",
+                    [
+                      "1736452800"
+                    ],
+                    "Throttling issues with Gemini 2.0 Flash have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "Gemini-2.0-Flash-Throttling-20241230",
+                "Gemini 2.0 Flash Throttling Incident",
+                1,
+                [
+                  [
+                    1,
+                    "2024-12-30 04:00",
+                    [
+                      "1735560000"
+                    ],
+                    "Users are experiencing throttling issues with Gemini 2.0 Flash."
+                  ],
+                  [
+                    4,
+                    "2024-12-31 06:00",
+                    [
+                      "1735653600"
+                    ],
+                    "Throttling issues with Gemini 2.0 Flash have been resolved."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ],
+              [
+                "AI-Studio-Drive-Link-Issue-20250117",
+                "AI Studio Drive Link Issue",
+                1,
+                [
+                  [
+                    1,
+                    "2025-01-17 09:00",
+                    [
+                      "1737133200"
+                    ],
+                    "An issue was discovered where links to AI Studio generated from Drive were not loading correctly within AI Studio."
+                  ],
+                  [
+                    2,
+                    "2025-01-21 10:00",
+                    [
+                      "1737482400"
+                    ],
+                    "Further investigation determined the issue affected all Drive-generated links for AI Studio."
+                  ],
+                  [
+                    3,
+                    "2025-01-22 14:00",
+                    [
+                      "1737583200"
+                    ],
+                    "A fix was implemented and submitted to address the issue with link handling."
+                  ],
+                  [
+                    4,
+                    "2025-01-23 10:00",
+                    [
+                      "1737655200"
+                    ],
+                    "The fix was deployed to the production environment. Drive-generated links now load correctly in AI Studio."
+                  ]
+                ],
+                3,
+                [
+                  3
+                ]
+              ],
+              [
+                "Gemini-API-Issue-20250219",
+                "Gemini API throttling some users using the OpenAI library",
+                1,
+                [
+                  [
+                    1,
+                    "2025-02-19 00:00",
+                    [
+                      "1739952000"
+                    ],
+                    "An issue affecting some users using the OpenAI library with the Gemini API was reported."
+                  ],
+                  [
+                    2,
+                    "2025-02-19 10:00",
+                    [
+                      "1739988000"
+                    ],
+                    "The cause of the issue was identified as a configuration problem."
+                  ],
+                  [
+                    3,
+                    "2025-02-20 10:00",
+                    [
+                      "1740074400"
+                    ],
+                    "A fix was implemented to address the configuration issue."
+                  ],
+                  [
+                    4,
+                    "2025-02-21 10:00",
+                    [
+                      "1740160800"
+                    ],
+                    "The fix resulted in a significant improvement. The issue is considered resolved. Monitoring for remaining issues."
+                  ]
+                ],
+                1,
+                [
+                  1
+                ]
+              ]
+            ]
+          ]
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=1>"
+          ],
+          "model_ids": [
+            "Gemini-API-Issue-20250219",
+            "Gemini-2.0-Flash-Throttling-20241230",
+            "Gemini-2.0-Flash-Throttling-20250107",
+            "Gemini-2.0-Flash-Throttling-20250114",
+            "Gemini-2.0-Flash-1.5-Pro-Throttling-20250128",
+            "Gemini-1.5-Pro-Throttling-20250126",
+            "Gemini-1.5-Pro-Flash-Throttling-20250205",
+            "Gemini-1.5-Pro-Throttling-20250219",
+            "Gemini-2.5-Pro-Unavailability-20250414",
+            "Gemini-2.5-Pro-Unavailability-20250415",
+            "Gemini-2.5-extra-text-returned-20250506",
+            "Gemini-API-DR-20260204"
+          ],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://play.google.com/log?format=json&hasfast=true&authuser=0",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [],
+    "katana_urls": [
+      "https://status.aistudio.google.com/",
+      "https://aistudio.google.com/status",
+      "https://aistudio.google.com/_/MakerSuite/manifest.json",
+      "https://apis.google.com/js/api.js",
+      "https://accounts.google.com/o/oauth2/iframe",
+      "https://docs.google.com/picker",
+      "https://apis.google.com/js/g",
+      "https://alkalimakersuite-pa.clients6.google.com",
+      "https://webchannel-alkalimakersuite-pa.clients6.google.com",
+      "https://aistudio.google.com/_/MakerSuite/",
+      "https://accounts.google.com/o/oauth2/auth",
+      "https://aistudio.google.com/audio/*",
+      "https://aistudio.google.com/gtm.js",
+      "https://aistudio.google.com/prompts/new_chat?utm_source=pwa&utm_medium=homescreen&lfhs=2",
+      "https://accounts.google.com/ServiceLogin?passive=1209600&continue=https://aistudio.google.com/prompts/new_chat?utm_source%3Dpwa%26utm_medium%3Dhomescreen%26lfhs%3D2&followup=https://aistudio.google.com/prompts/new_chat?utm_source%3Dpwa%26utm_medium%3Dhomescreen%26lfhs%3D2&ltmpl=aistudio",
+      "https://aistudio.google.com/assets/*",
+      "https://accounts.google.com/ServiceLogin?passive=1209600&continue=https://aistudio.google.com/gtm.js&followup=https://aistudio.google.com/gtm.js&ltmpl=aistudio",
+      "https://www.google.com/",
+      "https://support.google.com/drive?p=enable_storage_access",
+      "https://www.google.com",
+      "https://about.google/?fg=1&utm_source=google-US&utm_medium=referral&utm_campaign=hp-header",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://about.google/%3Ffg%3D1%26utm_source%3Dgoogle-US%26utm_medium%3Dreferral%26utm_campaign%3Dhp-header&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQkNQCegQIARAB",
+      "https://store.google.com/US?utm_source=hp_header&utm_medium=google_ooo&utm_campaign=GS100042&hl=en-US",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://store.google.com/US%3Futm_source%3Dhp_header%26utm_medium%3Dgoogle_ooo%26utm_campaign%3DGS100042%26hl%3Den-US&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQpMwCegQIARAC",
+      "https://mail.google.com/mail/",
+      "https://www.google.com/imghp?hl=en",
+      "https://www.google.com/intl/en/about/products",
+      "https://accounts.google.com/ServiceLogin?hl=en&passive=true&continue=https://www.google.com/&ec=futura_exp_og_so_72776762_e",
+      "https://www.google.com/webhp?hl=en&ictx=0&sa=X&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQPXoECAEQBA",
+      "https://www.google.com/webhp?hl=en&ictx=2&sa=X&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQPXoECAEQBQ",
+      "https://www.google.com/intl/en_us/ads/?subid=ww-ww-et-g-awa-a-g_hpafoot1_1!o2&utm_source=google.com&utm_medium=referral&utm_campaign=google_hpafooter&fg=1",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://www.google.com/intl/en_us/ads/%3Fsubid%3Dww-ww-et-g-awa-a-g_hpafoot1_1!o2%26utm_source%3Dgoogle.com%26utm_medium%3Dreferral%26utm_campaign%3Dgoogle_hpafooter%26fg%3D1&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQkdQCegQIARAs",
+      "https://www.google.com/services/?subid=ww-ww-et-g-awa-a-g_hpbfoot1_1!o2&utm_source=google.com&utm_medium=referral&utm_campaign=google_hpbfooter&fg=1",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://www.google.com/services/%3Fsubid%3Dww-ww-et-g-awa-a-g_hpbfoot1_1!o2%26utm_source%3Dgoogle.com%26utm_medium%3Dreferral%26utm_campaign%3Dgoogle_hpbfooter%26fg%3D1&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQktQCegQIARAt",
+      "https://google.com/search/howsearchworks/?fg=1",
+      "https://ai.google/helpful-tools/?utm_source=googlehpfooter&utm_medium=housepromos&utm_campaign=bottom-footer",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://ai.google/helpful-tools/%3Futm_source%3Dgooglehpfooter%26utm_medium%3Dhousepromos%26utm_campaign%3Dbottom-footer&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQiM8HegQIARAu",
+      "https://policies.google.com/privacy?hl=en&fg=1",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://policies.google.com/privacy%3Fhl%3Den%26fg%3D1&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQ8awCegQIARAv",
+      "https://policies.google.com/terms?hl=en&fg=1",
+      "https://www.google.com/url?sa=t&rct=j&source=webhp&opi=89978449&url=https://policies.google.com/terms%3Fhl%3Den%26fg%3D1&ved=2ahUKEwjBsKP_h8mYAxUuCIAAHcKQKMkQ8qwCegQIARAw",
+      "https://www.google.com/xjs/_/ss/k=xjs.hd.s4X7_7qr8fg.L.B1.O/am=AABAAAAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAIBACAAAAAAAAIAAAIgaRAAAAQAAAAAAwgEAAEABAAAAAAAAEAAAAACAAAAAAACAAABIAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAASAAFAAABAAAAAAAAAAACAAAAAAAACCAAAQIAIAAAAAAAAAAAABgAAAAAAAAAAAAAAAIBAABAABAMAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAIgEQAQAAAQAAAAAABAAAAAAACQBBCAEAAhQAWBAIAAQQAgRwALAAAAAANxwAoAAAAAAAAAAAAgAAAAAAAAAAAAABAAAAAACAAAAEQAABgBEIAElPQAQIIBAAAEAAAAIAAAAAEAAAAAAAABAAAACACAAAAAAAAAAAAAAAYAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU/d=1/ed=1/rs=ACT90oFMmtJXPHHPRU9fp-Ayf8AuBnzBRA/m=cdos,hsm,jsa,mb4ZUb,cEt90b,SNUn3,qddgKe,sTsDMc,dtl0hd,eHDfl,YV5bee,d,csi?cb=122277310",
+      "https://www.gstatic.com/og/_/ss/k=og.asy.EZAXaiNnlKA.L.W.O/m=ll_tdm,adcgm3,ll_fw,abld/excm=/d=1/ed=1/ct=zgms/rs=AA2YrTus7jqir2JdrqMaVIS596_p0A5SrQ",
+      "https://www.google.com/xjs/_/js/k=xjs.hd.en.g99a3R9tIpg.2023.O/am=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgICAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAECQBABIAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAwAAASAAFAAAIAAAAAAAAAAAAAAAAAAAACAABAQAAAgAAAAAAPgHYIBRAAAAAAAAAAAAAIgAAAAAAAAAACwAAAAAAgEAAAAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAABQAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAABAACgAACAAAAAAQAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAQAAAAAAAAAAAAIAAAAAAHIPAAQwoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAdiEVBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA6CmLAQ/d=1/ed=1/dg=4/rs=ACT90oHAoJyg_lLMJeWqNlBQ0U5T764EcQ/ee=ALeJib:B8gLwd;AfeaP:TkrAjf;BMxAGc:E5bFse;BgS6mb:fidj5d;BjwMce:cXX2Wb;BuJtU:v6yjN;CIZTGb:Kqhykb;CxXAWb:YyRLvc;D0uLQb:UrRsXe;DQEued:Fevhcf;Dkk6ge:JZmW9e;DpcR3d:zL72xf;ESrPQc:mNTJvc;EVNhjf:pw70Gc;EjXHpb:pSHqh;EmZ2Bf:zr1jrb;EnlcNd:WeHg4;F54IAe:ZgsFh;F9mqte:UoRcbe;FSxmUe:fiZR8b;Fkukfc:i8H2c;Fmv9Nc:O1Tzwc;G0KhTb:LIaoZ;GleZL:J1A7Od;GnNHlb:HMNelc;HMDDWe:G8QUdb;HtPxrd:Gx8jAb;ImvEf:IBTA4e;IsdWVc:qzxzOb;JXJSm:ii1RGf;JXS8fb:Qj0suc;JqSq7d:y9ePhe;JsbNhc:Xd8iUd;K08hxe:zmbGlf;K5nYTd:ZDZcre;KA3P2:C3JnCe;KDb6nb:fE9n2;KOxcK:OZqGte;KQzWid:ZMKkN;KdIHef:BWtNj;KpRAue:Tia57b;LBgRLc:SdcwHb,XVMNvd;LBn8Cf:bJ9L0c;LEikZe:byfTOb,lsjVmc;LXA8b:q7OdKd;LsNahb:ucGLNb;MNkAde:KMCd1d;NJ1rfe:qTnoBf;NPKaK:SdcwHb;NSEoX:lazG7b;NjIwef:YVgi7d;Np8Qkd:Dpx6qc;Nyt6ic:jn2sGd;O53Aqe:sQbkGd;OIfWUb:qfOYcd;OiqE2c:TFpEK;OoK5v:Sp69O;OohIYe:mpEAQb;Pjplud:PoEs9b;PpTLXd:pJYjx;Q1Ow7b:x5CSu;Q7iJ9c:bVLZ3d;QE20Be:gIltO;QFOGlf:PQ2Aoe;QGR0gd:Mlhmy;QYLF2b:pAQYUd;Qk7yid:BbYS0d;Qw8Feb:jpavUe;R4IIIb:QWfeKf;R9Ulx:CR7Ufe;RCF5Sd:X1kBmd;RZKicf:PQXVv;Raf5me:mgvFMc;SFghJd:YRZpK;SNUn3:ZwDk9d,xD8Kp;SNk4Je:wWMhg;ScI3Yc:e7Hzgb,e7Hzgb;Snahre:mGCtob;SzQQ3e:dNhofb;TIUVQd:lWTJwd;TroZ1d:vVVzjb;U96pRd:FsR04;UDrY1c:N0F29d,W50NVd,eps46d,wciyUe;UVmjEd:EesRsb;UVzb9c:IvPZ6d;UYRIEb:HzTAQc;UyG7Kb:wQd0G;V2HTTe:RolTY;VGRfx:VFqbr;VMuEm:pL7sBc;VOcgDe:YquhTb;VZN6W:CniFLb;VhA7bd:vAmQFf;VsAqSb:PGf2Re;W9QSQe:ynCWwc;WDGyFe:jcVOxd;WXtNeb:QU9BMd;Wfmdue:g3MJlb;Wl55ib:vgbiKb;Y3c5sd:FGbfLe;YIZmRd:A1yn5d;YV5bee:IvPZ6d;YnHUBf:sNsSob;ZRVCSd:E9TASe;ZSH6tc:QAvyLe;ZlOOMb:P0I0Ec;a56pNe:JEfCwb;aAJE9c:WHW6Ef;aCJ9tf:qKftvc;aVZq3e:EMeVIb;aZ61od:arTwJ;aci7y:Z5Tr6c;bUIkwb:WMwEHe;cEt90b:ws9Tlc;cFTWae:gT8qnd;cwf9re:kITigd;dIoSBb:ZgGg9b;dLlj2:Qqt3Gf;dXdZV:a7QTqd;dowIGb:ebZ3mb,ebZ3mb;dtl0hd:lLQWFe;eBAeSb:Ck63tb;eBZ5Nd:audvde;eHDfl:ofjVkb;eJKchc:ATg1be;eO3lse:UefOmb;g8nkx:U4MzKc;gTtPhb:RvPnwb;gaub4:TN6bMe;gbfHR:qZtzib;gtVSi:ekUOYd;h3MYod:ws9Tlc;hK67qb:QWEO5b;hVic1b:Kqhykb;heHB1:sFczq;hjRo6e:F62sG;hlqGX:FWz1ic;hsLsYc:Vl118;hwoVHd:zw4U8c;iFQyKf:QIhFr;jJj2G:kF2o2b;k1O0rf:pnOULd;kbAm9d:MkHyGd;lOO0Vd:OTA3Ae;liAz7d:kF2o2b;ltMp8e:DrRGae;mMVOGb:qDM7K;mWzs9c:fz5ukf;mtKMCc:ZG5Tfe;nBZnZe:CvErjb;nE6OJf:Fi4rsc;nEBWNb:MxKX9d;nJw4Gd:dPFZH;nrDcw:SuEoDe;oGtAuc:sOXFj;oUlnpc:RagDlc;oiBhre:OuMkRd;okUaUd:wItadb;osNlFe:eRJvTc;pKJiXd:VCenhc;pNsl2d:j9Yuyc;pXdRYb:JKoKVe;pj82le:ww04Df;qGV2uc:HHi04c;qQEoOc:KUM7Z,d7YSfd;qZx2Fc:j0xrE;qaS3gd:yiLg6e;qafBPd:sgY6Zb;qavrXe:I0C9u;qddgKe:d7YSfd,x4FYXe;rdexKf:FEkKD;rmWaj:PMS6Sd;ropkZ:hjoqoe;sTsDMc:H8cOfd,JksfDf,VF9yLb,xkjGve;sZmdvc:rdGEfc;tH4IIe:Ymry6;teSRSb:BMLai;trZL0b:qY8PFe;uJfyCe:WJ5gBc;uuQkY:u2V3ud;vEYCNb:FaqsVd;vRlMvf:Iw9Xo;vfVwPd:lcrkwe;w3bZCb:ZPGaIb;w9w86d:XwhUEb,dt4g2b,gKD90c,lWVZVe;wFpbG:JbGbBc;wQlYve:aLUfP;wR5FRb:O1Gjze,TtcOte;wV5Pjc:L8KGxe;wxAT5b:tHKmqf;x9N9ie:KH4Qof;xBbsrc:NEW1Qc;xpaRob:AVqZ9b;yiL5Ab:MT0ZBd;ysNiMc:CpIBjd;yxTchf:KUM7Z;z97YGf:oug9te;zaIgPb:Sl0pxd;zuONtb:OLsHQe/m=cdos,hsm,jsa,mb4ZUb,cEt90b,SNUn3,qddgKe,sTsDMc,dtl0hd,eHDfl,YV5bee,d,csi?cb=122277310",
+      "https://www.gstatic.com/og/_/js/k=og.asy.en_US.Cd_glyrPtlo.2019.O/rt=j/m=_ac,_awd,ada,lldp,qads,abld/exm=/d=1/ed=1/rs=AA2YrTtkaGaAbvt0gtGnIRHfISi-BL9Mgg",
+      "https://www.google.com/?atyp=i&ct=",
+      "https://www.google.com/gen_204?s=",
+      "https://www.google.com/xjs/_/js/k=xjs.hd.en.g99a3R9tIpg.2023.O/ck=xjs.hd.s4X7_7qr8fg.L.B1.O/am=AABAAAAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAIBACAAAgICAAIAAAIkaRAAAAQAAAAAAwgFAAEABAAAAAAAAEAAAAACAAAAAAECQBABIAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAwAAASAAFAAAJAAAAAAAAAAACAAAAAAAACCABAQIAIgAAAAAAPgHYIBxAAAAAAAAAAAAAIgIBAABAABAMCwAAAAAAgEABAAgACAAAAAAAAAAAAAAIgEQAQAAAQAAAAAABAAAAAAACQBBCAEAAhQAWBAIAAUQAgRwALAAAAAANxwAoAAAAAAAAACAAgAAAAAAAAAAAAABAACgAACAAAAEQQABgBEIAElPQAQIIBAAAEAAAAIAAAAAEAAAAAAAABAAAACACAAAAAAAgAAQAAAAYAHAAAAAIAAAAAAHIPAAQwoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAdiEVBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA6CmLAQ/d=1/ed=1/dg=0/ujg=1/rs=ACT90oFcP-uj5Csn25B9HjNiIeLySILERw?cb=122277310",
+      "https://www.google.com/xjs/_/ss/k=xjs.hd.s4X7_7qr8fg.L.B1.O/am=AABAAAAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAIBACAAAAAAAAIAAAIgaRAAAAQAAAAAAwgEAAEABAAAAAAAAEAAAAACAAAAAAACAAABIAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAASAAFAAABAAAAAAAAAAACAAAAAAAACCAAAQIAIAAAAAAAAAAAABgAAAAAAAAAAAAAAAIBAABAABAMAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAIgEQAQAAAQAAAAAABAAAAAAACQBBCAEAAhQAWBAIAAQQAgRwALAAAAAANxwAoAAAAAAAAAAAAgAAAAAAAAAAAAABAAAAAACAAAAEQAABgBEIAElPQAQIIBAAAEAAAAIAAAAAEAAAAAAAABAAAACACAAAAAAAAAAAAAAAYAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU/rs=ACT90oFMmtJXPHHPRU9fp-Ayf8AuBnzBRA?cb=122277310",
+      "https://www.google.com/xjs/_/js/k=xjs.hd.en.g99a3R9tIpg.2023.O/am=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgICAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAEAQBABIAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAwAAASAABAAAIAAAAAAAAAAAAAAAAAAAACAABAQAAAgAAAAAAPgHYIBRAAAAAAAAAAAAAIgAAAAAAAAAACwAAAAAAgEAAAAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAABQAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAABAACgAACAAAAAAQAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAQAAAAAAAAAAAAIAAAAAAHIPAAQwoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAdiEFBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA6CmLAQ/dg=0/rs=ACT90oE9uWg_J0kOU8xN6XulXNItf8gZpQ?cb=122277310",
+      "https://www.google.com/gen_204?atyp=i",
+      "https://www.google.com/httpservice/retry/jserror?atyp=i",
+      "https://www.google.com/sorry/index",
+      "https://www.google.com/gen_204?csc=EXPR&ei=EXPR&csh=EXPR&q=EXPR&EXPR",
+      "https://www.google.com/gen_204?csc=",
+      "https://lh3.googleusercontent.com/ogw/default-user=s83",
+      "https://ogs.google.com/widget/app/so?eom=1&awwd=1&em=2&scv=1&dpi=89978449",
+      "https://www.google.com/widget/app/so",
+      "https://ogs.google.com/widget/callout?eom=1&dc=1",
+      "https://ogads-pa.clients6.google.com",
+      "https://www.google.com/verify/AADFLywrXuRbceo6PH_9pR22GNi7GzVomwe3a0dI0VBUg0qFO9NwwcL_JuXLyIYwGEFpRXBrU88H6QntiAX-8CwVjohwk-Ozr6ylC1WBPZI3QKmLiGmnFZfdaLUZo1WzWzpSDPQ8z79jbgfwmYpHpoQs",
+      "https://www.google.com/wizrpcui/_/WizRpcUi",
+      "https://www.google.com/wizrpcui/_/WizRpcUi/",
+      "https://www.google.com/httpservice/retry/ValidationAsyncService",
+      "https://www.google.com/station/gen_204",
+      "https://www.google.com/httpservice/web/ClientErrorService",
+      "https://www.google.com/async/hpba?yv\\x3d3\\x26cs\\x3d0\\x26ei\\x3d57gaa4GhGK6QgLQPwqGiyQw\\x26async\\x3d_basejs:/xjs/_/js/k%3Dxjs.hd.en.g99a3R9tIpg.2023.O/am%3DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgICAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAEAQBABIAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAwAAASAABAAAIAAAAAAAAAAAAAAAAAAAACAABAQAAAgAAAAAAPgHYIBRAAAAAAAAAAAAAIgAAAAAAAAAACwAAAAAAgEAAAAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAABQAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAABAACgAACAAAAAAQAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAQAAAAAAAAAAAAIAAAAAAHIPAAQwoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAdiEFBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA6CmLAQ/dg%3D0/rs%3DACT90oE9uWg_J0kOU8xN6XulXNItf8gZpQ?cb%3D122277310,_basecss:/xjs/_/ss/k%3Dxjs.hd.s4X7_7qr8fg.L.B1.O/am%3DAABAAAAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAIBACAAAAAAAAIAAAIgaRAAAAQAAAAAAwgEAAEABAAAAAAAAEAAAAACAAAAAAACAAABIAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAASAAFAAABAAAAAAAAAAACAAAAAAAACCAAAQIAIAAAAAAAAAAAABgAAAAAAAAAAAAAAAIBAABAABAMAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAIgEQAQAAAQAAAAAABAAAAAAACQBBCAEAAhQAWBAIAAQQAgRwALAAAAAANxwAoAAAAAAAAAAAAgAAAAAAAAAAAAABAAAAAACAAAAEQAABgBEIAElPQAQIIBAAAEAAAAIAAAAAEAAAAAAAABAAAACACAAAAAAAAAAAAAAAYAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU/rs%3DACT90oFMmtJXPHHPRU9fp-Ayf8AuBnzBRA?cb%3D122277310,_basecomb:/xjs/_/js/k%3Dxjs.hd.en.g99a3R9tIpg.2023.O/ck%3Dxjs.hd.s4X7_7qr8fg.L.B1.O/am%3DAABAAAAAAAAAAAAAAEAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAIBACAAAgICAAIAAAIkaRAAAAQAAAAAAwgFAAEABAAAAAAAAEAAAAACAAAAAAECQBABIAAAAAAAAAAAAAAAAAAgAAABAAAAAAAAAAwAAASAAFAAAJAAAAAAAAAAACAAAAAAAACCABAQIAIgAAAAAAPgHYIBxAAAAAAAAAAAAAIgIBAABAABAMCwAAAAAAgEABAAgACAAAAAAAAAAAAAAIgEQAQAAAQAAAAAABAAAAAAACQBBCAEAAhQAWBAIAAUQAgRwALAAAAAANxwAoAAAAAAAAACAAgAAAAAAAAAAAAABAACgAACAAAAEQQABgBEIAElPQAQIIBAAAEAAAAIAAAAAEAAAAAAAABAAAACACAAAAAAAgAAQAAAAYAHAAAAAIAAAAAAHIPAAQwoKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACIAAdiEVBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABA6CmLAQ/d%3D1/ed%3D1/dg%3D0/ujg%3D1/rs%3DACT90oFcP-uj5Csn25B9HjNiIeLySILERw?cb%3D122277310,_fmt:prog,_id:_57gaa4GhGK6QgLQPwqGiyQw_17\\x26sp_imghp\\x3dfalse\\x26sp_hpep\\x3d2\\x26sp_hpte\\x3d0",
+      "https://ogs.google.com/widget/app/so?eom=1\\u0026awwd=1\\u0026em=2\\u0026scv=1\\u0026dpi=89978449",
+      "https://ogs.google.com/widget/callout?eom=1\\u0026dc=1",
+      "http://www.w3.org/2000/svg%5C",
+      "http://schema.org/WebPage",
+      "https://about.google/?fg=1&amp",
+      "https://about.google/%3Ffg%3D1%26utm_source%3Dgoogle-US%26utm_medium%3Dreferral%26utm_campaign%3Dhp-header&amp",
+      "https://store.google.com/US?utm_source=hp_header&amp",
+      "https://store.google.com/US%3Futm_source%3Dhp_header%26utm_medium%3Dgoogle_ooo%26utm_campaign%3DGS100042%26hl%3Den-US&amp",
+      "https://accounts.google.com/ServiceLogin?hl=en&amp",
+      "https://www.google.com/&amp",
+      "https://www.google.com/webhp?hl=en&amp",
+      "http://www.w3.org/2000/svg",
+      "https://www.google.com/intl/en_us/ads/?subid=ww-ww-et-g-awa-a-g_hpafoot1_1",
+      "https://www.google.com/intl/en_us/ads/%3Fsubid%3Dww-ww-et-g-awa-a-g_hpafoot1_1",
+      "https://www.google.com/services/?subid=ww-ww-et-g-awa-a-g_hpbfoot1_1",
+      "https://www.google.com/services/%3Fsubid%3Dww-ww-et-g-awa-a-g_hpbfoot1_1",
+      "https://ai.google/helpful-tools/?utm_source=googlehpfooter&amp",
+      "https://ai.google/helpful-tools/%3Futm_source%3Dgooglehpfooter%26utm_medium%3Dhousepromos%26utm_campaign%3Dbottom-footer&amp",
+      "https://policies.google.com/privacy?hl=en&amp",
+      "https://policies.google.com/privacy%3Fhl%3Den%26fg%3D1&amp",
+      "https://policies.google.com/terms?hl=en&amp",
+      "https://policies.google.com/terms%3Fhl%3Den%26fg%3D1&amp",
+      "https://www.gstatic.com/og/_/js/k=og.asy.en_US.Cd_glyrPtlo.2019.O/rt=j/m=_ac",
+      "https://www.gstatic.com/og/_/ss/k=og.asy.EZAXaiNnlKA.L.W.O/m=ll_tdm",
+      "https://trends.google.com/hottrends%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw0hXgzDMTx66unZaN8ANJHA%5Cx22",
+      "https://artsandculture.google.com/asset/girl-with-a-pearl-earring-johannes-vermeer/3QFHLJgXCmQm2Q%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw3VdWRA5d9UtJ-7SBpn3peg%5Cx22",
+      "https://artsandculture.google.com/asset/sights-in-and-around-kyoto-unknown/8QHASebeKxBYFA%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw2PRPL1FC2PXTJC1da71Niz%5Cx22",
+      "https://artsandculture.google.com/asset/radha-and-krishna-in-the-boat-of-love-nihal-chand/FgEEOnrrqsn9OA%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw3zEVXgKmdHtzoLUYMOh4RB%5Cx22",
+      "https://artsandculture.google.com/asset/the-starry-night/bgEuwDxel93-Pg%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw2VUSiSzmKqcyD2MXTIORON%5Cx22",
+      "https://artsandculture.google.com/asset/maple-viewers-kano-hideyori/oQF0nQM_PVBZeQ%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw2sSZ86_-o89e9KRRZzXr8y%5Cx22",
+      "https://artsandculture.google.com/asset/saint-john-the-baptist-ii-kehinde-wiley/twHIJUf9gllKbw%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw3b_FaE_afqgJGfEU28eVlw%5Cx22",
+      "https://artsandculture.google.com/asset/lady-with-an-ermine-leonardo-da-vinci/HwHUpggDy_HxNQ%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw2-2KiRdm7uzSeP329crjeC%5Cx22",
+      "https://artsandculture.google.com/asset/the-water-lily-pond-claude-monet/nQExbyttj8z58A%5C%5Cu0026sa%5Cx3dt%5C%5Cu0026usg%5Cx3dAOvVaw282xXgZRvIQPnlCjtE_fnh%5Cx22"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/status.aistudio.google.com/chunks_unique/inline_camoufox_eaf56b247c.js",
+        "redacted": "AIzaSy...E6io"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/status.aistudio.google.com/chunks_unique/inline_camoufox_eaf56b247c.js",
+        "redacted": "AIzaSy...GWOs"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/status.aistudio.google.com/chunks_unique/04af94ff7b854f57_manifest.json",
+        "redacted": "AIzaSy...E6io"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/status.aistudio.google.com/chunks_unique/inline_cdp_fb2ae38c88.js",
+        "redacted": "AIzaSy...E6io"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/status.aistudio.google.com/chunks_unique/inline_cdp_fb2ae38c88.js",
+        "redacted": "AIzaSy...GWOs"
+      }
+    ],
+    "gitleaks_findings": [
+      {
+        "rule": "gcp-api-key",
+        "file": "04af94ff7b854f57_manifest.json",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_cdp_fb2ae38c88.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_cdp_fb2ae38c88.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_camoufox_eaf56b247c.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_camoufox_eaf56b247c.js",
+        "line": 1
+      }
+    ],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [],
+    "ferox_findings": [],
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  }
+}
