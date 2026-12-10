@@ -1,0 +1,4 @@
+https://platform.anthropic.com
+https://www.anthropic.com
+https://s-cdn.anthropic.com
+https://trust.anthropic.com

@@ -1,0 +1,5 @@
+$ /home/runner/tools/bin/gitleaks dir results/platform.anthropic.com/chunks_unique --report-format json --report-path results/platform.anthropic.com/gitleaks.json --redact=100 --exit-code 0 --no-banner
+exit=0
+[90m1:59PM[0m [32mINF[0m [1mscanned ~4298613 bytes (4.30 MB) in 324ms[0m
+[90m1:59PM[0m [32mINF[0m [1mno leaks found[0m
+

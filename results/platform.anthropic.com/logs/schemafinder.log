@@ -1,0 +1,2 @@
+$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/platform.anthropic.com/chunks_unique/*.js -o results/platform.anthropic.com/graphql_ops.json
+exit=0
