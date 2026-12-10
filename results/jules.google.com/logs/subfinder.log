@@ -1,0 +1,2 @@
+$ subfinder -d jules.google.com -silent -max-time 1 -timeout 5 -o results/jules.google.com/subfinder_raw.txt
+TIMEOUT after 15s
