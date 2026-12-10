@@ -1,0 +1,6 @@
+$ dnsx -l results/antigravity.google/brute_probe.txt -silent -a -json -o results/antigravity.google/brute_probe.jsonl
+exit=0
+$ dnsx -l results/antigravity.google/brute_candidates.txt -silent -a -json -o results/antigravity.google/brute_resolved.jsonl
+exit=0
+$ dnsx -l results/antigravity.google/subdomains_all.txt -silent -a -json -o results/antigravity.google/dnsx.jsonl
+exit=0
