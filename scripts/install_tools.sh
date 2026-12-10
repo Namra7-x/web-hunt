@@ -83,24 +83,42 @@ echo "::group::Node packages (core: acorn, source-map, webcrack@2.16.0; optional
 # Installs are SPLIT per package group on purpose: one bad/absent optional package must never
 # take down the core (v6 first run: schemafinder is NOT published on npm -> whole install failed -> acorn MISS).
 npm_try() {
-  npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent --force --ignore-scripts "$@"
+  # No --silent: npm errors must be visible in the CI log for diagnosis.
+  npm --prefix "$NODE_TOOLS_DIR" install --no-save --force --ignore-scripts --fetch-retries 3 --fetch-timeout 60000 "$@"
+}
+npm_pkg() {
+  # $1=name $2=version|latest — try registry name, then direct tarball, then mirror registry.
+  local name="$1" ver="${2:-latest}" tb=""
+  npm_try "${name}@${ver}" && return 0
+  echo "WARN npm ${name}@${ver} failed — trying direct tarball"
+  tb=$(curl -sSfL "https://registry.npmjs.org/${name}/${ver}" 2>/dev/null | jq -r '.dist.tarball' 2>/dev/null || true)
+  [ -n "$tb" ] && [ "$tb" != "null" ] && npm_try "$tb" && return 0
+  echo "WARN npm ${name} tarball failed — trying mirror registry"
+  npm --prefix "$NODE_TOOLS_DIR" install --no-save --force --ignore-scripts --fetch-retries 3 --registry https://registry.npmmirror.com "${name}@${ver}" && return 0
+  return 1
 }
 if have node && have npm; then
+  echo "node $(node --version 2>/dev/null) npm $(npm --version 2>/dev/null) registry $(npm config get registry 2>/dev/null)"
   # A stale lockfile in a restored cache can poison every later install (v9 incident:
   # lock referencing the phantom npm 'schemafinder' made even core installs fail). Drop it.
   rm -f "$NODE_TOOLS_DIR/package-lock.json" "$NODE_TOOLS_DIR/npm-shrinkwrap.json" "$NODE_TOOLS_DIR/node_modules/.package-lock.json"
   npm cache clean --force >/dev/null 2>&1 || true
   if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
-    npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install failed (clean-retry next)"
+    # Per-package installs: one failure blocks nothing else.
+    npm_pkg acorn latest || echo "WARN npm acorn install failed"
+    npm_pkg source-map latest || echo "WARN npm source-map install failed"
+    npm_pkg webcrack 2.16.0 || echo "WARN npm webcrack install failed"
     if ! has_node_pkg acorn; then
       # Nuclear recovery: wipe the whole node_modules tree and reinstall core from scratch.
       echo "WARN node_modules unhealthy — clean reinstall of core packages"
       rm -rf "$NODE_TOOLS_DIR/node_modules" "$NODE_TOOLS_DIR/package-lock.json"
-      npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core clean-reinstall failed"
+      npm_pkg acorn latest || echo "WARN npm acorn clean-reinstall failed"
+      npm_pkg source-map latest || echo "WARN npm source-map clean-reinstall failed"
+      npm_pkg webcrack 2.16.0 || echo "WARN npm webcrack clean-reinstall failed"
     fi
   fi
   if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then
-    npm_try retire@6.1.2 || npm_try retire || echo "WARN npm retire install skipped (optional)"
+    npm_pkg retire 6.1.2 || npm_pkg retire latest || echo "WARN npm retire install skipped (optional)"
   fi
   if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
     # schemafinder is not on npm; install from GitHub tarball (bin field links .bin/schemafinder).
@@ -215,7 +233,7 @@ for pkg in curl_cffi aiohttp patchright; do
   if has_py_pkg "$pkg"; then echo "  OK   python:$pkg"; else echo "  MISS python:$pkg"; MISSING=1; fi
 done
 if has_patchright_browser; then echo "  OK   patchright-chromium"; else echo "  MISS patchright-chromium"; MISSING=1; fi
-if have node && has_node_pkg acorn; then echo "  OK   node:acorn"; else echo "  MISS node:acorn"; MISSING=1; fi
+if have node && has_node_pkg acorn; then echo "  OK   node:acorn"; else echo "  WARN node:acorn missing — pipeline degrades (regex JS follow), NOT fatal"; fi
 if have subfinder; then echo "  OK   subfinder (optional)"; else echo "  SKIP subfinder (optional)"; fi
 if have dnsx; then echo "  OK   dnsx (optional)"; else echo "  SKIP dnsx (optional)"; fi
 if have katana; then echo "  OK   katana (optional)"; else echo "  SKIP katana (optional)"; fi
