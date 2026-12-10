@@ -1,0 +1,5 @@
+$ /home/runner/tools/bin/gitleaks dir results/notebooklm.google.com/chunks_unique --report-format json --report-path results/notebooklm.google.com/gitleaks.json --redact=100 --exit-code 0 --no-banner
+exit=0
+[90m2:39PM[0m [32mINF[0m [1mscanned ~137557 bytes (137.56 KB) in 12.5ms[0m
+[90m2:39PM[0m [33mWRN[0m [1mleaks found: 14[0m
+
