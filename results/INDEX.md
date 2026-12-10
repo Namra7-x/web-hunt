@@ -1,16 +1,21 @@
 # Hunt Results
 
-Generated: 2026-12-10T09:32:24Z
+Generated: 2026-12-10T09:41:28Z
 
 Open a target's **REPORT.md** for the human summary or **ai_feed.json** for compact LLM-ready leads.
 
 | Target | Duration | Report | AI Feed | Accessible 200 | Exists/Blocked | Subdomains | JS Endpoints | Secrets/Flags | AI Leads | Nuclei | Routes |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `antigravity.google` | 1:52 | [REPORT.md](antigravity.google/REPORT.md) | - | 10 | 1 | 2 | 6 | 0/0 | 11 | 0 | 645 |
+| `ai.google` | 2:53 | [REPORT.md](ai.google/REPORT.md) | - | 2 | 0 | 2 | 0 | 0/0 | 2 | 0 | 180 |
+| `aistudio.google.com` | 3:12 | [REPORT.md](aistudio.google.com/REPORT.md) | - | 3 | 3 | 3 | 0 | 0/0 | 3 | 0 | 271 |
+| `antigravity.google` | 2:51 | [REPORT.md](antigravity.google/REPORT.md) | - | 10 | 1 | 3 | 6 | 0/0 | 11 | 0 | 649 |
 | `chatgpt.com` | 3:05 | [REPORT.md](chatgpt.com/REPORT.md) | - | 11 | 16 | 60 | 2 | 0/0 | 11 | 0 | 1184 |
 | `claude.ai` | 2:16 | [REPORT.md](claude.ai/REPORT.md) | - | 11 | 0 | 7 | 4 | 0/0 | 11 | 0 | 356 |
+| `deepmind.google` | 3:03 | [REPORT.md](deepmind.google/REPORT.md) | - | 2 | 0 | 2 | 0 | 0/0 | 2 | 0 | 485 |
 | `devin.ai` | 4:39 | [REPORT.md](devin.ai/REPORT.md) | - | 10 | 1 | 10 | 7 | 0/0 | 10 | 0 | 1028 |
+| `gemini.google.com` | 3:55 | [REPORT.md](gemini.google.com/REPORT.md) | - | 4 | 103 | 1 | 0 | 0/0 | 4 | 0 | 607 |
 | `higgsfield.ai` | 5:19 | [REPORT.md](higgsfield.ai/REPORT.md) | - | 33 | 17 | 18 | 39 | 1/1 | 36 | 0 | 3984 |
+| `labs.google` | 1:14 | [REPORT.md](labs.google/REPORT.md) | - | 6 | 0 | 1 | 0 | 0/0 | 6 | 0 | 143 |
 | `openai.com` | 2:50 | [REPORT.md](openai.com/REPORT.md) | - | 10 | 3 | 19 | 15 | 0/1 | 10 | 0 | 525 |
 | `www.anthropic.com` | 3:31 | [REPORT.md](www.anthropic.com/REPORT.md) | - | 4 | 1 | 92 | 3 | 0/0 | 4 | 0 | 769 |
 | `www.perplexity.ai` | 1:58 | [REPORT.md](www.perplexity.ai/REPORT.md) | - | 75 | 102 | 19 | 297 | 0/0 | 75 | 0 | 222 |
