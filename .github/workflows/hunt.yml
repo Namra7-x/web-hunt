@@ -94,15 +94,15 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v9
+            ~/.cache/hunt-tools-ready-v10
             ~/.cache/camoufox
             ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v9-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v10-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v9-${{ runner.os }}-
+            hunt-tools-v10-${{ runner.os }}-
 
       - name: Verify or build v6 tool cache
         run: bash scripts/install_tools.sh
@@ -131,15 +131,15 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v9
+            ~/.cache/hunt-tools-ready-v10
             ~/.cache/camoufox
             ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v9-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v10-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v9-${{ runner.os }}-
+            hunt-tools-v10-${{ runner.os }}-
 
       - name: Activate cached toolchain
         run: bash scripts/install_tools.sh
