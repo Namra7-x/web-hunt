@@ -147,6 +147,10 @@ class HuntV2Runner:
         self.graphql_ops: list[dict[str, Any]] = []
         self.osv_findings: list[dict[str, Any]] = []
         self.nuclei_findings: list[dict[str, Any]] = []
+        self.historical_seeds: dict[str, set[str]] = {}
+        self.historical_source_counts: dict[str, int] = {}
+        self.jsuice_findings: list[dict[str, Any]] = []
+        self.linkfinder_urls: list[str] = []
         self.unpacked_count: int = 0
         self.webcrack_count: int = 0
 
@@ -377,6 +381,322 @@ class HuntV2Runner:
     # ------------------------------------------------------------------
     # STAGE 1: Stealth Fetch + RSC Hydration + CDP Interceptor + Fast Subdomains
     # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # STAGE 0: Historical + passive seed discovery (DeepScope-style)
+    # Seeds only: everything still needs live verification in later stages.
+    # ------------------------------------------------------------------
+    def _hist_classify(self, url: str) -> str:
+        path = (urlparse(url).path or "").lower()
+        if path.endswith((".js", ".mjs", ".cjs")):
+            return "javascript"
+        if path.endswith(".map"):
+            return "sourcemap"
+        if path.endswith((".json", ".txt", ".xml")):
+            return "data"
+        if path.endswith((".css",)):
+            return "css"
+        return "page"
+
+    def _hist_ingest(self, raw: str, source: str) -> bool:
+        cap = int(self.settings.get("historical_max_urls", 20000))
+        if len(self.historical_seeds) >= cap:
+            return False
+        norm = hu.normalize_url(str(raw or ""), self.base_url)
+        if not norm or hu.is_noise_url(norm):
+            return False
+        if not hu.is_first_party(norm, self.exact_host, self.scope_apex):
+            return False
+        kind = self._hist_classify(norm)
+        with self._lock:
+            self.historical_seeds.setdefault(norm, set()).add(source)
+        if kind in ("javascript", "sourcemap"):
+            self._add_chunk_url(norm)
+        elif kind == "data":
+            with self._lock:
+                self.data_urls.add(norm)
+        else:
+            self._add_route(norm)
+        return True
+
+    def _hist_ingest_many(self, urls: list[str], source: str) -> int:
+        n = 0
+        for u in urls:
+            if self._hist_ingest(u, source):
+                n += 1
+        if n:
+            self.historical_source_counts[source] = self.historical_source_counts.get(source, 0) + n
+        return n
+
+    def _stage0_historical(self, deadline: float) -> None:
+        """Wayback CDX + Common Crawl (+bounded WARC JS recovery) + waymore + urlfinder + waybackurls + urlscan + OTX."""
+        if not self.enabled("enable_historical") or self.timer.stopped():
+            self.record_status("stage0_historical", 0, 0.0, "disabled")
+            return
+        t0 = time.monotonic()
+        apex = self.scope_apex.lower()
+        counts: dict[str, int] = {}
+        warc_records: list[tuple[str, int, int, str]] = []
+
+        def time_left() -> float:
+            return max(0.0, deadline - time.monotonic())
+
+        # Wayback CDX (direct)
+        if time_left() > 8 and not self.timer.stopped():
+            try:
+                cdx_url = f"https://web.archive.org/cdx/search/cdx?url={apex}/*&output=json&fl=original&collapse=urlkey&filter=statuscode%3A200&limit=8000"
+                req = urllib.request.Request(cdx_url, headers={"User-Agent": self.user_agent, "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=max(4, min(30, int(time_left())))) as resp:
+                    rows = json.loads(resp.read(16 * 1024 * 1024).decode("utf-8", "replace"))
+                urls = [str(r[0]) for r in (rows[1:] if isinstance(rows, list) and rows else []) if isinstance(r, (list, tuple)) and r]
+                counts["wayback"] = self._hist_ingest_many(urls, "wayback")
+            except Exception:  # noqa: BLE001
+                counts["wayback"] = 0
+
+        # Common Crawl indexes (direct) + collect WARC pointers for JS
+        if time_left() > 8 and not self.timer.stopped():
+            cc_total = 0
+            try:
+                req = urllib.request.Request("https://index.commoncrawl.org/collinfo.json", headers={"User-Agent": self.user_agent})
+                with urllib.request.urlopen(req, timeout=max(4, min(15, int(time_left())))) as resp:
+                    colls = json.loads(resp.read(2 * 1024 * 1024).decode("utf-8", "replace"))
+                n_idx = max(1, min(4, int(self.settings.get("cc_indexes", 2))))
+                for coll in (colls or [])[:n_idx]:
+                    if time_left() <= 8 or self.timer.stopped():
+                        break
+                    cid = str(coll.get("id") or "")
+                    if not cid:
+                        continue
+                    q = f"https://index.commoncrawl.org/{cid}-index?url={apex}/*&output=json&limit=8000"
+                    req = urllib.request.Request(q, headers={"User-Agent": self.user_agent})
+                    with urllib.request.urlopen(req, timeout=max(4, min(25, int(time_left())))) as resp:
+                        for ln in resp.read(16 * 1024 * 1024).decode("utf-8", "replace").splitlines():
+                            ln = ln.strip()
+                            if not ln.startswith("{"):
+                                continue
+                            try:
+                                rec = json.loads(ln)
+                            except Exception:  # noqa: BLE001
+                                continue
+                            u = str(rec.get("url") or "")
+                            if u and self._hist_ingest(u, "commoncrawl"):
+                                cc_total += 1
+                            if u.lower().split("?")[0].endswith(".js") and rec.get("filename") and rec.get("offset") and rec.get("length"):
+                                try:
+                                    warc_records.append((str(rec["filename"]), int(rec["offset"]), int(rec["length"]), u))
+                                except Exception:  # noqa: BLE001
+                                    pass
+            except Exception:  # noqa: BLE001
+                pass
+            counts["commoncrawl"] = cc_total
+            if cc_total:
+                self.historical_source_counts["commoncrawl"] = self.historical_source_counts.get("commoncrawl", 0) + cc_total
+
+        # waymore (pip aggregator; replaces gau whose release has known output-corruption races)
+        if time_left() > 10 and not self.timer.stopped():
+            wm_bin = self._pd_binary("waymore")
+            n_wm = 0
+            if wm_bin:
+                try:
+                    _rc, out = hu.run_cmd([wm_bin, "-i", apex], self.logs_dir / "waymore.log",
+                                          timeout=self.timer.cap(60, deadline), stop_event=self.timer.stop_event,
+                                          read_stdout=True, max_rss_mb=1200)
+                    urls = [ln.strip() for ln in (out or "").splitlines() if ln.strip().startswith("http")]
+                    n_wm = self._hist_ingest_many(urls, "waymore")
+                except Exception:  # noqa: BLE001
+                    n_wm = 0
+            counts["waymore"] = n_wm
+
+        # urlfinder (PD passive; verified maintained)
+        if time_left() > 8 and not self.timer.stopped():
+            uf_bin = self._pd_binary("urlfinder")
+            n_uf = 0
+            if uf_bin:
+                try:
+                    _rc, out = hu.run_cmd([uf_bin, "-d", apex, "-silent"], self.logs_dir / "urlfinder.log",
+                                          timeout=self.timer.cap(45, deadline), stop_event=self.timer.stop_event,
+                                          read_stdout=True, max_rss_mb=1200)
+                    urls = [ln.strip() for ln in (out or "").splitlines() if ln.strip().startswith("http")]
+                    n_uf = self._hist_ingest_many(urls, "urlfinder")
+                except Exception:  # noqa: BLE001
+                    n_uf = 0
+            counts["urlfinder"] = n_uf
+
+        # waybackurls (simple Wayback fallback)
+        if time_left() > 8 and not self.timer.stopped():
+            wb_bin = self._pd_binary("waybackurls")
+            n_wb = 0
+            if wb_bin:
+                try:
+                    _rc, out = hu.run_cmd([wb_bin, apex], self.logs_dir / "waybackurls.log",
+                                          timeout=self.timer.cap(45, deadline), stop_event=self.timer.stop_event,
+                                          read_stdout=True, max_rss_mb=1200)
+                    urls = [ln.strip() for ln in (out or "").splitlines() if ln.strip().startswith("http")]
+                    n_wb = self._hist_ingest_many(urls, "waybackurls")
+                except Exception:  # noqa: BLE001
+                    n_wb = 0
+            counts["waybackurls"] = n_wb
+
+        # URLScan search (no key needed for limited search; degrades on 401)
+        if self.enabled("enable_urlscan") and time_left() > 8 and not self.timer.stopped():
+            n_us = 0
+            try:
+                q = urllib.parse.quote(f"domain:{apex}", safe="")
+                req = urllib.request.Request(f"https://urlscan.io/api/v1/search/?q={q}&size=100",
+                                             headers={"User-Agent": self.user_agent, "Accept": "application/json"})
+                with urllib.request.urlopen(req, timeout=max(4, min(15, int(time_left())))) as resp:
+                    data = json.loads(resp.read(4 * 1024 * 1024).decode("utf-8", "replace"))
+                urls = []
+                for res in (data.get("results") or []):
+                    if isinstance(res, dict):
+                        for kk in ("page", "task"):
+                            u = str(((res.get(kk) or {}).get("url")) or "")
+                            if u:
+                                urls.append(u)
+                n_us = self._hist_ingest_many(urls, "urlscan")
+            except Exception:  # noqa: BLE001
+                n_us = 0
+            counts["urlscan"] = n_us
+
+        # OTX passive URLs (only with env API key)
+        if self.enabled("enable_otx") and time_left() > 8 and not self.timer.stopped():
+            n_otx = 0
+            otx_key = (os.environ.get("OTX_API_KEY") or "").strip()
+            if otx_key:
+                try:
+                    req = urllib.request.Request(f"https://otx.alienvault.com/api/v1/indicators/domain/{apex}/url_list?limit=500",
+                                                 headers={"User-Agent": self.user_agent, "X-OTX-API-KEY": otx_key, "Accept": "application/json"})
+                    with urllib.request.urlopen(req, timeout=max(4, min(15, int(time_left())))) as resp:
+                        data = json.loads(resp.read(4 * 1024 * 1024).decode("utf-8", "replace"))
+                    urls = [str(r.get("url") or "") for r in (data.get("url_list") or []) if isinstance(r, dict) and r.get("url")]
+                    n_otx = self._hist_ingest_many(urls, "otx")
+                except Exception:  # noqa: BLE001
+                    n_otx = 0
+            counts["otx"] = n_otx
+
+        # Bounded Common Crawl WARC recovery: resurrect a few historical JS bodies
+        recovered = 0
+        max_files = max(0, int(self.settings.get("warc_max_files", 15)))
+        max_bytes = max(65536, int(self.settings.get("warc_max_bytes", 2097152)))
+        if warc_records and max_files and time_left() > 10 and not self.timer.stopped():
+            import gzip as _gzip
+            try:
+                self.chunks_dir.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                pass
+            for fname, off, length, u in warc_records[:max_files]:
+                if time_left() <= 6 or self.timer.stopped():
+                    break
+                try:
+                    req = urllib.request.Request(f"https://data.commoncrawl.org/{fname}",
+                                                 headers={"User-Agent": self.user_agent, "Range": f"bytes={off}-{off + length - 1}"})
+                    with urllib.request.urlopen(req, timeout=max(4, min(20, int(time_left())))) as resp:
+                        blob = resp.read(length + 65536)
+                    try:
+                        body = _gzip.decompress(blob)
+                    except Exception:  # noqa: BLE001
+                        body = blob
+                    body = body[:max_bytes]
+                    if len(body) < 20:
+                        continue
+                    digest = hu.sha256_bytes(body)
+                    dst = self.chunks_dir / f"cc_{digest[:10]}_{hu.safe_filename(Path(urlparse(u).path).name or 'warc.js')}"
+                    try:
+                        dst.write_bytes(body)
+                    except OSError:
+                        continue
+                    with self._lock:
+                        self.manifest.append({
+                            "url": u, "parent": "commoncrawl-warc", "hop": 0, "status": 200,
+                            "content_type": "text/javascript", "bytes": len(body),
+                            "sha256": digest, "file": f"chunks_unique/{dst.name}",
+                        })
+                    recovered += 1
+                    try:
+                        nc, nd = self._follow_urls_from_texts([body.decode("utf-8", "replace")])
+                        for x in nc:
+                            self._add_chunk_url(x)
+                        self.data_urls.update(nd)
+                    except Exception:  # noqa: BLE001
+                        pass
+                except Exception:  # noqa: BLE001
+                    continue
+            if recovered:
+                self.historical_source_counts["commoncrawl_warc"] = recovered
+
+        detail = " ".join(f"{k}={v}" for k, v in counts.items()) + f" warc_recovered={recovered} total_seeds={len(self.historical_seeds)}"
+        self.record_status("stage0_historical", 0, time.monotonic() - t0, detail)
+
+    def _stage0_sitemap_robots(self, deadline: float) -> None:
+        """Recursive sitemap mining + robots Disallow path candidates (live, first-party only)."""
+        if not self.enabled("enable_sitemap") or self.timer.stopped():
+            self.record_status("stage0_sitemap", 0, 0.0, "disabled")
+            return
+        t0 = time.monotonic()
+        found = 0
+        robots_sitemaps: list[str] = []
+        # robots.txt: sitemap lines + Disallow candidates
+        try:
+            code, _h, body = self._http_req(self.origin + "/robots.txt", timeout=8)
+            if code == 200 and body:
+                for ln in body.decode("utf-8", "replace").splitlines():
+                    s = ln.strip()
+                    low = s.lower()
+                    if low.startswith("sitemap:"):
+                        u = s.split(":", 1)[1].strip()
+                        if u:
+                            robots_sitemaps.append(u)
+                    elif low.startswith("disallow:"):
+                        pth = s.split(":", 1)[1].strip()
+                        if pth and pth != "/" and "*" not in pth:
+                            self._add_route(self.origin + pth)
+                            found += 1
+        except Exception:  # noqa: BLE001
+            pass
+        # Sitemap BFS (Scrapling used opportunistically for HTML-ish sitemaps; stdlib regex fallback)
+        queue: list[str] = []
+        for u in robots_sitemaps + [self.origin + "/sitemap.xml", self.origin + "/sitemap_index.xml"]:
+            if u not in queue:
+                queue.append(u)
+        seen_sm: set[str] = set()
+        files_done = 0
+        while queue and files_done < 5 and time.monotonic() < deadline and not self.timer.stopped():
+            sm_url = queue.pop(0)
+            if sm_url in seen_sm:
+                continue
+            seen_sm.add(sm_url)
+            files_done += 1
+            try:
+                code, _h, body = self._http_req(sm_url, timeout=10)
+            except Exception:  # noqa: BLE001
+                continue
+            if code != 200 or not body:
+                continue
+            text = body.decode("utf-8", "replace")
+            locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", text, re.I)
+            if not locs:
+                locs = re.findall(r"https?://[^\s\"'<>]+", text)
+            for u in locs[:4000]:
+                u = u.strip()
+                if not u:
+                    continue
+                if u.lower().split("?")[0].endswith((".xml", ".xml.gz")):
+                    if u not in seen_sm and len(queue) < 8:
+                        queue.append(u)
+                    continue
+                norm = hu.normalize_url(u, self.base_url)
+                if not norm or hu.is_noise_url(norm):
+                    continue
+                kind = self._hist_classify(norm)
+                if kind in ("javascript", "sourcemap"):
+                    self._add_chunk_url(norm)
+                elif kind == "data":
+                    with self._lock:
+                        self.data_urls.add(norm)
+                else:
+                    self._add_route(norm)
+                found += 1
+        self.record_status("stage0_sitemap", 0, time.monotonic() - t0, f"sitemaps={files_done} urls_found={found}")
+
     def _stage1_static_and_rsc(self, deadline: float) -> None:
         t0 = time.monotonic()
         code, _hdrs, body = self._http_req(self.base_url, timeout=8)
@@ -856,6 +1176,79 @@ with open(out_path, "w", encoding="utf-8") as fh:
         else:
             self.record_status("stage1_katana", 0 if rc1 == 0 and rc2 == 0 else max(rc1, rc2), time.monotonic() - t0, f"urls={found} (std={n_std} headless={n_head}) chunks={len(self.chunk_urls)}")
 
+    def _stage1_gospider(self, deadline: float) -> None:
+        """Independent secondary crawl (GoSpider, depth 1, capped). Merges into chunk/route pools."""
+        if not self.enabled("enable_gospider") or self.timer.stopped():
+            self.record_status("stage1_gospider", 0, 0.0, "disabled")
+            return
+        gs_bin = self._pd_binary("gospider")
+        if not gs_bin:
+            self.record_status("stage1_gospider", 0, 0.0, "gospider missing (optional)")
+            return
+        if time.monotonic() >= deadline - 10:
+            self.record_status("stage1_gospider", 0, 0.0, "skipped: no stage1 time left")
+            return
+        t0 = time.monotonic()
+        rc, out = hu.run_cmd(
+            [gs_bin, "-s", self.base_url, "-d", "1", "-q", "--no-follow-subdomains"],
+            self.logs_dir / "gospider.log",
+            timeout=self.timer.cap(self.settings.get("gospider_timeout", 45), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=True,
+            max_rss_mb=1500,
+        )
+        n = 0
+        for ln in (out or "").splitlines():
+            u = ln.strip().split()[-1] if ln.strip() else ""
+            if u.startswith("http"):
+                before_c = len(self.chunk_urls)
+                self._add_chunk_url(u)
+                self._add_route(u)
+                if len(self.chunk_urls) > before_c:
+                    n += 1
+        self.record_status("stage1_gospider", 0, time.monotonic() - t0, f"new_chunks={n} (rc={rc})")
+
+    def _stage1_scrapy(self, deadline: float) -> None:
+        """Scrapy depth-1 crawl (pip optional). Tiny inline spider; degrade-safe on any failure."""
+        if not self.enabled("enable_scrapy") or self.timer.stopped():
+            self.record_status("stage1_scrapy", 0, 0.0, "disabled")
+            return
+        if time.monotonic() >= deadline - 10:
+            self.record_status("stage1_scrapy", 0, 0.0, "skipped: no stage1 time left")
+            return
+        t0 = time.monotonic()
+        script = (
+            "import scrapy, sys\n"
+            "from scrapy.crawler import CrawlerProcess\n"
+            "class S(scrapy.Spider):\n"
+            "    name='h'\n"
+            "    custom_settings={'DEPTH_LIMIT':1,'CONCURRENT_REQUESTS':4,'LOG_LEVEL':'ERROR','TELNETCONSOLE_ENABLED':False}\n"
+            "    def __init__(self,*a,**kw):\n"
+            "        super().__init__(*a,**kw); self.start_urls=[sys.argv[1]]\n"
+            "    def parse(self,r):\n"
+            "        for h in r.css('a::attr(href),script::attr(src),link::attr(href)').getall():\n"
+            "            print(r.urljoin(h), flush=True)\n"
+            "p=CrawlerProcess(); p.crawl(S); p.start()\n"
+        )
+        rc, out = hu.run_cmd(
+            [sys.executable, "-c", script, self.base_url],
+            self.logs_dir / "scrapy.log",
+            timeout=self.timer.cap(self.settings.get("scrapy_timeout", 45), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=True,
+            max_rss_mb=1500,
+        )
+        n = 0
+        for ln in (out or "").splitlines():
+            u = ln.strip()
+            if u.startswith("http"):
+                before_c = len(self.chunk_urls)
+                self._add_chunk_url(u)
+                self._add_route(u)
+                if len(self.chunk_urls) > before_c:
+                    n += 1
+        self.record_status("stage1_scrapy", 0, time.monotonic() - t0, f"new_chunks={n} (rc={rc})")
+
     def _stage1_subdomains(self, deadline: float) -> None:
         if not self.enabled("enable_subdomains") or self.timer.stopped():
             return
@@ -1010,6 +1403,48 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 self.record_status("stage1_alterx", 0, time.monotonic() - at0, "degraded: alterx error (optional)")
         elif self.enabled("enable_alterx"):
             self.record_status("stage1_alterx", 0, 0.0, "alterx missing (optional)")
+
+        # assetfinder + amass passive extras (optional binaries; results join the same dnsx pool below)
+        if self.enabled("enable_assetfinder") and time_left() > 6 and not self.timer.stopped():
+            af_bin = self._pd_binary("assetfinder")
+            if af_bin:
+                try:
+                    _rc, out = hu.run_cmd(
+                        [af_bin, "--subs-only", apex],
+                        self.logs_dir / "assetfinder.log",
+                        timeout=self.timer.cap(25, deadline),
+                        stop_event=self.timer.stop_event,
+                        read_stdout=True,
+                        max_rss_mb=1200,
+                    )
+                    before_af = len(subs)
+                    for ln in (out or "").splitlines():
+                        add_sub(ln.strip())
+                    self.record_status("stage1_assetfinder", 0, 0.0, f"new={max(0, len(subs) - before_af)}")
+                except Exception:  # noqa: BLE001
+                    self.record_status("stage1_assetfinder", 0, 0.0, "degraded: assetfinder error (optional)")
+            else:
+                self.record_status("stage1_assetfinder", 0, 0.0, "assetfinder missing (optional)")
+        if self.enabled("enable_amass") and time_left() > 8 and not self.timer.stopped():
+            am_bin = self._pd_binary("amass")
+            if am_bin:
+                try:
+                    _rc, out = hu.run_cmd(
+                        [am_bin, "enum", "-passive", "-d", apex, "-silent"],
+                        self.logs_dir / "amass.log",
+                        timeout=self.timer.cap(40, deadline),
+                        stop_event=self.timer.stop_event,
+                        read_stdout=True,
+                        max_rss_mb=1500,
+                    )
+                    before_am = len(subs)
+                    for ln in (out or "").splitlines():
+                        add_sub(ln.strip().split()[-1] if ln.strip() else "")
+                    self.record_status("stage1_amass", 0, 0.0, f"new={max(0, len(subs) - before_am)} (rc={_rc})")
+                except Exception:  # noqa: BLE001
+                    self.record_status("stage1_amass", 0, 0.0, "degraded: amass error (optional)")
+            else:
+                self.record_status("stage1_amass", 0, 0.0, "amass missing (optional)")
 
         (self.target_dir / "subdomains_all.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
         (self.target_dir / "subfinder.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
@@ -1536,6 +1971,113 @@ with open(out_path, "w", encoding="utf-8") as fh:
         self.record_status("stage2_osv", 0, time.monotonic() - t0, f"findings={len(findings)} lockfiles={len(lockfiles[:3])}")
         return len(findings)
 
+    def _stage2_jsluice(self, deadline: float) -> int:
+        """Structured JS extraction (jsluice urls) over downloaded chunks; merges into findings + pools."""
+        if not self.enabled("enable_jsluice"):
+            self.record_status("stage2_jsluice", 0, 0.0, "disabled")
+            return 0
+        jl_bin = self._pd_binary("jsluice")
+        if not jl_bin:
+            self.record_status("stage2_jsluice", 0, 0.0, "jsluice missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        hits: list[dict[str, Any]] = []
+        rc = 0
+        out = ""
+        for cmd in ([jl_bin, "urls", str(self.chunks_dir)], [jl_bin, "-d", str(self.chunks_dir)]):
+            rc, out = hu.run_cmd(cmd, self.logs_dir / "jsluice.log",
+                                 timeout=self.timer.cap(self.settings.get("jsluice_timeout", 60), deadline),
+                                 stop_event=self.timer.stop_event, read_stdout=True, max_rss_mb=1500)
+            if out and out.strip():
+                break
+        seen_u: set[str] = set()
+        for ln in (out or "").splitlines():
+            s = ln.strip()
+            if not s:
+                continue
+            url = ""
+            if s.startswith("{"):
+                try:
+                    obj = json.loads(s)
+                    url = str(obj.get("url") or obj.get("path") or "")
+                except Exception:  # noqa: BLE001
+                    url = ""
+            if not url:
+                m = re.search(r"https?://[^\s\"']+", s)
+                url = m.group(0) if m else (s if s.startswith("/") else "")
+            if not url or url in seen_u:
+                continue
+            seen_u.add(url)
+            hits.append({"url": url[:250]})
+            norm = hu.normalize_url(url, self.base_url)
+            if norm and not hu.is_noise_url(norm) and hu.is_first_party(norm, self.exact_host, self.scope_apex):
+                if self._hist_classify(norm) in ("javascript", "sourcemap"):
+                    self._add_chunk_url(norm)
+                else:
+                    with self._lock:
+                        self.data_urls.add(norm)
+            if len(hits) >= 300:
+                break
+        self.jsuice_findings = hits
+        self.record_status("stage2_jsluice", 0, time.monotonic() - t0, f"hits={len(hits)} (rc={rc})")
+        return len(hits)
+
+    def _stage2_linkfinder(self, deadline: float) -> int:
+        """Regex endpoint extraction (LinkFinder) on the largest chunks; URLs join data pool for stage3 verify."""
+        if not self.enabled("enable_linkfinder"):
+            self.record_status("stage2_linkfinder", 0, 0.0, "disabled")
+            return 0
+        lf_path: Path | None = None
+        for cand in (Path.home() / "tools" / "bin" / "linkfinder.py",):
+            if cand.is_file():
+                lf_path = cand
+                break
+        if lf_path is None:
+            w = self._pd_binary("linkfinder")
+            if w and str(w).endswith(".py"):
+                lf_path = Path(w)
+        if lf_path is None:
+            self.record_status("stage2_linkfinder", 0, 0.0, "linkfinder missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        try:
+            files = sorted(self.chunks_dir.glob("*.js"), key=lambda p: p.stat().st_size if p.is_file() else 0, reverse=True)[:15]
+        except OSError:
+            files = []
+        found: list[str] = []
+        seen_u: set[str] = set()
+        for f in files:
+            if time.monotonic() >= deadline or self.timer.stopped():
+                break
+            _rc, out = hu.run_cmd(
+                [sys.executable, str(lf_path), "-i", str(f), "-o", "cli"],
+                self.logs_dir / "linkfinder.log",
+                timeout=self.timer.cap(20, deadline),
+                stop_event=self.timer.stop_event,
+                read_stdout=True,
+                max_rss_mb=1200,
+            )
+            for m in re.findall(r"https?://[^\s\"'<>)\]]+|/[A-Za-z0-9_\-./~%]+", out or ""):
+                u = m.strip()
+                if not u or u in seen_u:
+                    continue
+                seen_u.add(u)
+                found.append(u)
+                norm = hu.normalize_url(u, self.base_url)
+                if norm and not hu.is_noise_url(norm) and hu.is_first_party(norm, self.exact_host, self.scope_apex):
+                    if self._hist_classify(norm) in ("javascript", "sourcemap"):
+                        self._add_chunk_url(norm)
+                    else:
+                        with self._lock:
+                            self.data_urls.add(norm)
+                if len(found) >= 300:
+                    break
+            if len(found) >= 300:
+                break
+        self.linkfinder_urls = found[:300]
+        self.record_status("stage2_linkfinder", 0, time.monotonic() - t0, f"urls={len(found)} files={len(files)}")
+        return len(found)
+
     def _stage3_nuclei(self, deadline: float) -> None:
         """Custom HTTP-only templates (openapi/json-config) over live origins. No fuzz/headless/JS-protocol."""
         if not self.enabled("enable_nuclei"):
@@ -1752,6 +2294,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
         self._stage2_retire(deadline)
         self._stage2_schemafinder(deadline)
         self._stage2_osv(deadline)
+        self._stage2_jsluice(deadline)
+        self._stage2_linkfinder(deadline)
 
         self.record_status("stage2_chunks", 0, time.monotonic() - t0, f"downloaded={len(seen_hashes)} public_maps={len(public_maps)}")
         return ast_data, public_maps
@@ -2396,6 +2940,52 @@ with open(out_path, "w", encoding="utf-8") as fh:
             tier1_feeds, flag_replays, auth_gated_routes, ast_data, top_chunks
         )
 
+        # all_urls inventory: every discovered URL with provenance (deduped by url+source)
+        inv: dict[tuple[str, str], dict[str, Any]] = {}
+
+        def inv_add(u: str, src: str) -> None:
+            u = (u or "").strip()
+            if not u or not u.startswith("http"):
+                return
+            key = (u, src)
+            if key not in inv:
+                inv[key] = {"url": u, "source": src, "type": self._hist_classify(u),
+                            "historical": src in ("wayback", "commoncrawl", "commoncrawl_warc", "waymore", "urlfinder", "waybackurls", "urlscan", "otx")}
+
+        for u, srcs in self.historical_seeds.items():
+            for s_ in srcs:
+                inv_add(u, s_)
+        for u in self.katana_urls:
+            inv_add(u, "katana")
+        for r in self.manifest:
+            inv_add(str(r.get("url") or ""), str(r.get("parent") or "chunk"))
+        for r in self.httpx_live:
+            inv_add(str(r.get("url") or ""), "httpx")
+        for r in self.ferox_findings:
+            inv_add(str(r.get("url") or ""), "ferox")
+        for r in self.jsuice_findings:
+            inv_add(str(r.get("url") or ""), "jsluice")
+        for u in self.linkfinder_urls:
+            inv_add(u if u.startswith("http") else (self.origin + u if u.startswith("/") else u), "linkfinder")
+        inv_rows = sorted(inv.values(), key=lambda x: (x["url"], x["source"]))[:60000]
+        try:
+            with open(self.target_dir / "all_urls.jsonl", "w", encoding="utf-8") as fh:
+                for row in inv_rows:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            uniq_urls = sorted({r["url"] for r in inv_rows})
+            (self.target_dir / "all_urls.txt").write_text("\n".join(uniq_urls) + ("\n" if uniq_urls else ""), encoding="utf-8")
+            checkpoint = {
+                "host": self.exact_host, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "historical_sources": self.historical_source_counts,
+                "counts": {"all_urls_rows": len(inv_rows), "unique_urls": len(uniq_urls),
+                           "historical_seeds": len(self.historical_seeds), "chunks": len(self.manifest),
+                           "katana": len(self.katana_urls), "httpx_live": len(self.httpx_live),
+                           "ferox": len(self.ferox_findings)},
+            }
+            (self.target_dir / "checkpoint.json").write_text(json.dumps(checkpoint, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+
         tier1 = {
             "live_unauthenticated_json_and_manifests": tier1_feeds[:150],
             "feature_flag_sdk_replays": flag_replays[:50],
@@ -2424,6 +3014,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "osv_findings": self.osv_findings[:50],
             "nuclei_findings": self.nuclei_findings[:100],
             "httpx_live": self.httpx_live[:100],
+            "historical_seeds": len(self.historical_seeds),
+            "historical_sources": self.historical_source_counts,
+            "all_urls_rows": len(inv_rows),
+            "jsluice_findings": self.jsuice_findings[:100],
+            "linkfinder_urls": self.linkfinder_urls[:100],
             "ferox_findings": self.ferox_findings[:100],
             "brute_subs_new": self.brute_subs_count,
             "alterx_subs_new": self.alterx_subs_count,
@@ -2457,6 +3052,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 "osv_findings": len(self.osv_findings),
                 "nuclei_findings": len(self.nuclei_findings),
                 "httpx_live": len(self.httpx_live),
+                "historical_seeds": len(self.historical_seeds),
+                "all_urls_rows": len(inv_rows),
                 "manifest_entries": len(self.manifest),
                 "ferox_findings": len(self.ferox_findings),
                 "brute_subs_new": self.brute_subs_count,
@@ -2579,6 +3176,14 @@ with open(out_path, "w", encoding="utf-8") as fh:
             deep_lines.append(f"- httpx live-200 verified: `{len(self.httpx_live)}` URLs (`httpx.jsonl`)")
         if self.ferox_findings:
             deep_lines.append(f"- Feroxbuster unlinked-path hits (200): `{len(self.ferox_findings)}` (`ferox_words.txt` mined+curated)")
+        if self.historical_seeds:
+            deep_lines.append(f"- Historical seeds (Wayback/CommonCrawl/waymore/urlfinder/sitemap): `{len(self.historical_seeds)}` URLs ({self.historical_source_counts}) — live-verified downstream before any claim")
+        if inv_rows:
+            deep_lines.append(f"- URL inventory: `{len(inv_rows)}` provenance rows (`all_urls.jsonl` + `all_urls.txt`, deduped)")
+        if self.jsuice_findings:
+            deep_lines.append(f"- jsluice structured JS hits: `{len(self.jsuice_findings)}`")
+        if self.linkfinder_urls:
+            deep_lines.append(f"- Linkfinder endpoint hits: `{len(self.linkfinder_urls)}`")
         if self.brute_subs_count or self.alterx_subs_count:
             deep_lines.append(f"- Subdomain brute/alterx new: brute=`{self.brute_subs_count}` alterx=`{self.alterx_subs_count}` (dnsx-resolved pool in `subdomains_all.txt`)")
         if self.manifest:
@@ -2635,6 +3240,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "graphql_ops_files": len(self.graphql_ops),
             "osv_findings": len(self.osv_findings),
             "ferox_findings": len(self.ferox_findings),
+            "historical_seeds": len(self.historical_seeds),
+            "all_urls_rows": len(inv_rows),
+            "jsluice_findings": len(self.jsuice_findings),
+            "linkfinder_urls": len(self.linkfinder_urls),
             "brute_subs_new": self.brute_subs_count,
             "alterx_subs_new": self.alterx_subs_count,
             "nuclei": len(self.nuclei_findings),
@@ -2672,6 +3281,16 @@ with open(out_path, "w", encoding="utf-8") as fh:
         host_swap_hits: list[dict[str, Any]] = []
 
         try:
+            # STAGE 0: Historical + passive seed discovery (dynamic budgets via dispatch inputs)
+            if not self.timer.stopped():
+                s0_t0 = time.monotonic()
+                s0_dl = self.timer.wave_deadline(self.settings.get("stage0_budget_seconds", 150))
+                hu.log(f"STAGE 0 (Historical seeds + sitemaps) starting for {self.base_url}")
+                self._stage0_historical(s0_dl)
+                if time.monotonic() < s0_dl and not self.timer.stopped():
+                    self._stage0_sitemap_robots(s0_dl)
+                stage_timings["Stage 0 (Historical Seeds)"] = time.monotonic() - s0_t0
+
             # STAGE 1
             if not self.timer.stopped():
                 s1_t0 = time.monotonic()
@@ -2699,6 +3318,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     self._stage1_camoufox(s1_dl)
                 if time.monotonic() < s1_dl and not self.timer.stopped():
                     self._stage1_katana(s1_dl)
+                if time.monotonic() < s1_dl and not self.timer.stopped():
+                    self._stage1_gospider(s1_dl)
+                if time.monotonic() < s1_dl and not self.timer.stopped():
+                    self._stage1_scrapy(s1_dl)
                 stage_timings["Stage 1 (CDP + RSC)"] = time.monotonic() - s1_t0
                 self._write_outputs(self.timer.elapsed(), stage_timings, ast_data, public_maps, flag_replays, live_json_hits, auth_gated_routes, host_swap_hits)
 
