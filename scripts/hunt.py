@@ -443,9 +443,9 @@ class HuntV2Runner:
         # Wayback CDX (direct)
         if time_left() > 8 and not self.timer.stopped():
             try:
-                cdx_url = f"https://web.archive.org/cdx/search/cdx?url={apex}/*&output=json&fl=original&collapse=urlkey&filter=statuscode%3A200&limit=8000"
+                cdx_url = f"https://web.archive.org/cdx/search/cdx?url={apex}/*&output=json&fl=original&collapse=urlkey&filter=statuscode%3A200&limit=5000"
                 req = urllib.request.Request(cdx_url, headers={"User-Agent": self.user_agent, "Accept": "application/json"})
-                with urllib.request.urlopen(req, timeout=max(4, min(30, int(time_left())))) as resp:
+                with urllib.request.urlopen(req, timeout=max(4, min(45, int(time_left())))) as resp:
                     rows = json.loads(resp.read(16 * 1024 * 1024).decode("utf-8", "replace"))
                 urls = [str(r[0]) for r in (rows[1:] if isinstance(rows, list) and rows else []) if isinstance(r, (list, tuple)) and r]
                 counts["wayback"] = self._hist_ingest_many(urls, "wayback")
@@ -491,16 +491,79 @@ class HuntV2Runner:
             if cc_total:
                 self.historical_source_counts["commoncrawl"] = self.historical_source_counts.get("commoncrawl", 0) + cc_total
 
+        # Bounded Common Crawl WARC recovery: resurrect a few historical JS bodies
+        recovered = 0
+        max_files = max(0, int(self.settings.get("warc_max_files", 15)))
+        max_bytes = max(65536, int(self.settings.get("warc_max_bytes", 2097152)))
+        if warc_records and max_files and time_left() > 10 and not self.timer.stopped():
+            import gzip as _gzip
+            try:
+                self.chunks_dir.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                pass
+            for fname, off, length, u in warc_records[:max_files]:
+                if time_left() <= 6 or self.timer.stopped():
+                    break
+                try:
+                    req = urllib.request.Request(f"https://data.commoncrawl.org/{fname}",
+                                                 headers={"User-Agent": self.user_agent, "Range": f"bytes={off}-{off + length - 1}"})
+                    with urllib.request.urlopen(req, timeout=max(4, min(20, int(time_left())))) as resp:
+                        blob = resp.read(length + 65536)
+                    try:
+                        body = _gzip.decompress(blob)
+                    except Exception:  # noqa: BLE001
+                        body = blob
+                    body = body[:max_bytes]
+                    if len(body) < 20:
+                        continue
+                    digest = hu.sha256_bytes(body)
+                    dst = self.chunks_dir / f"cc_{digest[:10]}_{hu.safe_filename(Path(urlparse(u).path).name or 'warc.js')}"
+                    try:
+                        dst.write_bytes(body)
+                    except OSError:
+                        continue
+                    with self._lock:
+                        self.manifest.append({
+                            "url": u, "parent": "commoncrawl-warc", "hop": 0, "status": 200,
+                            "content_type": "text/javascript", "bytes": len(body),
+                            "sha256": digest, "file": f"chunks_unique/{dst.name}",
+                        })
+                    recovered += 1
+                    try:
+                        nc, nd = self._follow_urls_from_texts([body.decode("utf-8", "replace")])
+                        for x in nc:
+                            self._add_chunk_url(x)
+                        self.data_urls.update(nd)
+                    except Exception:  # noqa: BLE001
+                        pass
+                except Exception:  # noqa: BLE001
+                    continue
+            if recovered:
+                self.historical_source_counts["commoncrawl_warc"] = recovered
+
+
         # waymore (pip aggregator; replaces gau whose release has known output-corruption races)
+        # waymore writes results to files in cwd (stdout is mostly logs) — run in target_dir and harvest new files.
         if time_left() > 10 and not self.timer.stopped():
             wm_bin = self._pd_binary("waymore")
             n_wm = 0
             if wm_bin:
                 try:
-                    _rc, out = hu.run_cmd([wm_bin, "-i", apex], self.logs_dir / "waymore.log",
+                    before_files = {p for p in self.target_dir.rglob("*") if p.is_file()}
+                    _rc, out = hu.run_cmd([wm_bin, "-i", apex], self.logs_dir / "waymore.log", cwd=self.target_dir,
                                           timeout=self.timer.cap(60, deadline), stop_event=self.timer.stop_event,
                                           read_stdout=True, max_rss_mb=1200)
                     urls = [ln.strip() for ln in (out or "").splitlines() if ln.strip().startswith("http")]
+                    after_files = {p for p in self.target_dir.rglob("*") if p.is_file()}
+                    for nf in (after_files - before_files):
+                        try:
+                            for ln in nf.read_text(encoding="utf-8", errors="replace").splitlines():
+                                s = ln.strip()
+                                if s.startswith("http"):
+                                    urls.append(s)
+                            nf.unlink()
+                        except OSError:
+                            pass
                     n_wm = self._hist_ingest_many(urls, "waymore")
                 except Exception:  # noqa: BLE001
                     n_wm = 0
@@ -572,56 +635,6 @@ class HuntV2Runner:
                 except Exception:  # noqa: BLE001
                     n_otx = 0
             counts["otx"] = n_otx
-
-        # Bounded Common Crawl WARC recovery: resurrect a few historical JS bodies
-        recovered = 0
-        max_files = max(0, int(self.settings.get("warc_max_files", 15)))
-        max_bytes = max(65536, int(self.settings.get("warc_max_bytes", 2097152)))
-        if warc_records and max_files and time_left() > 10 and not self.timer.stopped():
-            import gzip as _gzip
-            try:
-                self.chunks_dir.mkdir(parents=True, exist_ok=True)
-            except OSError:
-                pass
-            for fname, off, length, u in warc_records[:max_files]:
-                if time_left() <= 6 or self.timer.stopped():
-                    break
-                try:
-                    req = urllib.request.Request(f"https://data.commoncrawl.org/{fname}",
-                                                 headers={"User-Agent": self.user_agent, "Range": f"bytes={off}-{off + length - 1}"})
-                    with urllib.request.urlopen(req, timeout=max(4, min(20, int(time_left())))) as resp:
-                        blob = resp.read(length + 65536)
-                    try:
-                        body = _gzip.decompress(blob)
-                    except Exception:  # noqa: BLE001
-                        body = blob
-                    body = body[:max_bytes]
-                    if len(body) < 20:
-                        continue
-                    digest = hu.sha256_bytes(body)
-                    dst = self.chunks_dir / f"cc_{digest[:10]}_{hu.safe_filename(Path(urlparse(u).path).name or 'warc.js')}"
-                    try:
-                        dst.write_bytes(body)
-                    except OSError:
-                        continue
-                    with self._lock:
-                        self.manifest.append({
-                            "url": u, "parent": "commoncrawl-warc", "hop": 0, "status": 200,
-                            "content_type": "text/javascript", "bytes": len(body),
-                            "sha256": digest, "file": f"chunks_unique/{dst.name}",
-                        })
-                    recovered += 1
-                    try:
-                        nc, nd = self._follow_urls_from_texts([body.decode("utf-8", "replace")])
-                        for x in nc:
-                            self._add_chunk_url(x)
-                        self.data_urls.update(nd)
-                    except Exception:  # noqa: BLE001
-                        pass
-                except Exception:  # noqa: BLE001
-                    continue
-            if recovered:
-                self.historical_source_counts["commoncrawl_warc"] = recovered
 
         detail = " ".join(f"{k}={v}" for k, v in counts.items()) + f" warc_recovered={recovered} total_seeds={len(self.historical_seeds)}"
         self.record_status("stage0_historical", 0, time.monotonic() - t0, detail)
@@ -1190,7 +1203,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
             return
         t0 = time.monotonic()
         rc, out = hu.run_cmd(
-            [gs_bin, "-s", self.base_url, "-d", "1", "-q", "--no-follow-subdomains"],
+            [gs_bin, "-s", self.base_url, "-d", "1"],
             self.logs_dir / "gospider.log",
             timeout=self.timer.cap(self.settings.get("gospider_timeout", 45), deadline),
             stop_event=self.timer.stop_event,
@@ -1984,7 +1997,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
         hits: list[dict[str, Any]] = []
         rc = 0
         out = ""
-        for cmd in ([jl_bin, "urls", str(self.chunks_dir)], [jl_bin, "-d", str(self.chunks_dir)]):
+        for cmd in ([jl_bin, "urls", "-d", str(self.chunks_dir)], [jl_bin, "urls", str(self.chunks_dir)], [jl_bin, "-d", str(self.chunks_dir)]):
             rc, out = hu.run_cmd(cmd, self.logs_dir / "jsluice.log",
                                  timeout=self.timer.cap(self.settings.get("jsluice_timeout", 60), deadline),
                                  stop_event=self.timer.stop_event, read_stdout=True, max_rss_mb=1500)
