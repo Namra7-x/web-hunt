@@ -1,9 +1,11 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://higgsfield.ai/
-https://chatgpt.com/
-https://claude.ai/
-https://openai.com/
-https://antigravity.google/
-https://www.perplexity.ai/
-https://devin.ai/
-https://www.anthropic.com/
+https://gemini.google.com
+https://aistudio.google.com
+https://deepmind.google
+https://deepmind.google/models
+https://antigravity.google
+https://labs.google
+https://labs.google/fx/tools/flow
+https://labs.google/fx/tools/music
+https://ai.google/products
+https://ai.google/build
