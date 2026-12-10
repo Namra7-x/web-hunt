@@ -1,6 +1,0 @@
-$ dnsx -l results/platform.anthropic.com/brute_probe.txt -silent -a -json -o results/platform.anthropic.com/brute_probe.jsonl
-exit=0
-$ dnsx -l results/platform.anthropic.com/brute_candidates.txt -silent -a -json -o results/platform.anthropic.com/brute_resolved.jsonl -auto-wildcard
-exit=0
-$ dnsx -l results/platform.anthropic.com/subdomains_all.txt -silent -a -json -o results/platform.anthropic.com/dnsx.jsonl
-exit=0

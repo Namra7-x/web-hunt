@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/katana -u https://code.claude.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/code.claude.com/katana_std_urls.txt
-TIMEOUT after 60s
-$ /home/runner/tools/bin/katana -u https://code.claude.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/code.claude.com/katana_urls.txt -max-scroll-steps 3
-TIMEOUT after 90s

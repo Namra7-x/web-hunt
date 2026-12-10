@@ -1,2 +1,0 @@
-$ subfinder -d status.aistudio.google.com -silent -max-time 1 -timeout 5 -o results/status.aistudio.google.com/subfinder_raw.txt
-exit=0

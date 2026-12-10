@@ -1,5 +1,0 @@
-$ /home/runner/tools/bin/gitleaks dir results/platform.openai.com/chunks_unique --report-format json --report-path results/platform.openai.com/gitleaks.json --redact=100 --exit-code 0 --no-banner
-exit=0
-[90m1:58PM[0m [32mINF[0m [1mscanned ~8441745 bytes (8.44 MB) in 407ms[0m
-[90m1:58PM[0m [33mWRN[0m [1mleaks found: 2[0m
-

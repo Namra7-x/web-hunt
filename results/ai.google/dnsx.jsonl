@@ -1,2 +1,0 @@
-{"host":"ai.google","ttl":96,"resolver":["1.0.0.1:53"],"a":["142.251.35.81"],"all":["ai.google.\t96\tIN\tA\t142.251.35.81"],"status_code":"NOERROR","timestamp":"2026-12-10T09:37:40.605077874Z","query-time":"10ms"}
-{"host":"www.ai.google","ttl":300,"resolver":["8.8.8.8:53"],"a":["142.251.41.17"],"all":["www.ai.google.\t300\tIN\tA\t142.251.41.17"],"status_code":"NOERROR","timestamp":"2026-12-10T09:37:40.614959857Z","query-time":"20ms"}

@@ -1,1 +1,0 @@
-{"@context":"https://schema.org","@type":"WebSite","inLanguage":"en","name":"Claude Help Center","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":{"@type":"EntryPoint","urlTemplate":"https://support.claude.com/en/search?q={search_term_string}"}},"url":"https://support.claude.com/en/"}

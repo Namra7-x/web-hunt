@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/katana -u https://deepmind.google/models -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/deepmind.google/katana_std_urls.txt
-exit=0
-$ /home/runner/tools/bin/katana -u https://deepmind.google/models -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/deepmind.google/katana_urls.txt -max-scroll-steps 3
-TIMEOUT after 90s

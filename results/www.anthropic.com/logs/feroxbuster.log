@@ -1,6 +1,0 @@
-$ /home/runner/tools/bin/feroxbuster -u https://www.anthropic.com -w results/www.anthropic.com/ferox_words.txt --depth 2 --threads 50 --time-limit 110 --json -q
-exit=2
-error: invalid value '110' for '--time-limit <TIME_SPEC>': Expected a non-negative, whole number followed by s, m, h, or d (case insensitive); received 110
-
-For more information, try '--help'.
-

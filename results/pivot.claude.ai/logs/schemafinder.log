@@ -1,2 +1,0 @@
-$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/pivot.claude.ai/chunks_unique/*.js -o results/pivot.claude.ai/graphql_ops.json
-exit=0

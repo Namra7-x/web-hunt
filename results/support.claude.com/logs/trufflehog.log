@@ -1,5 +1,0 @@
-$ trufflehog filesystem results/support.claude.com/chunks_unique --no-update --json
-exit=0
-{"level":"info-0","ts":"2026-12-10T14:39:13Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - filesystem","source_type":"SOURCE_TYPE_FILESYSTEM","source_id":1,"job_id":1,"source_manager_worker_id":"L5Y9C","with_units":true}
-{"level":"info-0","ts":"2026-12-10T14:39:13Z","logger":"trufflehog","msg":"finished scanning","chunks":34,"bytes":382925,"verified_secrets":0,"unverified_secrets":0,"scan_duration":"19.336556ms","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":0,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":0}}
-

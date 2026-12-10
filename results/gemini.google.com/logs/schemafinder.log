@@ -1,2 +1,0 @@
-$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/gemini.google.com/chunks_unique/*.js -o results/gemini.google.com/graphql_ops.json
-exit=0

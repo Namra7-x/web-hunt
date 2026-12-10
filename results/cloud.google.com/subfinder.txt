@@ -1,8 +1,0 @@
-status.cloud.google.com
-dev.cloud.google.com
-console.cloud.google.com
-support.cloud.google.com
-docs.cloud.google.com
-partners.cloud.google.com
-www.cloud.google.com
-accounts.cloud.google.com

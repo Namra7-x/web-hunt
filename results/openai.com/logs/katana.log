@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/katana -u https://openai.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/openai.com/katana_std_urls.txt
-TIMEOUT after 60s
-$ /home/runner/tools/bin/katana -u https://openai.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/openai.com/katana_urls.txt
-exit=0

@@ -1,2 +1,0 @@
-$ subfinder -d anthropic.com -silent -max-time 1 -timeout 5 -o results/www.anthropic.com/subfinder_raw.txt
-exit=0

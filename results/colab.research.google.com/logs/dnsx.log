@@ -1,4 +1,0 @@
-$ dnsx -l results/colab.research.google.com/brute_probe.txt -silent -a -json -o results/colab.research.google.com/brute_probe.jsonl
-exit=0
-$ dnsx -l results/colab.research.google.com/brute_candidates.txt -silent -a -json -o results/colab.research.google.com/brute_resolved.jsonl -auto-wildcard
-exit=0

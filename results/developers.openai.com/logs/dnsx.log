@@ -1,8 +1,0 @@
-$ dnsx -l results/developers.openai.com/brute_probe.txt -silent -a -json -o results/developers.openai.com/brute_probe.jsonl
-exit=0
-$ dnsx -l results/developers.openai.com/brute_candidates.txt -silent -a -json -o results/developers.openai.com/brute_resolved.jsonl -auto-wildcard
-exit=0
-$ dnsx -l results/developers.openai.com/subdomains_all.txt -silent -a -json -o results/developers.openai.com/dnsx.jsonl
-exit=0
-[WRN] 2 domains failed to resolve (consider increasing -retry or reducing -threads)
-

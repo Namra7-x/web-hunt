@@ -1,9 +1,0 @@
-www.labs.google
-pop.labs.google
-smtp.labs.google
-status.labs.google
-analytics.labs.google
-ns4.labs.google
-owa.labs.google
-private.labs.google
-remote.labs.google

@@ -1,2 +1,0 @@
-$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/code.claude.com/chunks_unique/*.js -o results/code.claude.com/graphql_ops.json
-exit=0

@@ -1,7 +1,0 @@
-assets.claude.ai
-console.claude.ai
-downloads.claude.ai
-preview.claude.ai
-status.claude.ai
-staging.claude.ai
-www.claude.ai

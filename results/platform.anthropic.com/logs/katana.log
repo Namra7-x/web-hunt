@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/katana -u https://platform.anthropic.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/platform.anthropic.com/katana_std_urls.txt
-exit=0
-$ /home/runner/tools/bin/katana -u https://platform.anthropic.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/platform.anthropic.com/katana_urls.txt -max-scroll-steps 3
-exit=0

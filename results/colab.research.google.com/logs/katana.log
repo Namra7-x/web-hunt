@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/katana -u https://colab.research.google.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/colab.research.google.com/katana_std_urls.txt
-KILLED: process group RSS 1528MB > 1500MB cap
-$ /home/runner/tools/bin/katana -u https://colab.research.google.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/colab.research.google.com/katana_urls.txt -max-scroll-steps 3
-TIMEOUT after 90s

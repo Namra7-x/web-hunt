@@ -1,6 +1,0 @@
-$ dnsx -l results/openai.com/brute_probe.txt -silent -a -json -o results/openai.com/brute_probe.jsonl
-exit=0
-$ dnsx -l results/openai.com/brute_candidates.txt -silent -a -json -o results/openai.com/brute_resolved.jsonl
-exit=0
-$ dnsx -l results/openai.com/subdomains_all.txt -silent -a -json -o results/openai.com/dnsx.jsonl
-exit=0

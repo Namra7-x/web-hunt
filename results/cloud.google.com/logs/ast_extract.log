@@ -1,4 +1,0 @@
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/cloud.google.com/chunks_unique results/cloud.google.com/ast_findings.json --max-bytes 4194304
-exit=2
-acorn package not found
-

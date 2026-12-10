@@ -1,2 +1,0 @@
-$ /home/runner/tools/node/node_modules/.bin/schemafinder -i results/chatgpt.com/chunks_unique/*.js -o results/chatgpt.com/graphql_ops.json
-exit=0

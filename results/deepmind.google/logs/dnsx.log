@@ -1,6 +1,0 @@
-$ dnsx -l results/deepmind.google/brute_probe.txt -silent -a -json -o results/deepmind.google/brute_probe.jsonl
-exit=0
-$ dnsx -l results/deepmind.google/brute_candidates.txt -silent -a -json -o results/deepmind.google/brute_resolved.jsonl -auto-wildcard
-exit=0
-$ dnsx -l results/deepmind.google/subdomains_all.txt -silent -a -json -o results/deepmind.google/dnsx.jsonl
-exit=0

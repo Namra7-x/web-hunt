@@ -1,8 +1,0 @@
-access.workspace.google.com
-agents.workspace.google.com
-flows.workspace.google.com
-knowledge.workspace.google.com
-lti.workspace.google.com
-studio.workspace.google.com
-workflows.workspace.google.com
-console.workspace.google.com

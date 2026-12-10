@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/alterx -l results/console.anthropic.com/alterx_in.txt -silent -o results/console.anthropic.com/alterx_out.txt
-exit=1
-[[1;31mFTL[0m] alterx: no input found
-

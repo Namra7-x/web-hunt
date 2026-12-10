@@ -1,4 +1,0 @@
-$ /home/runner/tools/bin/alterx -l results/code.claude.com/alterx_in.txt -silent -o results/code.claude.com/alterx_out.txt
-exit=1
-[[1;31mFTL[0m] alterx: no input found
-
