@@ -1,0 +1,126 @@
+{
+  "target": "https://www.perplexity.ai/",
+  "host": "www.perplexity.ai",
+  "scope_apex": "perplexity.ai",
+  "duration_seconds": 117.7,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 45.66609593300001,
+    "Stage 2 (Chunks + AST)": 59.37630063999998,
+    "Stage 3 (Active Prober)": 11.285042362000013,
+    "Stage 4 (Rank & Save)": 1.843000006829243e-06
+  },
+  "stats": {
+    "collected": 222,
+    "live200": 75,
+    "liveother": 102,
+    "subdomains": 19,
+    "js_endpoints": 297,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 75,
+    "peer_arrays": 15,
+    "api_calls": 120,
+    "top_chunks": 20,
+    "katana_urls": 17,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 20,
+    "trufflehog_findings": 12,
+    "ferox_findings": 0,
+    "brute_subs_new": 19,
+    "alterx_subs_new": 0,
+    "nuclei": 0,
+    "duration_seconds": 117.7
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "chunks=0 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 12.5,
+      "detail": "scripts=185 xhr_json=27"
+    },
+    {
+      "tool": "stage1_bruteforce",
+      "exit_code": 0,
+      "duration_s": 4.8,
+      "detail": "new=19"
+    },
+    {
+      "tool": "stage1_alterx",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "candidates=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 21.5,
+      "detail": "degraded(rc=124 subfinder timeout): 19 found -> 19 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 14.5,
+      "detail": "mode=camoufox scripts=187 xhr_json=47"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 0,
+      "duration_s": 9.7,
+      "detail": "urls=17 (std=14 headless=3) chunks=187"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "parsed=176 routes=139 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "parsed=1202 routes=297 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 28.3,
+      "detail": "outputs=20"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 2.0,
+      "detail": "parsed=1207 routes=297 sdks=0 maps=0"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 2.4,
+      "detail": "findings=12"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 59.4,
+      "detail": "downloaded=1435 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 0,
+      "duration_s": 3.6,
+      "detail": "candidates=289 live200=27"
+    },
+    {
+      "tool": "stage3_feroxbuster",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "degraded(rc=124/2): targets=3 found200=0"
+    }
+  ]
+}

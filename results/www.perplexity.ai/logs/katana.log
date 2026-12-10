@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/katana -u https://www.perplexity.ai/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.perplexity.ai/katana_std_urls.txt
+exit=0
+$ /home/runner/tools/bin/katana -u https://www.perplexity.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.perplexity.ai/katana_urls.txt
+exit=0
