@@ -1,6 +1,0 @@
-$ httpx -l results/www.anthropic.com/httpx_candidates.txt -silent -status-code -content-length -json -o results/www.anthropic.com/httpx.jsonl -timeout 5 -threads 25 -retries 0
-exit=2
-Usage: httpx [OPTIONS] URL
-
-Error: No such option '-l'.
-

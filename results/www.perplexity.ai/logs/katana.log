@@ -1,2 +1,0 @@
-$ katana -u https://www.perplexity.ai/,https://2024recap-framer-prod.perplexity.ai/,https://admin.i.perplexity.ai/,https://admin.perplexity.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.perplexity.ai/katana_urls.txt
-exit=0

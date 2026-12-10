@@ -1,2 +1,0 @@
-$ katana -u https://claude.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/claude.ai/katana_urls.txt
-exit=0

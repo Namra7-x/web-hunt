@@ -1,2 +1,0 @@
-$ katana -u https://higgsfield.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/higgsfield.ai/katana_urls.txt
-TIMEOUT after 90s

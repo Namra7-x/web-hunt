@@ -1,2 +1,0 @@
-$ dnsx -l results/www.perplexity.ai/subdomains_all.txt -silent -a -json -o results/www.perplexity.ai/dnsx.jsonl
-exit=0

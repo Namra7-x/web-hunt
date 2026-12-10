@@ -1,6 +1,0 @@
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/www.perplexity.ai/chunks_unique results/www.perplexity.ai/ast_findings.json --max-bytes 4194304
-exit=0
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/www.perplexity.ai/chunks_unique results/www.perplexity.ai/ast_findings.json --max-bytes 4194304
-exit=0
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/www.perplexity.ai/chunks_unique results/www.perplexity.ai/ast_findings.json --max-bytes 4194304
-exit=0

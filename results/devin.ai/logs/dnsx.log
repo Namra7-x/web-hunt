@@ -1,2 +1,0 @@
-$ dnsx -l results/devin.ai/subdomains_all.txt -silent -a -json -o results/devin.ai/dnsx.jsonl
-exit=0

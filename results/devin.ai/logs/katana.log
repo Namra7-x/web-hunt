@@ -1,2 +1,0 @@
-$ katana -u https://devin.ai/,https://api.devin.ai/,https://app.devin.ai/,https://auth.beta.devin.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/devin.ai/katana_urls.txt
-TIMEOUT after 90s

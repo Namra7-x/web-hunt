@@ -1,4 +1,0 @@
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/www.anthropic.com/chunks_unique results/www.anthropic.com/ast_findings.json --max-bytes 4194304
-exit=0
-$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/www.anthropic.com/chunks_unique results/www.anthropic.com/ast_findings.json --max-bytes 4194304
-exit=0

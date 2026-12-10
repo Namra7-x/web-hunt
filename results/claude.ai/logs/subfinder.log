@@ -1,2 +1,0 @@
-$ subfinder -d claude.ai -silent -max-time 1 -timeout 5 -o results/claude.ai/subfinder.txt
-TIMEOUT after 15s
