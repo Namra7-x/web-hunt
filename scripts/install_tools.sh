@@ -86,48 +86,43 @@ echo "::endgroup::"
 echo "::group::Node packages (core: acorn, source-map, webcrack@2.16.0; optional: retire@6.1.2, schemafinder)"
 # Installs are SPLIT per package group on purpose: one bad/absent optional package must never
 # take down the core (v6 first run: schemafinder is NOT published on npm -> whole install failed -> acorn MISS).
-npm_try() {
-  # No --silent: npm errors must be visible in the CI log for diagnosis.
-  npm --prefix "$NODE_TOOLS_DIR" install --no-save --force --ignore-scripts --fetch-retries 3 --fetch-timeout 60000 "$@"
-}
-npm_pkg() {
-  # $1=name $2=version|latest — try registry name, then direct tarball, then mirror registry.
-  local name="$1" ver="${2:-latest}" tb=""
-  npm_try "${name}@${ver}" && return 0
-  echo "WARN npm ${name}@${ver} failed — trying direct tarball"
-  tb=$(curl -sSfL "https://registry.npmjs.org/${name}/${ver}" 2>/dev/null | jq -r '.dist.tarball' 2>/dev/null || true)
-  [ -n "$tb" ] && [ "$tb" != "null" ] && npm_try "$tb" && return 0
-  echo "WARN npm ${name} tarball failed — trying mirror registry"
-  npm --prefix "$NODE_TOOLS_DIR" install --no-save --force --ignore-scripts --fetch-retries 3 --registry https://registry.npmmirror.com "${name}@${ver}" && return 0
-  return 1
+npm_install_all() {
+  # Single saved install from package.json (see below). Per-package --no-save installs PRUNE
+  # each other ("added 1, removed 51" in CI logs) — one combined install is the only correct way.
+  npm --prefix "$NODE_TOOLS_DIR" install --force --ignore-scripts --fetch-retries 3 --fetch-timeout 60000
 }
 if have node && have npm; then
   echo "node $(node --version 2>/dev/null) npm $(npm --version 2>/dev/null) registry $(npm config get registry 2>/dev/null)"
-  # A stale lockfile in a restored cache can poison every later install (v9 incident:
-  # lock referencing the phantom npm 'schemafinder' made even core installs fail). Drop it.
-  rm -f "$NODE_TOOLS_DIR/package-lock.json" "$NODE_TOOLS_DIR/npm-shrinkwrap.json" "$NODE_TOOLS_DIR/node_modules/.package-lock.json"
-  npm cache clean --force >/dev/null 2>&1 || true
-  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
-    # Per-package installs: one failure blocks nothing else.
-    npm_pkg acorn latest || echo "WARN npm acorn install failed"
-    npm_pkg source-map latest || echo "WARN npm source-map install failed"
-    npm_pkg webcrack 2.16.0 || echo "WARN npm webcrack install failed"
+  # package.json defines the FULL node tree; one `npm install` builds it atomically (no pruning).
+  cat > "$NODE_TOOLS_DIR/package.json" <<'EOF'
+{
+  "name": "hunt-node-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "acorn": "*",
+    "source-map": "*",
+    "webcrack": "2.16.0",
+    "retire": "6.1.2",
+    "schemafinder": "https://codeload.github.com/abidakun1/SchemaFinder/tar.gz/refs/heads/main"
+  }
+}
+EOF
+  rm -f "$NODE_TOOLS_DIR/npm-shrinkwrap.json"
+  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
+    npm_install_all || echo "WARN npm full install failed — trying mirror registry"
     if ! has_node_pkg acorn; then
-      # Nuclear recovery: wipe the whole node_modules tree and reinstall core from scratch.
-      echo "WARN node_modules unhealthy — clean reinstall of core packages"
+      npm --prefix "$NODE_TOOLS_DIR" install --force --ignore-scripts --fetch-retries 3 --registry https://registry.npmmirror.com \
+        || echo "WARN npm mirror install failed"
+    fi
+    if ! has_node_pkg acorn; then
+      # Nuclear recovery: wipe tree + lockfile, reinstall full set from package.json.
+      echo "WARN node_modules unhealthy — clean reinstall from package.json"
       rm -rf "$NODE_TOOLS_DIR/node_modules" "$NODE_TOOLS_DIR/package-lock.json"
-      npm_pkg acorn latest || echo "WARN npm acorn clean-reinstall failed"
-      npm_pkg source-map latest || echo "WARN npm source-map clean-reinstall failed"
-      npm_pkg webcrack 2.16.0 || echo "WARN npm webcrack clean-reinstall failed"
+      npm_install_all || echo "WARN npm clean-reinstall failed"
     fi
   fi
-  if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then
-    npm_pkg retire 6.1.2 || npm_pkg retire latest || echo "WARN npm retire install skipped (optional)"
-  fi
-  if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
-    # schemafinder is not on npm; install from GitHub tarball (bin field links .bin/schemafinder).
-    npm_try "https://codeload.github.com/abidakun1/SchemaFinder/tar.gz/refs/heads/main" || echo "WARN schemafinder install skipped (optional)"
-  fi
+  # retire + schemafinder are in package.json above (single-tree install); nothing more to do here.
 else
   echo "WARN node/npm missing"
 fi
@@ -169,7 +164,6 @@ install_pd_bin httpx httpx v1.13.1
 install_pd_bin alterx alterx v0.1.0
 install_pd_bin nuclei nuclei v3.11.1
 install_pd_bin urlfinder urlfinder v0.0.3
-install_pd_bin jsluice jsluice
 echo "::endgroup::"
 
 echo "::group::Optional feroxbuster (pinned v2.14.0)"
@@ -263,11 +257,15 @@ export GOPATH="$HOME/go"
 if have go; then
   [ -x "$TOOLS_BIN/assetfinder" ] || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/tomnomnom/assetfinder@latest >/dev/null 2>&1 || echo "WARN assetfinder go install skipped (optional)"
   [ -x "$TOOLS_BIN/waybackurls" ] || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/tomnomnom/waybackurls@latest >/dev/null 2>&1 || echo "WARN waybackurls go install skipped (optional)"
+  # jsluice ships no GitHub releases (source-only Go module) — build via go install (cmd path first, root fallback).
+  [ -x "$TOOLS_BIN/jsluice" ] || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/BishopFox/jsluice/cmd/jsluice@latest >/dev/null 2>&1 \
+    || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/BishopFox/jsluice@latest >/dev/null 2>&1 \
+    || echo "WARN jsluice go install skipped (optional)"
 else
-  echo "WARN go toolchain missing — assetfinder/waybackurls skipped (optional)"
+  echo "WARN go toolchain missing — assetfinder/waybackurls/jsluice skipped (optional)"
 fi
-chmod +x "$TOOLS_BIN/assetfinder" "$TOOLS_BIN/waybackurls" 2>/dev/null || true
-[ -f "$TOOLS_BIN/linkfinder.py" ] || curl -sSfL "https://raw.githubusercontent.com/edovinn/linkfinder/master/linkfinder.py" -o "$TOOLS_BIN/linkfinder.py" 2>/dev/null || echo "WARN linkfinder script download skipped (optional)"
+chmod +x "$TOOLS_BIN/assetfinder" "$TOOLS_BIN/waybackurls" "$TOOLS_BIN/jsluice" 2>/dev/null || true
+# linkfinder: original repo is gone (404) — hunt.py now does equivalent regex extraction in-pipeline. No download.
 echo "::endgroup::"
 
 echo "::group::Verify v6 toolchain"
@@ -294,7 +292,7 @@ if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; 
 for t in gospider amass assetfinder waybackurls urlfinder jsluice; do
   if [ -x "$TOOLS_BIN/$t" ]; then echo "  OK   $t (optional)"; else echo "  SKIP $t (optional)"; fi
 done
-if [ -f "$TOOLS_BIN/linkfinder.py" ]; then echo "  OK   linkfinder.py (optional)"; else echo "  SKIP linkfinder.py (optional)"; fi
+echo "  OK   linkfinder (in-pipeline regex, no download)"
 if has_py_pkg scrapy; then echo "  OK   python:scrapy (optional)"; else echo "  SKIP python:scrapy (optional)"; fi
 if has_py_pkg scrapling; then echo "  OK   python:scrapling (optional)"; else echo "  SKIP python:scrapling (optional)"; fi
 if has_py_pkg waymore; then echo "  OK   python:waymore (optional)"; else echo "  SKIP python:waymore (optional)"; fi
