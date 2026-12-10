@@ -24,7 +24,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v10"
+MARKER="$HOME/.cache/hunt-tools-ready-v11"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -70,6 +70,10 @@ if has_py_pkg patchright && ! has_patchright_browser; then
   python3 -m patchright install chromium || patchright install chromium || true
   python3 -m patchright install-deps chromium >/dev/null 2>&1 || true
 fi
+# Scrapy + Scrapling are OPTIONAL secondary crawl/parse tools (never fail the build).
+has_py_pkg scrapy || python3 -m pip install --user scrapy >/dev/null 2>&1 || echo "WARN scrapy pip install skipped (optional)"
+has_py_pkg waymore || python3 -m pip install --user waymore >/dev/null 2>&1 || echo "WARN waymore pip install skipped (optional)"
+has_py_pkg scrapling || python3 -m pip install --user scrapling >/dev/null 2>&1 || echo "WARN scrapling pip install skipped (optional)"
 # Camoufox is an OPTIONAL fallback (Patchright <10 chunks / Cloudflare challenge). Never fail the build on it.
 if ! has_py_pkg camoufox; then
   python3 -m pip install --user camoufox >/dev/null 2>&1 || echo "WARN camoufox pip install skipped (optional)"
@@ -164,6 +168,8 @@ install_pd_bin katana katana v1.9.0
 install_pd_bin httpx httpx v1.13.1
 install_pd_bin alterx alterx v0.1.0
 install_pd_bin nuclei nuclei v3.11.1
+install_pd_bin urlfinder urlfinder v0.0.3
+install_pd_bin jsluice jsluice
 echo "::endgroup::"
 
 echo "::group::Optional feroxbuster (pinned v2.14.0)"
@@ -227,6 +233,43 @@ if [ ! -x "$TOOLS_BIN/osv-scanner" ]; then
 fi
 echo "::endgroup::"
 
+echo "::group::Optional DeepScope binaries (gau, gospider, amass)"
+install_gh_bin() {
+  local tool="$1" repo="$2" tag="$3" pat="$4"
+  [ -x "$TOOLS_BIN/$tool" ] && return 0
+  local url=""
+  url=$(curl -sSfL "https://api.github.com/repos/$repo/releases/tags/$tag" 2>/dev/null \
+    | jq -r --arg p "$pat" '.assets[]?.browser_download_url | select(test($p; "i"))' | head -n 1 || true)
+  if [ -z "$url" ]; then echo "WARN optional $tool asset not found ($repo $tag)"; return 0; fi
+  local ext="${url##*.}"
+  if [ "$ext" = "gz" ] || [ "$ext" = "tgz" ] || [[ "$url" == *tar.gz ]]; then
+    curl -sSfL "$url" -o "/tmp/${tool}.tar.gz" && mkdir -p "/tmp/${tool}_ext" \
+      && tar -xzf "/tmp/${tool}.tar.gz" -C "/tmp/${tool}_ext" 2>/dev/null || true
+  else
+    curl -sSfL "$url" -o "/tmp/${tool}.zip" && mkdir -p "/tmp/${tool}_ext" \
+      && unzip -o -q "/tmp/${tool}.zip" -d "/tmp/${tool}_ext" 2>/dev/null || true
+  fi
+  find "/tmp/${tool}_ext" -type f -name "$tool" -exec mv {} "$TOOLS_BIN/$tool" \; 2>/dev/null || true
+  chmod +x "$TOOLS_BIN/$tool" 2>/dev/null || true
+  [ -x "$TOOLS_BIN/$tool" ] || echo "WARN optional $tool install skipped"
+  rm -rf "/tmp/${tool}.tar.gz" "/tmp/${tool}.zip" "/tmp/${tool}_ext"
+}
+install_gh_bin gospider jaeles-project/gospider v1.1.0 "linux_amd64\\.tar\\.gz$"
+install_gh_bin amass owasp-amass/amass v4.2.0 "linux_amd64\\.zip$"
+echo "::endgroup::"
+
+echo "::group::Optional go-built tools (assetfinder, waybackurls) + linkfinder script"
+export GOPATH="$HOME/go"
+if have go; then
+  [ -x "$TOOLS_BIN/assetfinder" ] || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/tomnomnom/assetfinder@latest >/dev/null 2>&1 || echo "WARN assetfinder go install skipped (optional)"
+  [ -x "$TOOLS_BIN/waybackurls" ] || GOFLAGS=-mod=mod GOBIN="$TOOLS_BIN" go install github.com/tomnomnom/waybackurls@latest >/dev/null 2>&1 || echo "WARN waybackurls go install skipped (optional)"
+else
+  echo "WARN go toolchain missing — assetfinder/waybackurls skipped (optional)"
+fi
+chmod +x "$TOOLS_BIN/assetfinder" "$TOOLS_BIN/waybackurls" 2>/dev/null || true
+[ -f "$TOOLS_BIN/linkfinder.py" ] || curl -sSfL "https://raw.githubusercontent.com/edovinn/linkfinder/master/linkfinder.py" -o "$TOOLS_BIN/linkfinder.py" 2>/dev/null || echo "WARN linkfinder script download skipped (optional)"
+echo "::endgroup::"
+
 echo "::group::Verify v6 toolchain"
 MISSING=0
 for pkg in curl_cffi aiohttp patchright; do
@@ -248,6 +291,13 @@ if [ -x "$TOOLS_BIN/osv-scanner" ]; then echo "  OK   osv-scanner (optional)"; e
 if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then echo "  OK   retire (optional)"; else echo "  SKIP retire (optional)"; fi
 if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then echo "  OK   schemafinder (optional)"; else echo "  SKIP schemafinder (optional)"; fi
 if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; else echo "  SKIP python:camoufox (optional fallback)"; fi
+for t in gospider amass assetfinder waybackurls urlfinder jsluice; do
+  if [ -x "$TOOLS_BIN/$t" ]; then echo "  OK   $t (optional)"; else echo "  SKIP $t (optional)"; fi
+done
+if [ -f "$TOOLS_BIN/linkfinder.py" ]; then echo "  OK   linkfinder.py (optional)"; else echo "  SKIP linkfinder.py (optional)"; fi
+if has_py_pkg scrapy; then echo "  OK   python:scrapy (optional)"; else echo "  SKIP python:scrapy (optional)"; fi
+if has_py_pkg scrapling; then echo "  OK   python:scrapling (optional)"; else echo "  SKIP python:scrapling (optional)"; fi
+if has_py_pkg waymore; then echo "  OK   python:waymore (optional)"; else echo "  SKIP python:waymore (optional)"; fi
 echo "::endgroup::"
 
 if [ "$MISSING" -ne 0 ]; then
