@@ -1,0 +1,11 @@
+downloads.claude.com
+platform.claude.com
+status.claude.com
+www.claude.com
+config.claude.com
+auth.claude.com
+admin.claude.com
+console.claude.com
+support.claude.com
+assets.claude.com
+docs.claude.com

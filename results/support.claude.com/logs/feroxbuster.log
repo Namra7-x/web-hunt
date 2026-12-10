@@ -1,0 +1,2 @@
+$ /home/runner/tools/bin/feroxbuster -u https://support.claude.com -w results/support.claude.com/ferox_words.txt --depth 2 --threads 50 --auto-bail --scan-limit 10 --time-limit 110s --json --silent
+exit=0
