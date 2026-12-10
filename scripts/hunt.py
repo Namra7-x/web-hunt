@@ -769,7 +769,14 @@ with open(out_path, "w", encoding="utf-8") as fh:
             n = 0
             if not txt_path.is_file():
                 return 0
-            for line in txt_path.read_text(encoding="utf-8", errors="replace").splitlines()[:cap_lines]:
+            all_lines = txt_path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if len(all_lines) > cap_lines:
+                # Trim on disk too: std-pass files reached 30 MB in git (higgsfield v5 run).
+                try:
+                    txt_path.write_text("\n".join(all_lines[:cap_lines]) + "\n", encoding="utf-8")
+                except OSError:
+                    pass
+            for line in all_lines[:cap_lines]:
                 u = line.strip()
                 if not u or u in seen_urls:
                     continue
@@ -890,7 +897,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
             futs = [workers.submit(crt_worker)]
             if hu.which("subfinder"):
                 futs.append(workers.submit(sf_worker))
-            join_deadline = time.monotonic() + max(6.0, min(20.0, time_left()))
+            join_deadline = time.monotonic() + max(10.0, min(35.0, time_left()))
             for fut in futs:
                 try:
                     fut.result(timeout=max(1.0, join_deadline - time.monotonic()))
@@ -1559,7 +1566,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 [
                     ferox_bin, "-u", target, "-w", str(word_file),
                     "--depth", str(depth), "--threads", str(threads),
-                    "--time-limit", str(max(10, per_target - 10)),
+                    "--time-limit", f"{max(10, per_target - 10)}s",
                     "--json", "-q",
                 ],
                 self.logs_dir / "feroxbuster.log",
