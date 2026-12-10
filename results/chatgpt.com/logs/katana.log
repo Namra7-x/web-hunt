@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/katana -u https://chatgpt.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/chatgpt.com/katana_std_urls.txt
+KILLED: process group RSS 1518MB > 1500MB cap
+$ /home/runner/tools/bin/katana -u https://chatgpt.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/chatgpt.com/katana_urls.txt
+TIMEOUT after 90s
