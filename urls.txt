@@ -1,11 +1,12 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://gemini.google.com
-https://aistudio.google.com
-https://deepmind.google
-https://deepmind.google/models
-https://antigravity.google
-https://labs.google
-https://labs.google/fx/tools/flow
-https://labs.google/fx/tools/music
-https://ai.google/products
-https://ai.google/build
+https://claude.ai
+https://claude.com
+https://claude.com/download
+https://claude.ai/code
+https://code.claude.com
+https://console.anthropic.com
+https://platform.anthropic.com
+https://chatgpt.com
+https://chatgpt.com/codex
+https://platform.openai.com
+https://developers.openai.com/codex
