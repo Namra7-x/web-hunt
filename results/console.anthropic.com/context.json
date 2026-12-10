@@ -1,0 +1,142 @@
+{
+  "target": "https://console.anthropic.com/",
+  "host": "console.anthropic.com",
+  "scope_apex": "anthropic.com",
+  "duration_seconds": 139.4,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 91.311447158,
+    "Stage 2 (Chunks + AST)": 33.10150189000001,
+    "Stage 3 (Active Prober)": 14.040836873000018,
+    "Stage 4 (Rank & Save)": 1.9130000055156415e-06
+  },
+  "stats": {
+    "collected": 333,
+    "live200": 20,
+    "liveother": 1,
+    "subdomains": 58,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 20,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 20,
+    "katana_urls": 413,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 3,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "ferox_findings": 0,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0,
+    "nuclei": 0,
+    "duration_seconds": 139.4
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "chunks=47 rsc=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 12.6,
+      "detail": "scripts=48 xhr_json=51"
+    },
+    {
+      "tool": "stage1_bruteforce",
+      "exit_code": 0,
+      "duration_s": 4.4,
+      "detail": "new=0"
+    },
+    {
+      "tool": "stage1_alterx",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "candidates=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 21.9,
+      "detail": "degraded(rc=124 subfinder timeout): 135 found -> 58 live"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 0,
+      "duration_s": 69.4,
+      "detail": "urls=413 (std=399 headless=14) chunks=336"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "degraded(rc=2 acorn missing): parsed=0"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "webcrack missing (optional)"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 3.2,
+      "detail": "findings=3"
+    },
+    {
+      "tool": "stage2_gitleaks",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "findings=0 (rc=0)"
+    },
+    {
+      "tool": "stage2_retire",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "retire missing (optional)"
+    },
+    {
+      "tool": "stage2_schemafinder",
+      "exit_code": 0,
+      "duration_s": 6.1,
+      "detail": "files_with_ops=0 (rc=0)"
+    },
+    {
+      "tool": "stage2_osv",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "no lockfiles in recovered sources, skipped"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 33.1,
+      "detail": "downloaded=127 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 0,
+      "duration_s": 5.7,
+      "detail": "candidates=334 live200=72"
+    },
+    {
+      "tool": "stage3_nuclei",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "targets=4 findings=0 (rc=0)"
+    },
+    {
+      "tool": "stage3_feroxbuster",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "targets=1 found200=0"
+    }
+  ]
+}
