@@ -1,0 +1,863 @@
+{
+  "target": "https://pivot.claude.ai/",
+  "host": "pivot.claude.ai",
+  "generated_at": "2026-12-10T14:37:45Z",
+  "duration_seconds": 102.3,
+  "summary": {
+    "tier1_live_feeds": 4,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 1,
+    "subdomains": 15,
+    "chunks_downloaded": 75,
+    "inline_chunks": 3,
+    "top_chunks": 4,
+    "agent_context_bytes": 5783,
+    "cloudflare_challenged": false,
+    "katana_urls": 89,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 0,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 76,
+    "manifest_entries": 77,
+    "ferox_findings": 19,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://status.claude.ai/api/v2/components.json",
+        "status_code": 200,
+        "source": "statuspage",
+        "sample": [
+          {
+            "id": "rwppv331jlwc",
+            "name": "claude.ai",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:24.275Z",
+            "updated_at": "2026-12-09T02:12:08.673Z",
+            "position": 1,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "w14q5j51spbm",
+            "name": "Claude Platform on AWS",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.695Z",
+            "updated_at": "2026-11-09T18:33:14.695Z",
+            "position": 1,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0qbwn08sd68x",
+            "name": "Claude Console (platform.claude.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:49.982Z",
+            "updated_at": "2026-12-02T05:10:19.271Z",
+            "position": 2,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "69zh8pryjjgp",
+            "name": "Claude in Microsoft Foundry",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:58.603Z",
+            "updated_at": "2026-11-09T18:33:58.603Z",
+            "position": 2,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "k8w3r06qmzrp",
+            "name": "Claude API (api.anthropic.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:53:10.880Z",
+            "updated_at": "2026-12-07T08:21:35.417Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "csth13wtqbd6",
+            "name": "Claude Models on Google Cloud (Anthropic managed)",
+            "status": "operational",
+            "created_at": "2026-11-09T18:34:46.597Z",
+            "updated_at": "2026-11-09T18:34:46.597Z",
+            "position": 3,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "yyzkbfz2thpt",
+            "name": "Claude Code",
+            "status": "operational",
+            "created_at": "2025-05-22T21:35:29.822Z",
+            "updated_at": "2026-12-07T08:21:35.447Z",
+            "position": 4,
+            "description": null,
+            "showcase": true,
+            "start_date": "2025-02-06",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "bpp5gb3hpjcl",
+            "name": "Claude Cowork",
+            "status": "operational",
+            "created_at": "2026-04-01T17:39:47.692Z",
+            "updated_at": "2026-12-07T08:21:35.475Z",
+            "position": 5,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-04-01",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0scnb50nvy53",
+            "name": "Claude for Government",
+            "status": "operational",
+            "created_at": "2026-02-17T23:24:51.249Z",
+            "updated_at": "2026-06-30T14:45:50.487Z",
+            "position": 6,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-02-17",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "60k546tlxqz7",
+            "name": "Claude on Cloud Platforms",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.270Z",
+            "updated_at": "2026-11-09T18:33:14.270Z",
+            "position": 7,
+            "description": null,
+            "showcase": false,
+            "start_date": null,
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": true,
+            "only_show_if_degraded": false,
+            "components": [
+              "w14q5j51spbm",
+              "69zh8pryjjgp",
+              "csth13wtqbd6"
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=10>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://pivot.claude.ai/api/version?t=1796913371210",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "sha": "e8407147b6d377e98e6ce81928c57c51524250be"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "sha"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://pivot.claude.ai/health",
+        "status_code": 200,
+        "bytes": 15,
+        "sample": {
+          "status": "ok"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "status"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://pivot.claude.ai/robots.txt",
+        "status_code": 200,
+        "bytes": 281,
+        "preview": "# pivot.claude.ai is the Office add-in taskpane host — no standalone pages worth indexing.\n# Crawling is intentionally allowed so search engines can fetch / and see the\n# `noindex` directive (meta tag + X-Robots-Tag header) to drop existing index entries.\nUser-agent: *\nAllow: /\n",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://claude.ai/",
+        "status_code": 403
+      }
+    ],
+    "interesting_subdomains": [
+      "a.preview.claude.ai",
+      "downloads.preview.claude.ai",
+      "preview.claude.ai",
+      "staging.claude.ai",
+      "tidewater.preview.claude.ai"
+    ],
+    "katana_urls": [
+      "https://pivot.claude.ai/",
+      "https://pivot.claude.ai/m-addin/assets/index-D3jKLh2_.js",
+      "https://pivot.claude.ai/office.js",
+      "https://pivot.claude.ai/m-addin/assets/index-Bsvre5Fk.css",
+      "https://pivot.claude.ai/m-addin/assets/index-pfiZmd1Z.js",
+      "https://pivot.claude.ai/msal-redirect.html",
+      "https://pivot.claude.ai/m-addin/assets/msal-redirect-BW4tP3fi.js",
+      "https://aka.ms/msal.js.errors",
+      "https://pivot.claude.ai/me/calendarView?startDateTime=...&endDateTime=..., /me/events or /me/events/{id}, written exactly so, with the plain id, not encoded, with no $expand and no",
+      "https://claude.ai/customize/connectors",
+      "https://claude.ai/downloads",
+      "https://pivot.claude.ai/m-addin/assets/sha256sum-CjyIkWsZ.js",
+      "https://pivot.claude.ai/m-addin/assets/sha1sum-BAVfLpEZ.js",
+      "https://pivot.claude.ai/m-addin/assets/md5sum-Co1QR2C7.js",
+      "https://pivot.claude.ai/m-addin/assets/help-p3fVEytL.js",
+      "https://pivot.claude.ai/m-addin/assets/od-DebIW3qp.js",
+      "https://pivot.claude.ai/m-addin/assets/tac-ZI6Ri3M7.js",
+      "https://pivot.claude.ai/m-addin/assets/file-BEWWdmR2.js",
+      "https://pivot.claude.ai/m-addin/assets/expr-Dp-M875z.js",
+      "https://pivot.claude.ai/m-addin/assets/help-BM1Sz307.js",
+      "https://pivot.claude.ai/m-addin/assets/true-DOBEBBQI.js",
+      "https://pivot.claude.ai/m-addin/assets/which-CmrWmNMC.js",
+      "https://pivot.claude.ai/m-addin/assets/diff-CrBt_FAY.js",
+      "https://pivot.claude.ai/m-addin/assets/date-BGVIk9KT.js",
+      "https://pivot.claude.ai/m-addin/assets/args-ChX1cynD.js",
+      "https://pivot.claude.ai/m-addin/assets/jq-KM3Uv7CJ.js",
+      "https://pivot.claude.ai/m-addin/assets/checksum-3iHT-RHI.js",
+      "https://pivot.claude.ai/m-addin/assets/xargs-B3MKDUwo.js",
+      "https://pivot.claude.ai/m-addin/assets/base64-j_svX_a_.js",
+      "https://pivot.claude.ai/m-addin/assets/find-DDoJPjqQ.js",
+      "https://pivot.claude.ai/m-addin/assets/env-B3nMJrT5.js",
+      "https://pivot.claude.ai/m-addin/assets/seq-CJRuxkTv.js",
+      "https://pivot.claude.ai/m-addin/assets/dirname-CEWEoGl-.js",
+      "https://pivot.claude.ai/m-addin/assets/tree-CdnI-5GC.js",
+      "https://pivot.claude.ai/m-addin/assets/basename-BZr-_Yh2.js",
+      "https://pivot.claude.ai/m-addin/assets/glob-k3zHshI5.js",
+      "https://pivot.claude.ai/m-addin/assets/escapes-COdVaMiz.js",
+      "https://pivot.claude.ai/m-addin/assets/du-C1wOqK1C.js",
+      "https://pivot.claude.ai/m-addin/assets/fold-Nox8eqYM.js",
+      "https://pivot.claude.ai/m-addin/assets/index-BaPIblet.js",
+      "https://pivot.claude.ai/m-addin/assets/unexpand-C1Dy7o5I.js",
+      "https://pivot.claude.ai/m-addin/assets/strings-BeJtyExg.js",
+      "https://pivot.claude.ai/m-addin/assets/nl-CHJSO99_.js",
+      "https://pivot.claude.ai/m-addin/assets/file-reader-Bd8f9nQ0.js",
+      "https://pivot.claude.ai/m-addin/assets/join-3x1_GfiW.js",
+      "https://pivot.claude.ai/m-addin/assets/rev-CB62J8IR.js",
+      "https://pivot.claude.ai/m-addin/assets/grep-BHo71_oy.js",
+      "https://pivot.claude.ai/m-addin/assets/expand-DB-2K014.js",
+      "https://pivot.claude.ai/m-addin/assets/stat-yOswGBnv.js",
+      "https://pivot.claude.ai/m-addin/assets/tr-kQHKACOv.js",
+      "https://pivot.claude.ai/m-addin/assets/cut-C7v_ksg4.js",
+      "https://pivot.claude.ai/m-addin/assets/regex-BVnAPFCS.js",
+      "https://pivot.claude.ai/m-addin/assets/uniq-DrtHX6gJ.js",
+      "https://pivot.claude.ai/m-addin/assets/paste-BmuXd48A.js",
+      "https://pivot.claude.ai/m-addin/assets/tail-BK68ndU0.js",
+      "https://pivot.claude.ai/m-addin/assets/pwd-UwiKPgxn.js",
+      "https://pivot.claude.ai/m-addin/assets/head-tail-shared-DIqFAAD3.js",
+      "https://pivot.claude.ai/m-addin/assets/rm-DU4-JnTU.js",
+      "https://pivot.claude.ai/m-addin/assets/column-ifcIMsCc.js",
+      "https://pivot.claude.ai/m-addin/assets/mkdir-Bj_TjFz3.js",
+      "https://pivot.claude.ai/m-addin/assets/cat-ArNYq8p-.js",
+      "https://pivot.claude.ai/m-addin/assets/comm-DjWp3Ym9.js",
+      "https://pivot.claude.ai/m-addin/assets/rg-BN4AszfH.js",
+      "https://pivot.claude.ai/m-addin/assets/head-hQcA7DRp.js",
+      "https://pivot.claude.ai/m-addin/assets/readlink-XOt0LHba.js",
+      "https://pivot.claude.ai/m-addin/assets/ls-C28dirCw.js",
+      "https://pivot.claude.ai/m-addin/assets/printf-CCOMLNzP.js",
+      "https://pivot.claude.ai/m-addin/assets/sort-CmrLQfas.js",
+      "https://pivot.claude.ai/m-addin/assets/echo-CJl9h20R.js",
+      "https://pivot.claude.ai/m-addin/assets/wc-C57pio1o.js",
+      "https://pivot.claude.ai/m-addin/assets/json-schema-draft-06-0Hs3I8Zg.js",
+      "https://pivot.claude.ai/m-addin/assets/index-BmXU6aiN.js",
+      "https://pivot.claude.ai/m-addin/assets/ajv-CalzE2vu.js",
+      "https://pivot.claude.ai/m-addin/assets/2019-DVlVmnh6.js",
+      "https://pivot.claude.ai/m-addin/assets/2020-ux2i4L4v.js",
+      "https://claude.ai",
+      "https://pivot.claude.ai/m-addin/assets/draft7-CdqKsofu.js",
+      "https://pivot.claude.ai/m-addin/assets/metadata-IYCLau4k.js",
+      "https://pivot.claude.ai/m-addin/assets/index-ukEGYfVK.js",
+      "https://pivot.claude.ai/m-addin/assets/index-CgQmSWY1.js",
+      "https://pivot.claude.ai/m-addin/assets/index-Dif800CK.js",
+      "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json",
+      "https://pivot.claude.ai/%2F",
+      "https://appsforoffice.gcc.cdn.office.net/appsforoffice/lib/1/hosted/office.js",
+      "https://appsforoffice.gcch.cdn.office.net/appsforoffice/lib/1/hosted/office.js",
+      "https://appsforoffice.dod.cdn.office.net/appsforoffice/lib/1/hosted/office.js",
+      "https://appsforoffice.microsoft.com/lib/1/hosted/office.js",
+      "https://stackoverflow.com/a/77867387",
+      "https://pivot.claude.ai/Office.js"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [],
+    "gitleaks_findings": [],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/cat-ArNYq8p-.js",
+        "status_code": 200,
+        "content_length": 1651
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/base64-j_svX_a_.js",
+        "status_code": 200,
+        "content_length": 2520
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/comm-DjWp3Ym9.js",
+        "status_code": 200,
+        "content_length": 2356
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/diff-CrBt_FAY.js",
+        "status_code": 200,
+        "content_length": 5574
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/ajv-CalzE2vu.js",
+        "status_code": 200,
+        "content_length": 5336
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/2019-DVlVmnh6.js",
+        "status_code": 200,
+        "content_length": 9602
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/column-ifcIMsCc.js",
+        "status_code": 200,
+        "content_length": 3314
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/basename-BZr-_Yh2.js",
+        "status_code": 200,
+        "content_length": 1538
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/args-ChX1cynD.js",
+        "status_code": 200,
+        "content_length": 1883
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/env-B3nMJrT5.js",
+        "status_code": 200,
+        "content_length": 2766
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/draft7-CdqKsofu.js",
+        "status_code": 200,
+        "content_length": 954
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/2020-ux2i4L4v.js",
+        "status_code": 200,
+        "content_length": 10815
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/dirname-CEWEoGl-.js",
+        "status_code": 200,
+        "content_length": 1201
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/cut-C7v_ksg4.js",
+        "status_code": 200,
+        "content_length": 2719
+      },
+      {
+        "url": "https://pivot.claude.ai//",
+        "status_code": 200,
+        "content_length": 8540
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/echo-CJl9h20R.js",
+        "status_code": 200,
+        "content_length": 2213
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/du-C1wOqK1C.js",
+        "status_code": 200,
+        "content_length": 4091
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/date-BGVIk9KT.js",
+        "status_code": 200,
+        "content_length": 3646
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/checksum-3iHT-RHI.js",
+        "status_code": 200,
+        "content_length": 4229
+      },
+      {
+        "url": "https://pivot.claude.ai/",
+        "status_code": 200,
+        "content_length": 8540
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/escapes-COdVaMiz.js",
+        "status_code": 200,
+        "content_length": 2248
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/expand-DB-2K014.js",
+        "status_code": 200,
+        "content_length": 3214
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/file-reader-Bd8f9nQ0.js",
+        "status_code": 200,
+        "content_length": 1591
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/glob-k3zHshI5.js",
+        "status_code": 200,
+        "content_length": 1278
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/fold-Nox8eqYM.js",
+        "status_code": 200,
+        "content_length": 3568
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/find-DDoJPjqQ.js",
+        "status_code": 200,
+        "content_length": 24128
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-BmXU6aiN.js",
+        "status_code": 200,
+        "content_length": 6858
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/grep-BHo71_oy.js",
+        "status_code": 200,
+        "content_length": 8371
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/help-p3fVEytL.js",
+        "status_code": 200,
+        "content_length": 1399
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/head-hQcA7DRp.js",
+        "status_code": 200,
+        "content_length": 1286
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/head-tail-shared-DIqFAAD3.js",
+        "status_code": 200,
+        "content_length": 2817
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-BaPIblet.js",
+        "status_code": 200,
+        "content_length": 7653
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/help-BM1Sz307.js",
+        "status_code": 200,
+        "content_length": 2041
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/join-3x1_GfiW.js",
+        "status_code": 200,
+        "content_length": 5267
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-CgQmSWY1.js",
+        "status_code": 200,
+        "content_length": 5970
+      },
+      {
+        "url": "https://pivot.claude.ai/api/version?t=1796913371210",
+        "status_code": 200,
+        "content_length": 50
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/json-schema-draft-06-0Hs3I8Zg.js",
+        "status_code": 200,
+        "content_length": 2975
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/md5sum-Co1QR2C7.js",
+        "status_code": 200,
+        "content_length": 748
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-D3jKLh2_.js",
+        "status_code": 200,
+        "content_length": 9671
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/jq-KM3Uv7CJ.js",
+        "status_code": 200,
+        "content_length": 70662
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/metadata-IYCLau4k.js",
+        "status_code": 200,
+        "content_length": 2533
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/od-DebIW3qp.js",
+        "status_code": 200,
+        "content_length": 2120
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/nl-CHJSO99_.js",
+        "status_code": 200,
+        "content_length": 4661
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/msal-redirect-BW4tP3fi.js",
+        "status_code": 200,
+        "content_length": 4102
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/seq-CJRuxkTv.js",
+        "status_code": 200,
+        "content_length": 2094
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/readlink-XOt0LHba.js",
+        "status_code": 200,
+        "content_length": 1734
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/paste-BmuXd48A.js",
+        "status_code": 200,
+        "content_length": 2660
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/rev-CB62J8IR.js",
+        "status_code": 200,
+        "content_length": 1715
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/ls-C28dirCw.js",
+        "status_code": 200,
+        "content_length": 42578
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/regex-BVnAPFCS.js",
+        "status_code": 200,
+        "content_length": 11331
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-ukEGYfVK.js",
+        "status_code": 200,
+        "content_length": 119252
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/rm-DU4-JnTU.js",
+        "status_code": 200,
+        "content_length": 1829
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/mkdir-Bj_TjFz3.js",
+        "status_code": 200,
+        "content_length": 1600
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/printf-CCOMLNzP.js",
+        "status_code": 200,
+        "content_length": 19336
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/pwd-UwiKPgxn.js",
+        "status_code": 200,
+        "content_length": 865
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/rg-BN4AszfH.js",
+        "status_code": 200,
+        "content_length": 26710
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/sha1sum-BAVfLpEZ.js",
+        "status_code": 200,
+        "content_length": 753
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/tac-ZI6Ri3M7.js",
+        "status_code": 200,
+        "content_length": 1136
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/sort-CmrLQfas.js",
+        "status_code": 200,
+        "content_length": 9055
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/strings-BeJtyExg.js",
+        "status_code": 200,
+        "content_length": 4027
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/tail-BK68ndU0.js",
+        "status_code": 200,
+        "content_length": 1350
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/sha256sum-CjyIkWsZ.js",
+        "status_code": 200,
+        "content_length": 763
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/stat-yOswGBnv.js",
+        "status_code": 200,
+        "content_length": 2157
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/expr-Dp-M875z.js",
+        "status_code": 200,
+        "content_length": 3001
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/xargs-B3MKDUwo.js",
+        "status_code": 200,
+        "content_length": 3275
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-Dif800CK.js",
+        "status_code": 200,
+        "content_length": 203780
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/tree-CdnI-5GC.js",
+        "status_code": 200,
+        "content_length": 4290
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/unexpand-C1Dy7o5I.js",
+        "status_code": 200,
+        "content_length": 3450
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/tr-kQHKACOv.js",
+        "status_code": 200,
+        "content_length": 3784
+      },
+      {
+        "url": "https://pivot.claude.ai/msal-redirect.html",
+        "status_code": 200,
+        "content_length": 321
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/true-DOBEBBQI.js",
+        "status_code": 200,
+        "content_length": 788
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/uniq-DrtHX6gJ.js",
+        "status_code": 200,
+        "content_length": 2146
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/wc-C57pio1o.js",
+        "status_code": 200,
+        "content_length": 2734
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/file-BEWWdmR2.js",
+        "status_code": 200,
+        "content_length": 64768
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/which-CmrWmNMC.js",
+        "status_code": 200,
+        "content_length": 1516
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-pfiZmd1Z.js",
+        "status_code": 200,
+        "content_length": 10757287
+      }
+    ],
+    "ferox_findings": [
+      {
+        "url": "https://pivot.claude.ai/robots.txt",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-D3jKLh2_.js",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/icon-32.png",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/health",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/v1",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/docs",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/v3",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/text/javascript",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/m-addin/assets/index-pfiZmd1Z.js",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/m-addin/icon-32.png",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/image/png",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/m-addin/assets/index-D3jKLh2_.js",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/m-addin/assets/index-Bsvre5Fk.css",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/api/v2",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-Bsvre5Fk.css",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/index-pfiZmd1Z.js",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/m-addin/assets/msal-redirect-BW4tP3fi.js",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      },
+      {
+        "url": "https://pivot.claude.ai/msal-redirect.html",
+        "status": 200,
+        "target": "https://pivot.claude.ai"
+      }
+    ],
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  }
+}
