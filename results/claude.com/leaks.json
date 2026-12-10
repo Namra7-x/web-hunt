@@ -1,0 +1,1564 @@
+{
+  "target": "https://claude.com/",
+  "host": "claude.com",
+  "generated_at": "2026-12-10T14:00:28Z",
+  "duration_seconds": 183.0,
+  "summary": {
+    "tier1_live_feeds": 11,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 1,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 1,
+    "subdomains": 11,
+    "chunks_downloaded": 100,
+    "inline_chunks": 54,
+    "top_chunks": 20,
+    "agent_context_bytes": 15424,
+    "cloudflare_challenged": false,
+    "katana_urls": 1075,
+    "sourcemaps_unpacked": 1,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 0,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 1,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 649,
+    "manifest_entries": 60,
+    "ferox_findings": 313,
+    "brute_subs_new": 11,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://status.claude.com/api/v2/components.json",
+        "status_code": 200,
+        "source": "statuspage",
+        "sample": [
+          {
+            "id": "rwppv331jlwc",
+            "name": "claude.ai",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:24.275Z",
+            "updated_at": "2026-12-09T02:12:08.673Z",
+            "position": 1,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "w14q5j51spbm",
+            "name": "Claude Platform on AWS",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.695Z",
+            "updated_at": "2026-11-09T18:33:14.695Z",
+            "position": 1,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0qbwn08sd68x",
+            "name": "Claude Console (platform.claude.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:52:49.982Z",
+            "updated_at": "2026-12-02T05:10:19.271Z",
+            "position": 2,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "69zh8pryjjgp",
+            "name": "Claude in Microsoft Foundry",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:58.603Z",
+            "updated_at": "2026-11-09T18:33:58.603Z",
+            "position": 2,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "k8w3r06qmzrp",
+            "name": "Claude API (api.anthropic.com)",
+            "status": "operational",
+            "created_at": "2023-07-11T17:53:10.880Z",
+            "updated_at": "2026-12-07T08:21:35.417Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "csth13wtqbd6",
+            "name": "Claude Models on Google Cloud (Anthropic managed)",
+            "status": "operational",
+            "created_at": "2026-11-09T18:34:46.597Z",
+            "updated_at": "2026-11-09T18:34:46.597Z",
+            "position": 3,
+            "description": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed",
+            "showcase": true,
+            "start_date": "2026-11-09",
+            "group_id": "60k546tlxqz7",
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "yyzkbfz2thpt",
+            "name": "Claude Code",
+            "status": "operational",
+            "created_at": "2025-05-22T21:35:29.822Z",
+            "updated_at": "2026-12-07T08:21:35.447Z",
+            "position": 4,
+            "description": null,
+            "showcase": true,
+            "start_date": "2025-02-06",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "bpp5gb3hpjcl",
+            "name": "Claude Cowork",
+            "status": "operational",
+            "created_at": "2026-04-01T17:39:47.692Z",
+            "updated_at": "2026-12-07T08:21:35.475Z",
+            "position": 5,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-04-01",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "0scnb50nvy53",
+            "name": "Claude for Government",
+            "status": "operational",
+            "created_at": "2026-02-17T23:24:51.249Z",
+            "updated_at": "2026-06-30T14:45:50.487Z",
+            "position": 6,
+            "description": null,
+            "showcase": true,
+            "start_date": "2026-02-17",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+          },
+          {
+            "id": "60k546tlxqz7",
+            "name": "Claude on Cloud Platforms",
+            "status": "operational",
+            "created_at": "2026-11-09T18:33:14.270Z",
+            "updated_at": "2026-11-09T18:33:14.270Z",
+            "position": 7,
+            "description": null,
+            "showcase": false,
+            "start_date": null,
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": true,
+            "only_show_if_degraded": false,
+            "components": [
+              "w14q5j51spbm",
+              "69zh8pryjjgp",
+              "csth13wtqbd6"
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=10>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/api/country",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "country": "US"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "country"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/manifest.json",
+        "status_code": 200,
+        "bytes": 529,
+        "sample": {
+          "name": "Claude",
+          "short_name": "Claude",
+          "background_color": "hsl(49 26.8% 92%)",
+          "display": "standalone",
+          "scope": "/",
+          "start_url": "/",
+          "icons": [
+            {
+              "src": "images/icon-512x512.png",
+              "sizes": "512x512",
+              "type": "image/png",
+              "purpose": "any"
+            }
+          ],
+          "prefer_related_applications": true,
+          "related_applications": [
+            {
+              "platform": "play",
+              "url": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+              "id": "com.anthropic.claude"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "background_color",
+            "display",
+            "scope",
+            "start_url",
+            "icons",
+            "prefer_related_applications",
+            "related_applications"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url",
+            "url"
+          ]
+        }
+      },
+      {
+        "url": "https://support.claude.com/manifest.webmanifest",
+        "status_code": 200,
+        "bytes": 154,
+        "sample": {
+          "name": "Claude Help Center",
+          "short_name": "Claude Help Center",
+          "start_url": "/",
+          "display": "browser",
+          "icons": [
+            {
+              "src": "/assets/favicon",
+              "type": "image/png"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "start_url",
+            "display",
+            "icons"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url"
+          ]
+        }
+      },
+      {
+        "url": "https://claude.com/docs/llms.txt",
+        "status_code": 200,
+        "bytes": 75864,
+        "preview": "# Claude.ai Documentation\n\n- [Welcome](https://claude.com/docs/index.md): Connect Claude to your tools, teach it how your team works, and put it to work in Slack, on your desktop, in Microsoft 365, or through the Claude API.\n- [Connectors, skills, and plugins](https://claude.com/docs/extend/overview.md): Choose how to customize Claude: MCP connectors give it access to your tools, skills teach it how you do a task, and plugins package both as one install.\n- [Plugins](https://claude.com/docs/plugins/overview.md): Add plugins to Claude: what a plugin adds, where to find and install one, and where it's available across chat, Cowork, and Claude Code.\n- [Create a plugin with Claude](https://claude.com/docs/plugins/create-with-claude.md): Make a plugin for your own workflow from claude.ai or the desktop app without writing files: choose Create with Claude and answer Claude's questions.\n- [Share a plugin with teammates](https://claude.com/docs/plugins/share.md): Share a plugin you made with specific people in your Team or Enterprise organization, or publish it to your organization's library.\n- [Get started with connectors](https://claude.com/docs/connectors/getting-started.md): Connect Claude to an app or service from the Connectors directory, turn the connector on in a conversation, and manage or disconnect it later.\n- [Connectors directory](https://claude.com/docs/connectors/directory.md): Browse verified and community MCP connectors in the Connectors Directory, one catalog for cla",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://privacy.claude.com/manifest.webmanifest",
+        "status_code": 200,
+        "bytes": 166,
+        "sample": {
+          "name": "Anthropic Privacy Center",
+          "short_name": "Anthropic Privacy Center",
+          "start_url": "/",
+          "display": "browser",
+          "icons": [
+            {
+              "src": "/assets/favicon",
+              "type": "image/png"
+            }
+          ]
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "start_url",
+            "display",
+            "icons"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url"
+          ]
+        }
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/browserconfig.xml",
+        "status_code": 200,
+        "bytes": 234,
+        "preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<browserconfig>\n  <msapplication>\n    <tile>\n      <square150x150logo src=\"/favicons/mstile-150x150.png\"/>\n      <TileColor>transparent</TileColor>\n    </tile>\n  </msapplication>\n</browserconfig>",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/robots.txt",
+        "status_code": 200,
+        "bytes": 107,
+        "preview": "User-Agent: *\nSitemap: https://claude.com/sitemap.xml\nSitemap: https://claude.com/docs/sitemap.xml\nAllow: /",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/changelog/rss.xml",
+        "status_code": 200,
+        "bytes": 15430,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n    <title>Claude changelog</title>\n    <link>https://claude.com/changelog</link>\n    <description>New features, improvements and fixes across Claude.</description>\n    <language>en</language>\n    <lastBuildDate>Wed, 09 Dec 2026 20:11:58 GMT</lastBuildDate>\n    <atom:link href=\"https://claude.com/changelog/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>IP Allowlist API is now available in beta</title>\n      <link>https://claude.com/changelog/ip-allowlist-api-beta</link>\n      <guid>https://claude.com/changelog/ip-allowlist-api-beta</guid>\n      <pubDate>Wed, 09 Dec 2026 20:11:58 GMT</pubDate>\n    </item>\n    <item>\n      <title>Explore is now in beta</title>\n      <link>https://claude.com/changelog/explore-is-now-in-beta</link>\n      <guid>https://claude.com/changelog/explore-is-now-in-beta</guid>\n      <pubDate>Wed, 09 Dec 2026 18:01:03 GMT</pubDate>\n    </item>\n    <item>\n      <title>Centralized management is now generally available</title>\n      <link>https://claude.com/changelog/centralized-management-is-generally-available</link>\n      <guid>https://claude.com/changelog/centralized-management-is-generally-available</guid>\n      <pubDate>Wed, 09 Dec 2026 15:57:08 GMT</pubDate>\n    </item>\n    <item>\n      <title>Microsoft 365 connector write tools turning on by default</title>\n      <link>https://claude.com/changelog/microsoft-365-writ",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/resources/articles/rss.xml",
+        "status_code": 200,
+        "bytes": 17879,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n    <title>Claude articles</title>\n    <link>https://claude.com/resources/articles</link>\n    <description>News, announcements, and stories about Claude from Anthropic.</description>\n    <language>en</language>\n    <lastBuildDate>Wed, 09 Dec 2026 23:55:34 GMT</lastBuildDate>\n    <atom:link href=\"https://claude.com/resources/articles/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>Keep agents working while they wait for tools</title>\n      <link>https://claude.com/resources/articles/async-tools</link>\n      <guid>https://claude.com/resources/articles/async-tools</guid>\n      <pubDate>Wed, 09 Dec 2026 23:55:34 GMT</pubDate>\n    </item>\n    <item>\n      <title>Find and build on artifacts your coworkers share</title>\n      <link>https://claude.com/resources/articles/explore-artifacts</link>\n      <guid>https://claude.com/resources/articles/explore-artifacts</guid>\n      <pubDate>Wed, 09 Dec 2026 18:48:42 GMT</pubDate>\n    </item>\n    <item>\n      <title>Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)</title>\n      <link>https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</link>\n      <guid>https://claude.com/resources/articles/microsoft-purview-sensitivity-labels</guid>\n      <pubDate>Wed, 09 Dec 2026 16:57:07 GMT</pubDate>\n    </item>\n    <item>\n      <title>Claude Tag is now generally available in S",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://claude.com/resources/webinars/rss.xml",
+        "status_code": 200,
+        "bytes": 18882,
+        "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n    <title>Claude webinars</title>\n    <link>https://claude.com/resources/webinars</link>\n    <description>Live and recorded sessions about Claude with Anthropic and customer teams.</description>\n    <language>en</language>\n    <lastBuildDate>Thu, 03 Dec 2026 17:23:44 GMT</lastBuildDate>\n    <atom:link href=\"https://claude.com/resources/webinars/rss.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>Building Long-Running Agents for Finance with Rogo and Claude</title>\n      <link>https://claude.com/resources/webinars/building-long-running-agents-for-finance-with-rogo-and-claude</link>\n      <guid>https://claude.com/resources/webinars/building-long-running-agents-for-finance-with-rogo-and-claude</guid>\n      <pubDate>Thu, 03 Dec 2026 17:23:44 GMT</pubDate>\n    </item>\n    <item>\n      <title>From Claude Code to an AI-native SDLC</title>\n      <link>https://claude.com/resources/webinars/from-claude-code-to-an-ai-native-sdlc</link>\n      <guid>https://claude.com/resources/webinars/from-claude-code-to-an-ai-native-sdlc</guid>\n      <pubDate>Tue, 01 Dec 2026 22:45:56 GMT</pubDate>\n    </item>\n    <item>\n      <title>How legal teams can get started with Claude</title>\n      <link>https://claude.com/resources/webinars/how-legal-teams-can-get-started-with-claude</link>\n      <guid>https://claude.com/resources/webinars/how-legal-teams-can-get-started-with-c",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [
+      "https://claude.com/_next/static/chunks/a6dad97d9634a72d.js.map"
+    ],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [
+      {
+        "url": "https://claude.com/api/queue",
+        "status_code": 405
+      }
+    ],
+    "interesting_subdomains": [
+      "admin.claude.com",
+      "platform.claude.com"
+    ],
+    "katana_urls": [
+      "https://claude.com/solutions/life-sciences",
+      "https://claude.com/solutions/nonprofits",
+      "https://claude.com/solutions/life-sciences/ai-adoption-index",
+      "https://claude.com/solutions/small-business",
+      "https://claude.com/solutions/legal",
+      "https://claude.com/solutions/government",
+      "https://claude.com/solutions/manufacturing",
+      "https://claude.com/solutions/sales",
+      "https://claude.com/solutions/teachers",
+      "https://claude.com/solutions/healthcare",
+      "https://claude.com/solutions/static/chunks/069546286a79611a.js",
+      "https://claude.com/static/chunks/b6beb1d770bc46b7.js",
+      "https://claude.com/solutions/.com/4b8de823f83b78a60ea15fb2cd7051542fe178f1.json",
+      "https://claude.com/solutions/financial-services",
+      "https://claude.com/solutions/next/static/chunks/aabc65383ea44fd9.js",
+      "https://claude.com/solutions/nks/dd76d2212403293b.js",
+      "https://claude.com/static/chunks/b5a9b2bd46002bb5.js",
+      "https://claude.com/_next/static/chunks/440a08772fc6c86c.css",
+      "https://claude.com/_next/static/chunks/a7dbe0bde12c29f7.css",
+      "https://claude.com/_next/static/chunks/ea394f2ef05ca529.js",
+      "https://claude.com/_next/static/chunks/9639e2d7482a977e.js",
+      "https://claude.com/_next/static/chunks/62b5b69171614e0d.js",
+      "https://claude.com/_next/static/chunks/4169756a1f006107.js",
+      "https://claude.com/_next/static/chunks/3eb85ed729550711.js",
+      "https://claude.com/_next/static/chunks/turbopack-ee29462c326b1218.js",
+      "https://claude.com/_next/static/chunks/d96012bcfc98706a.js",
+      "https://claude.com/_next/static/chunks/73e3194f06db260e.js",
+      "https://claude.com/_next/static/chunks/a6dad97d9634a72d.js",
+      "https://claude.com/_next/static/",
+      "https://claude.com/icon.png%5C%5C%5C",
+      "https://en.wikipedia.org/wiki/Anthropic%5C%5C%5C",
+      "https://www.linkedin.com/company/anthropicresearch%5C%5C%5C",
+      "https://x.com/AnthropicAI%5C%5C%5C",
+      "https://github.com/anthropics%5C%5C%5C",
+      "https://x.com/claudeai%5C%5C%5C",
+      "https://www.linkedin.com/showcase/claude/%5C%5C%5C",
+      "https://www.instagram.com/claudeai%5C%5C%5C",
+      "http://www.w3.org/2000/svg%5C",
+      "https://claude.ai/new%5C",
+      "https://claude.com/_next/static/chunks/d925399f971843e5.js",
+      "https://claude.com/_next/static/chunks/0a71edb5c9f131e2.js",
+      "https://claude.com/_next/static/chunks/1d94ab851e2bf9c3.js",
+      "https://claude.com/_next/static/chunks/641e7b42a02352de.js",
+      "https://claude.com/_next/static/chunks/aabc65383ea44fd9.js",
+      "https://claude.com/_next/static/chunks/75d5747d8c8b5dee.js",
+      "https://claude.com/_next/static/chunks/db247452763d754a.js",
+      "https://claude.com/_next/static/chunks/25372baeccf97330.js",
+      "https://claude.com/_next/static/chunks/fb4b303e483e8c3f.css",
+      "https://claude.com/_next/static/chunks/9a9e76a7a4f976cc.css",
+      "https://claude.com/_next/static/chunks/d61736465df35b36.css",
+      "https://claude.com/static/chunks/chunks/1913bcf3a122d9f0.css",
+      "https://claude.com/_next/static/chunks/dacb6cfb076d7e5a.css",
+      "https://claude.com/_next/static/chunks/06285e26789fe80c.css",
+      "https://claude.com/_next/static/chunks/fa44674c08577730.css",
+      "https://claude.com/_next/static/chunks/f676a2bc00146125.css",
+      "https://claude.com/_next/static/chunks/06a7eb658fac9763.css",
+      "https://claude.com/_next/static/chunks/cf745c4b3f3ac840.css",
+      "https://claude.com/_next/static/chunks/f2978ed852d5142f.css",
+      "https://claude.com/_next/static/chunks/204bb0973f0559c5.css",
+      "https://claude.com/_next/static/chunks/cd68b9c21b812130.css",
+      "https://claude.com/_next/static/chunks/460a3a2ec566ba0d.css",
+      "https://claude.com/_next/static/chunks/c66465a02e9323a6.css",
+      "https://claude.com/_next/static/chunks/034c0d400ac5dcdc.css",
+      "https://claude.com/_next/static/chunks/4be8285ac2227a29.css",
+      "https://claude.com/_next/static/chunks/d821f94981249a47.css",
+      "https://claude.com/_next/static/chunks/ec70a27f45b5265a.css",
+      "https://claude.com/_next/static/chunks/195c2e474ca3e6f7.css",
+      "https://claude.com/static/chunks/chunks/b6beb1d770bc46b7.js",
+      "https://claude.com/_next/static/chunks/8cb17d4497d1d7ad.js",
+      "https://claude.com/_next/static/chunks/1913bcf3a122d9f0.css",
+      "https://claude.com/_next/static/chunks/d6e121e3cd15ed1a.js",
+      "https://claude.com/_next/static/chunks/b5a9b2bd46002bb5.js",
+      "https://claude.com/_next/static/chunks/eaee755ba1b8b52d.js",
+      "https://claude.com/_next/static/chunks/4f3a91934cbe6d2b.js",
+      "https://claude.com/_next/static/chunks/b6beb1d770bc46b7.js",
+      "https://claude.com/_next/static/chunks/b1b901fa7edeaac9.js",
+      "https://claude.com/_next/static/chunks/a7a20e0cd1629b3f.js",
+      "https://claude.com/_next/static/chunks/dd76d2212403293b.js",
+      "https://claude.com/_next/static/chunks/069546286a79611a.js",
+      "https://claude.com/_next/static/chunks/be56b549d0643322.js",
+      "https://claude.com/_next/static/chunks/feabc06d2617805f.js",
+      "https://claude.com/_next/static/chunks/ce1b7228a410f31f.js",
+      "https://claude.com/_next/static/chunks/d1db36258817cef9.js",
+      "https://claude.com/_next/static/chunks/1e02eac878f00b5e.js",
+      "https://claude.com/_next/static/chunks/efb4c9e86fdb1876.js",
+      "https://www.youtube.com/@anthropic-ai%5C%5C%5C",
+      "https://www.youtube.com/@claude%5C%5C%5C",
+      "https://claude.com/solutions/ks/b6beb1d770bc46b7.js",
+      "https://claude.com/4f3a91934cbe6d2b.js",
+      "https://claude.com/75d5747d8c8b5dee.js",
+      "https://claude.com/static/chunks/chunks/b5a9b2bd46002bb5.js",
+      "https://claude.com/_next/",
+      "https://www.linkedin.com/company/anthropic",
+      "https://claude.com/solutions/.com/solutions/.com/4b8de823f83b78a60ea15fb2cd7051542fe178f1.json",
+      "https://claude.com/solutions/.com/static/chunks/75d5747d8c8b5dee.js",
+      "https://claude.com/solutions/.com/Legal/Playbook.do",
+      "https://claude.com/solutions/nks/1d94ab851e2bf9c3.js",
+      "https://x.com/Anthr",
+      "https://claude.com/solutions/static/chunks/solutions/static/chunks/069546286a79611a.js",
+      "https://claude.com/solutions/static/chunks/Legal/Playbook.do"
+    ],
+    "sourcemaps_unpacked": 1,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [],
+    "gitleaks_findings": [],
+    "retire_findings": [],
+    "graphql_ops": [
+      {
+        "file": "",
+        "ops": []
+      }
+    ],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://a.claude.com/isolated-segment.html?v=a72f7ad5f27e",
+        "status_code": 200,
+        "content_length": 34767
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/0a71edb5c9f131e2.js",
+        "status_code": 200,
+        "content_length": 39141
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/0cc6b95ca63a509c.js",
+        "status_code": 200,
+        "content_length": 32550
+      },
+      {
+        "url": "https://academy.claude.com/use-cases",
+        "status_code": 200,
+        "content_length": 106376
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/1e02eac878f00b5e.js",
+        "status_code": 200,
+        "content_length": 59034
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/1d94ab851e2bf9c3.js",
+        "status_code": 200,
+        "content_length": 24326
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/25372baeccf97330.js",
+        "status_code": 200,
+        "content_length": 12032
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/1ed3d30925c1ba0d.js",
+        "status_code": 200,
+        "content_length": 28357
+      },
+      {
+        "url": "https://academy.claude.com/tutorials",
+        "status_code": 200,
+        "content_length": 156264
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/54713cbec7d80c07.js",
+        "status_code": 200,
+        "content_length": 27072
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/36e5636e04f35149.js",
+        "status_code": 200,
+        "content_length": 34099
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/4169756a1f006107.js",
+        "status_code": 200,
+        "content_length": 84651
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/3eb85ed729550711.js",
+        "status_code": 200,
+        "content_length": 40408
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/069546286a79611a.js",
+        "status_code": 200,
+        "content_length": 112952
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/641e7b42a02352de.js",
+        "status_code": 200,
+        "content_length": 69982
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/4f3a91934cbe6d2b.js",
+        "status_code": 200,
+        "content_length": 64410
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/73e3194f06db260e.js",
+        "status_code": 200,
+        "content_length": 30772
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/986e93bba144f0d9.js",
+        "status_code": 200,
+        "content_length": 24029
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/75d5747d8c8b5dee.js",
+        "status_code": 200,
+        "content_length": 42256
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/9639e2d7482a977e.js",
+        "status_code": 200,
+        "content_length": 43225
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/8cb17d4497d1d7ad.js",
+        "status_code": 200,
+        "content_length": 10912
+      },
+      {
+        "url": "https://academy.claude.com/",
+        "status_code": 200,
+        "content_length": 157500
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/9b0604c2e3406959.js",
+        "status_code": 200,
+        "content_length": 64818
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/ac5e753231af84ee.js",
+        "status_code": 200,
+        "content_length": 22445
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/a7a20e0cd1629b3f.js",
+        "status_code": 200,
+        "content_length": 50404
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d6e121e3cd15ed1a.js",
+        "status_code": 200,
+        "content_length": 18558
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d1db36258817cef9.js",
+        "status_code": 200,
+        "content_length": 23814
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d925399f971843e5.js",
+        "status_code": 200,
+        "content_length": 17211
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/b6beb1d770bc46b7.js",
+        "status_code": 200,
+        "content_length": 49359
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/b1b901fa7edeaac9.js",
+        "status_code": 200,
+        "content_length": 26750
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/a6dad97d9634a72d.js",
+        "status_code": 200,
+        "content_length": 112594
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/62b5b69171614e0d.js",
+        "status_code": 200,
+        "content_length": 223554
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/ce1b7228a410f31f.js",
+        "status_code": 200,
+        "content_length": 55804
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/b5a9b2bd46002bb5.js",
+        "status_code": 200,
+        "content_length": 33119
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/be56b549d0643322.js",
+        "status_code": 200,
+        "content_length": 249210
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d88b61eb1e39fe5e.js",
+        "status_code": 200,
+        "content_length": 55804
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/aabc65383ea44fd9.js",
+        "status_code": 200,
+        "content_length": 89510
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/eaee755ba1b8b52d.js",
+        "status_code": 200,
+        "content_length": 30823
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/ea394f2ef05ca529.js",
+        "status_code": 200,
+        "content_length": 8685
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/db247452763d754a.js",
+        "status_code": 200,
+        "content_length": 35495
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d96012bcfc98706a.js",
+        "status_code": 200,
+        "content_length": 283
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/feabc06d2617805f.js",
+        "status_code": 200,
+        "content_length": 62146
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/c0c3bfbee1f042df.js",
+        "status_code": 200,
+        "content_length": 264479
+      },
+      {
+        "url": "https://academy.claude.com/courses",
+        "status_code": 200,
+        "content_length": 663737
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/efb4c9e86fdb1876.js",
+        "status_code": 200,
+        "content_length": 95056
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/dd76d2212403293b.js",
+        "status_code": 200,
+        "content_length": 329537
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/fda3e4e5be0921a7.js",
+        "status_code": 200,
+        "content_length": 329537
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/turbopack-ee29462c326b1218.js",
+        "status_code": 200,
+        "content_length": 10269
+      },
+      {
+        "url": "https://claude.com/",
+        "status_code": 200,
+        "content_length": 506029
+      },
+      {
+        "url": "https://claude.com/changelog/async-tools-keep-claude-working",
+        "status_code": 200,
+        "content_length": 349685
+      },
+      {
+        "url": "https://claude.com/changelog/1password-for-claude",
+        "status_code": 200,
+        "content_length": 358109
+      },
+      {
+        "url": "https://claude.com/changelog/ant-apply",
+        "status_code": 200,
+        "content_length": 349902
+      },
+      {
+        "url": "https://claude.com/changelog/analytics-chat",
+        "status_code": 200,
+        "content_length": 289754
+      },
+      {
+        "url": "https://claude.com/changelog/artifacts-for-claude-code-zero-data-retention",
+        "status_code": 200,
+        "content_length": 354471
+      },
+      {
+        "url": "https://claude.com/changelog/api-rate-limits-raised",
+        "status_code": 200,
+        "content_length": 353260
+      },
+      {
+        "url": "https://claude.com/changelog/api-version-2026-10-21",
+        "status_code": 200,
+        "content_length": 355301
+      },
+      {
+        "url": "https://claude.com/changelog/agent-skills-agentic-ai-foundation",
+        "status_code": 200,
+        "content_length": 351809
+      },
+      {
+        "url": "https://claude.com/api/country",
+        "status_code": 200,
+        "content_length": 16
+      },
+      {
+        "url": "https://claude.com/changelog/access-transparency",
+        "status_code": 200,
+        "content_length": 346126
+      },
+      {
+        "url": "https://claude.com/changelog/analytics-api-cost-beta",
+        "status_code": 200,
+        "content_length": 313486
+      },
+      {
+        "url": "https://claude.com/changelog/background-mcp-tasks-come-to-claude-code-on-the-web",
+        "status_code": 200,
+        "content_length": 352141
+      },
+      {
+        "url": "https://claude.com/changelog/analytics-api-session-counting",
+        "status_code": 200,
+        "content_length": 353680
+      },
+      {
+        "url": "https://claude.com/changelog/api-key-expiration",
+        "status_code": 200,
+        "content_length": 356308
+      },
+      {
+        "url": "https://claude.com/changelog/admin-api-enterprise-user-management",
+        "status_code": 200,
+        "content_length": 354913
+      },
+      {
+        "url": "https://claude.com/changelog/artifacts-for-legal",
+        "status_code": 200,
+        "content_length": 353587
+      },
+      {
+        "url": "https://claude.com/changelog/auto-mode-setup-on-cloud-providers",
+        "status_code": 200,
+        "content_length": 351763
+      },
+      {
+        "url": "https://claude.com/changelog/admin-api-in-cli-and-sdks",
+        "status_code": 200,
+        "content_length": 353197
+      },
+      {
+        "url": "https://claude.com/changelog/block-files-and-email-by-sensitivity-label",
+        "status_code": 200,
+        "content_length": 359094
+      },
+      {
+        "url": "https://claude.com/changelog",
+        "status_code": 200,
+        "content_length": 729337
+      },
+      {
+        "url": "https://claude.com/changelog/cards-come-to-iphone-and-android",
+        "status_code": 200,
+        "content_length": 347795
+      },
+      {
+        "url": "https://claude.com/changelog/cache-diagnostics-beta",
+        "status_code": 200,
+        "content_length": 317032
+      },
+      {
+        "url": "https://claude.com/changelog/browser-use-tool",
+        "status_code": 200,
+        "content_length": 355795
+      },
+      {
+        "url": "https://claude.com/changelog/cache-diagnostics-out-of-beta",
+        "status_code": 200,
+        "content_length": 351808
+      },
+      {
+        "url": "https://claude.com/changelog/claude-academy",
+        "status_code": 200,
+        "content_length": 353902
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-code-mode",
+        "status_code": 200,
+        "content_length": 354359
+      },
+      {
+        "url": "https://claude.com/changelog/claude-certifications",
+        "status_code": 200,
+        "content_length": 357542
+      },
+      {
+        "url": "https://claude.com/changelog/centralized-management-is-generally-available",
+        "status_code": 200,
+        "content_length": 351897
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-cloud-sessions-generally-available",
+        "status_code": 200,
+        "content_length": 353041
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-goal-command",
+        "status_code": 200,
+        "content_length": 314875
+      },
+      {
+        "url": "https://claude.com/changelog/claude-api-adds-ramp-limits",
+        "status_code": 200,
+        "content_length": 351319
+      },
+      {
+        "url": "https://claude.com/changelog/centralized-management",
+        "status_code": 200,
+        "content_length": 355966
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-denied-models",
+        "status_code": 200,
+        "content_length": 352193
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-cloud-sessions-custom-roles",
+        "status_code": 200,
+        "content_length": 354458
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-diff-panel",
+        "status_code": 200,
+        "content_length": 350963
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-block-outside-edits",
+        "status_code": 200,
+        "content_length": 353837
+      },
+      {
+        "url": "https://claude.com/changelog/claude-apps-gateway",
+        "status_code": 200,
+        "content_length": 351971
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-desktop-themes",
+        "status_code": 200,
+        "content_length": 351319
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-agent-view",
+        "status_code": 200,
+        "content_length": 314816
+      },
+      {
+        "url": "https://claude.com/changelog/chrome-side-panel-is-cowork",
+        "status_code": 200,
+        "content_length": 355984
+      },
+      {
+        "url": "https://claude.com/changelog/claude-auto-connect-is-generally-available",
+        "status_code": 200,
+        "content_length": 349255
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-idle-compaction",
+        "status_code": 200,
+        "content_length": 353128
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-fast-mode-google-cloud",
+        "status_code": 200,
+        "content_length": 355210
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-auto-mode-default",
+        "status_code": 200,
+        "content_length": 355148
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-dynamic-workflows",
+        "status_code": 200,
+        "content_length": 326691
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-managed-mcp-servers",
+        "status_code": 200,
+        "content_length": 349470
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-artifacts-beta",
+        "status_code": 200,
+        "content_length": 355448
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-deny-instead-of-prompting",
+        "status_code": 200,
+        "content_length": 351770
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-max-effort-level",
+        "status_code": 200,
+        "content_length": 350421
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-mcp-tasks",
+        "status_code": 200,
+        "content_length": 352507
+      },
+      {
+        "url": "https://claude.com/changelog/claude-code-model-picker-setting",
+        "status_code": 200,
+        "content_length": 355239
+      }
+    ],
+    "ferox_findings": [
+      {
+        "url": "https://claude.com/images/icon-512x512.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/custom/claude-ai/b857db804a3a9481/desktop-app-nav.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/custom/claude-ai/46cea86db79edd29/style.css",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/claude-science-in-claude/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/skills/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/index.md",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/claude-science/changelog",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/plugins/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/connectors/microsoft/365",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/sitemap.xml",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/c0c3bfbee1f042df.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d96012bcfc98706a.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/connectors/getting-started",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/icon.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/claude-science/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/media/AnthropicSerif_Roman_Web-s.p.c28786b4.woff2",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/a6dad97d9634a72d.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/aabc65383ea44fd9.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/media/AnthropicMono_Roman_Web-s.p.80d4607c.woff2",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/4169756a1f006107.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/ea394f2ef05ca529.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/cowork/changelog",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/connectors/custom/add-unlisted",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/assets/rolldown-runtime-Bjp52BOI.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-32x32.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-16x16.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/product/claude-science",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/ja",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/db247452763d754a.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/assets/index-CbursXAd.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/manifest.json",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/robots.txt",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/440a08772fc6c86c.css",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/claude-science/migration-faq",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/claude-tag/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/assets",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/apple-touch-icon.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/contact-sales",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/assets/index-Cjx39xnB.css",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/third-party/claude-desktop/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/browserconfig.xml",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/office-agents/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon.ico",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon-16x16.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/teachers",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/partners/powered-by-claude",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/import-memory",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d61736465df35b36.css",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/3eb85ed729550711.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/9639e2d7482a977e.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/cowork/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/government/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/llms.txt",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/customer-support",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/d925399f971843e5.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/extend/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/android-chrome-192x192.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/connectors/directory",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/android-chrome-192x192.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon/favicon-32x32.png",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/mintlify-assets/_mintlify/favicons/claude-ai/zHw4o4W7dZma2XXV/_generated/favicon-dark/favicon.ico",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/platform/claude-managed-agents",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/education",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/customers",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/pricing",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/government",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/programs/startups",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/coding",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/icon.svg",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/community",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/changelog",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/regional-compliance",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/product/code-review",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/healthcare",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/partners/claude-on-aws",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/product/tag",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/product/claude-code",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/build/overview",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/sitemap.xml",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/partners/microsoft-foundry",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/6f51ea12f7706d3a.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/programs/campus",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/financial-services",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/cba4debf61d9aa02.css",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/1586d2f390fb260e.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/8abcd92446424817.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/3fbc10eb9e222d1e.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/de",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/resources/webinars",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/_mintlify/assets/initial-vendor-D821y0sQ.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/check-files",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/docs/third-party/claude-desktop/configuration-changelog",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/financial-advisors",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/programs/frontier-academy",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/small-business",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/programs/team-plan-for-scientists",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/solutions/cybersecurity",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/feabc06d2617805f.js",
+        "status": 200,
+        "target": "https://claude.com"
+      },
+      {
+        "url": "https://claude.com/_next/static/chunks/eaee755ba1b8b52d.js",
+        "status": 200,
+        "target": "https://claude.com"
+      }
+    ],
+    "brute_subs_new": 11,
+    "alterx_subs_new": 0
+  }
+}
