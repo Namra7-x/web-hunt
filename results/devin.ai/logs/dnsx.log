@@ -1,0 +1,6 @@
+$ dnsx -l results/devin.ai/brute_probe.txt -silent -a -json -o results/devin.ai/brute_probe.jsonl
+exit=0
+$ dnsx -l results/devin.ai/brute_candidates.txt -silent -a -json -o results/devin.ai/brute_resolved.jsonl
+exit=0
+$ dnsx -l results/devin.ai/subdomains_all.txt -silent -a -json -o results/devin.ai/dnsx.jsonl
+exit=0

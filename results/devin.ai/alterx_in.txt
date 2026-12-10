@@ -1,0 +1,10 @@
+auth.devin.ai
+marketplace.devin.ai
+support.devin.ai
+static.devin.ai
+status.devin.ai
+docs.devin.ai
+www.devin.ai
+api.devin.ai
+app.devin.ai
+api-internal.devin.ai

@@ -1,0 +1,1738 @@
+{
+  "files_parsed": 121,
+  "files_failed": 57,
+  "chunk_refs": [
+    "../textures/synthesise.js",
+    "./BotSettingsPage-D4K_P4M2.js",
+    "./BotSettingsPane-D-KGRKot.js",
+    "./PerforcePage-lTweZdHL.js",
+    "./VoiceCallButton-oHGUEDfU.js",
+    "./app-initial-0smhVXPe.js",
+    "./app-initial-17rmNHMi.js",
+    "./app-initial-6NfyF0Ym.js",
+    "./app-initial-7thdckxS.js",
+    "./app-initial-BHA_5EdN.js",
+    "./app-initial-BSB0Ihnz.js",
+    "./app-initial-BWH9HR_x.js",
+    "./app-initial-Bf--k94N.js",
+    "./app-initial-Bhlg0HPB.js",
+    "./app-initial-Bse4Mc1p.js",
+    "./app-initial-BvXHtVbM.js",
+    "./app-initial-C15cYRTB.js",
+    "./app-initial-C1JSNvBW.js",
+    "./app-initial-CCPN5XQl.js",
+    "./app-initial-Ciu0H9M8.js",
+    "./app-initial-Ctvyslcn.js",
+    "./app-initial-Cv-n_fDR.js",
+    "./app-initial-CwgkChn1.js",
+    "./app-initial-CworYSz5.js",
+    "./app-initial-DAGqD8Rr.js",
+    "./app-initial-DBcvmVpS.js",
+    "./app-initial-DGrJLa0P.js",
+    "./app-initial-DIEgqIpk.js",
+    "./app-initial-DM5cFTxe.js",
+    "./app-initial-DaC3uK9U.js",
+    "./app-initial-DcCEjBsy.js",
+    "./app-initial-Dme1FdxO.js",
+    "./app-initial-DwGV5KHi.js",
+    "./app-initial-NzNt07U8.js",
+    "./app-initial-P4riOd6A.js",
+    "./app-initial-QI2UKoDK.js",
+    "./app-initial-R18rCbEE.js",
+    "./app-initial-TK_4LbQu.js",
+    "./app-initial-YAKUAxjE.js",
+    "./app-initial-hsv3CBkS.js",
+    "./app-initial-yNl2_F2x.js",
+    "./central-icons-DLwA4_nm.js",
+    "./de-BU0BgU1i.js",
+    "./de-CJGe4c09.js",
+    "./engine-BihBM9zI.js",
+    "./es-B3_WnS8n.js",
+    "./es-aJdvr8Ia.js",
+    "./field-texels.js",
+    "./ja-CCv71Jcx.js",
+    "./ja-D2Vm9cLN.js",
+    "./lib-initial-B6WMeD6t.js",
+    "./lib-initial-BP0fglOZ.js",
+    "./lib-initial-BYbV8VCB.js",
+    "./lib-initial-BYytuwSJ.js",
+    "./lib-initial-BpdPJ1tR.js",
+    "./lib-initial-C-F3xcQm.js",
+    "./lib-initial-CIksmre3.js",
+    "./lib-initial-D7hGAjU1.js",
+    "./lib-initial-DUf2iByf.js",
+    "./lib-initial-D_NYHLpB.js",
+    "./lib-initial-DhHSoEkX.js",
+    "./lib-initial-brPWSmV8.js",
+    "./pt-C3fW65bo.js",
+    "./pt-O8g_1UZI.js",
+    "./rolldown-runtime-C0FnF6B9.js",
+    "/_next/static/immutable/media/bake.worker.10zjxjo74j816.js",
+    "assets/AccessGroupRow-1dHRF8Hs.js",
+    "assets/AddSecret-BiicS5ow.js",
+    "assets/AnalyticsCartesianChart-DfD4_S1g.js",
+    "assets/AnalyticsCartesianChartUtils-C13DZSzZ.js",
+    "assets/BotAvatarPicker-DMEr7Hal.js",
+    "assets/BotBudget-C627llZx.js",
+    "assets/BotSettingsPage-D4K_P4M2.js",
+    "assets/BotSettingsPane-D-KGRKot.js",
+    "assets/ChatgptConnectCta-C3PCY0mp.js",
+    "assets/DashboardQueryStatus-D-WkB9nC.js",
+    "assets/IconBubble2-DsONgypp.js",
+    "assets/IconVolumeOff-DTE-JIp6.js",
+    "assets/InvocationSparkline-DZ5SNsEq.js",
+    "assets/MemberLimitCells-Bgu0rVnj.js",
+    "assets/OncallSignInChecklist-DZtJ0IPa.js",
+    "assets/Page-BqwDWRCu.js",
+    "assets/PartialDayMarker-CJR7Y6NV.js",
+    "assets/PerforcePage-lTweZdHL.js",
+    "assets/PeriodComparisonChart-CPsvAfTG.js",
+    "assets/VoiceCallButton-oHGUEDfU.js",
+    "assets/analytics-primitives-Dr9U7d7x.js",
+    "assets/analyticsDashboardTelemetry-Dbvqm4h1.js",
+    "assets/app-initial-0smhVXPe.js",
+    "assets/app-initial-17rmNHMi.js",
+    "assets/app-initial-6NfyF0Ym.js",
+    "assets/app-initial-7thdckxS.js",
+    "assets/app-initial-B5HsLz1Z.js",
+    "assets/app-initial-BHA_5EdN.js",
+    "assets/app-initial-BSB0Ihnz.js",
+    "assets/app-initial-BWH9HR_x.js",
+    "assets/app-initial-Bcissxx0.js",
+    "assets/app-initial-Bf--k94N.js",
+    "assets/app-initial-Bf-uZerl.js",
+    "assets/app-initial-Bhlg0HPB.js",
+    "assets/app-initial-Bse4Mc1p.js",
+    "assets/app-initial-BvXHtVbM.js",
+    "assets/app-initial-C15cYRTB.js",
+    "assets/app-initial-C1JSNvBW.js",
+    "assets/app-initial-CCPN5XQl.js",
+    "assets/app-initial-Ciu0H9M8.js",
+    "assets/app-initial-Cn44txQs.js",
+    "assets/app-initial-Ctvyslcn.js",
+    "assets/app-initial-Cv-n_fDR.js",
+    "assets/app-initial-CwgkChn1.js",
+    "assets/app-initial-CworYSz5.js",
+    "assets/app-initial-D0igdOBa.js",
+    "assets/app-initial-DAGqD8Rr.js",
+    "assets/app-initial-DBcvmVpS.js",
+    "assets/app-initial-DGrJLa0P.js",
+    "assets/app-initial-DIEgqIpk.js",
+    "assets/app-initial-DM5cFTxe.js",
+    "assets/app-initial-DaC3uK9U.js",
+    "assets/app-initial-DcCEjBsy.js",
+    "assets/app-initial-Dme1FdxO.js",
+    "assets/app-initial-DwGV5KHi.js",
+    "assets/app-initial-LEPc_buO.js",
+    "assets/app-initial-NzNt07U8.js",
+    "assets/app-initial-P4riOd6A.js",
+    "assets/app-initial-QI2UKoDK.js",
+    "assets/app-initial-R18rCbEE.js",
+    "assets/app-initial-TK_4LbQu.js",
+    "assets/app-initial-YAKUAxjE.js",
+    "assets/app-initial-c05Z99XL.js",
+    "assets/app-initial-hsv3CBkS.js",
+    "assets/app-initial-yNl2_F2x.js",
+    "assets/central-icons-DLwA4_nm.js",
+    "assets/codeium_common_pb-DFzk9UIu.js",
+    "assets/de-BU0BgU1i.js",
+    "assets/de-CJGe4c09.js",
+    "assets/engine-BihBM9zI.js",
+    "assets/es-B3_WnS8n.js",
+    "assets/es-aJdvr8Ia.js",
+    "assets/git-providers-C9ry-nOE.js",
+    "assets/home-lib-CFByxuEo.js",
+    "assets/home-lib-DgRtau8V.js",
+    "assets/home-page-B2rEwHRP.js",
+    "assets/home-page-B9aDM7KJ.js",
+    "assets/home-page-Cmq_KVa-.js",
+    "assets/home-page-D7soSrCr.js",
+    "assets/home-page-DSOxuvJR.js",
+    "assets/ja-CCv71Jcx.js",
+    "assets/ja-D2Vm9cLN.js",
+    "assets/lib-initial-B6WMeD6t.js",
+    "assets/lib-initial-BP0fglOZ.js",
+    "assets/lib-initial-BYbV8VCB.js",
+    "assets/lib-initial-BYytuwSJ.js",
+    "assets/lib-initial-BpdPJ1tR.js",
+    "assets/lib-initial-C-F3xcQm.js",
+    "assets/lib-initial-C4UzjphY.js",
+    "assets/lib-initial-CIksmre3.js",
+    "assets/lib-initial-D7hGAjU1.js",
+    "assets/lib-initial-DBYXBoH5.js",
+    "assets/lib-initial-DUf2iByf.js",
+    "assets/lib-initial-D_NYHLpB.js",
+    "assets/lib-initial-DhHSoEkX.js",
+    "assets/lib-initial-brPWSmV8.js",
+    "assets/pt-C3fW65bo.js",
+    "assets/pt-O8g_1UZI.js",
+    "assets/rolldown-runtime-C0FnF6B9.js",
+    "assets/session-panes-B7_e7iYI.js",
+    "assets/session-panes-BDi6Xp8t.js",
+    "assets/session-panes-BQR8oD2Z.js",
+    "assets/session-panes-BbvY-0Xv.js",
+    "assets/session-panes-BmIwhc6r.js",
+    "assets/session-panes-BmX8Q_Ew.js",
+    "assets/session-panes-Bo8F5VR9.js",
+    "assets/session-panes-C47qcCeW.js",
+    "assets/session-panes-CD8mXZp4.js",
+    "assets/session-panes-CYWsJagA.js",
+    "assets/session-panes-CgSuLcA_.js",
+    "assets/session-panes-ChCCVr1i.js",
+    "assets/session-panes-D-kJpf2H.js",
+    "assets/session-panes-D22QE1UP.js",
+    "assets/session-panes-D9ug7Z1D.js",
+    "assets/session-panes-DKx-aqe4.js",
+    "assets/session-panes-DZQFbbNF.js",
+    "assets/session-panes-D_K-6L1E.js",
+    "assets/session-panes-DbcLMrhy.js",
+    "assets/session-panes-aYkuB8ru.js",
+    "assets/session-panes-imZWcEU-.js",
+    "assets/session-panes-lib-C8FqM9s4.js",
+    "assets/session-panes-lib-DTwXowaJ.js",
+    "assets/stat-card-BG56AH7z.js",
+    "assets/stats-row-Mu7wIbes.js",
+    "assets/useMemoryDriveFiles-B_NdO4q9.js",
+    "assets/usePersonalOwner-CbO8gFVZ.js",
+    "assets/useSecretAccessConfig-CHLjIltq.js",
+    "assets/useServiceUserAccessConfig-CJT-HiNj.js",
+    "assets/user_analytics_pb-CaDidPyz.js",
+    "static/immutable/chunks/0--ksbq7kxdfi.js",
+    "static/immutable/chunks/00tu-p21aq7ul.js",
+    "static/immutable/chunks/017owgbgk6dld.js",
+    "static/immutable/chunks/01_nl7v8gl_x5.js",
+    "static/immutable/chunks/01cmbn9pr0c6v.js",
+    "static/immutable/chunks/01yf2shs89k2v.js",
+    "static/immutable/chunks/028vn1oj4gsjb.js",
+    "static/immutable/chunks/03o6281460871.js",
+    "static/immutable/chunks/0478c5c49c2zq.js",
+    "static/immutable/chunks/083t3eq_jv4yv.js",
+    "static/immutable/chunks/097ogv6-eb3rr.js",
+    "static/immutable/chunks/09rclyptlzg94.js",
+    "static/immutable/chunks/0becuiwvvaljp.js",
+    "static/immutable/chunks/0didm3np91c7t.js",
+    "static/immutable/chunks/0ef8xgdqoph2m.js",
+    "static/immutable/chunks/0ehjvcdxg8hup.js",
+    "static/immutable/chunks/0fdwz8wyi25to.js",
+    "static/immutable/chunks/0kfsowbmzuy77.js",
+    "static/immutable/chunks/0nmqj1kpoaunj.js",
+    "static/immutable/chunks/0op88l09efddu.js",
+    "static/immutable/chunks/0pbah0ont1sch.js",
+    "static/immutable/chunks/0qwjq-fekr5yv.js",
+    "static/immutable/chunks/0srnfb0sggnbq.js",
+    "static/immutable/chunks/0tm-xw56c05dc.js",
+    "static/immutable/chunks/0vbrnh49okxrb.js",
+    "static/immutable/chunks/0w_yy-yfrbs6t.js",
+    "static/immutable/chunks/0wyh0anlh6dgy.js",
+    "static/immutable/chunks/0z6o6nymu70gp.js",
+    "static/immutable/chunks/0zas3l11lp_91.js",
+    "static/immutable/chunks/0zptgirs88uzv.js",
+    "static/immutable/chunks/1-q1r87u2r-lr.js",
+    "static/immutable/chunks/107hl12ptygtk.js",
+    "static/immutable/chunks/12nnjjopxqaiu.js",
+    "static/immutable/chunks/12obmbi234803.js",
+    "static/immutable/chunks/16cold7wth_mo.js",
+    "static/immutable/chunks/19xi2hf9m_5qj.js",
+    "static/immutable/chunks/1_no3b7laj_mv.js",
+    "static/immutable/chunks/1a5forlalzwmt.js",
+    "static/immutable/chunks/1ac4g980dkgif.js",
+    "static/immutable/chunks/1cp7drywikc8c.js",
+    "static/immutable/chunks/1f31iygdbuvwr.js",
+    "static/immutable/chunks/1fhcqvilmff90.js",
+    "static/immutable/chunks/1g88s3trgwdu-.js",
+    "static/immutable/chunks/1hugnwkba432r.js",
+    "static/immutable/chunks/1ipwbua2dfq8n.js",
+    "static/immutable/chunks/1no7lfp5pbu41.js",
+    "static/immutable/chunks/1of72loy0lxkp.js",
+    "static/immutable/chunks/1okl0xpjs48us.js",
+    "static/immutable/chunks/1ot_aqc9x-g9j.js",
+    "static/immutable/chunks/1t8knat0hky86.js",
+    "static/immutable/chunks/1teblp1h-0oi1.js",
+    "static/immutable/chunks/1xjkhbgka-zsl.js",
+    "static/immutable/chunks/1xtu10a4srhyg.js",
+    "static/immutable/chunks/1y65v6kwnsoxm.js",
+    "static/immutable/chunks/2-bwvzo2lg2k8.js",
+    "static/immutable/chunks/225aje5djytmg.js",
+    "static/immutable/chunks/22tguvmfkllkf.js",
+    "static/immutable/chunks/27-8qsc8w42wl.js",
+    "static/immutable/chunks/27t5km_7ipjn9.js",
+    "static/immutable/chunks/28y1oilwxx51c.js",
+    "static/immutable/chunks/2915uard33muz.js",
+    "static/immutable/chunks/2a6h6exrd-3q8.js",
+    "static/immutable/chunks/2aesmsukn1g7l.js",
+    "static/immutable/chunks/2arwxwqd7bskw.js",
+    "static/immutable/chunks/2c406ftp4vkbq.js",
+    "static/immutable/chunks/2e7yvo6vcbz5u.js",
+    "static/immutable/chunks/2eajddhi_z98x.js",
+    "static/immutable/chunks/2f6830njaca9s.js",
+    "static/immutable/chunks/2gylw8da86gb-.js",
+    "static/immutable/chunks/2j09oxvkxfiv0.js",
+    "static/immutable/chunks/2k8tlg90kr6a8.js",
+    "static/immutable/chunks/2mgrl38-89s5a.js",
+    "static/immutable/chunks/2mr67plzbkcmi.js",
+    "static/immutable/chunks/2nqqyy-6ffr3a.js",
+    "static/immutable/chunks/2rg-8m-f5t6c2.js",
+    "static/immutable/chunks/2sblmonx7nzgd.js",
+    "static/immutable/chunks/2xl6gnvl72tkf.js",
+    "static/immutable/chunks/2xyuxa83aobcg.js",
+    "static/immutable/chunks/3-3srtccvfagu.js",
+    "static/immutable/chunks/3-7mq67r0jv_b.js",
+    "static/immutable/chunks/300fd230eu1h7.js",
+    "static/immutable/chunks/30ow6e_y5ycyb.js",
+    "static/immutable/chunks/31apv9s3l7wyt.js",
+    "static/immutable/chunks/32b-xnyqos7z-.js",
+    "static/immutable/chunks/32xyp7ej1zubt.js",
+    "static/immutable/chunks/35x32vs24_g_k.js",
+    "static/immutable/chunks/36-6ogv2mqhaq.js",
+    "static/immutable/chunks/39yfe60f8-oty.js",
+    "static/immutable/chunks/3_0z-wzzzj40a.js",
+    "static/immutable/chunks/3a14iz7a808fl.js",
+    "static/immutable/chunks/3aab4lbmufi-5.js",
+    "static/immutable/chunks/3dgc_-8so08wu.js",
+    "static/immutable/chunks/3exernr_7f2t1.js",
+    "static/immutable/chunks/3fwaij3_v9aij.js",
+    "static/immutable/chunks/3geanf-v-u0-8.js",
+    "static/immutable/chunks/3gemn7l3r9-p0.js",
+    "static/immutable/chunks/3gswocwpa85un.js",
+    "static/immutable/chunks/3hpixkpj0by4p.js",
+    "static/immutable/chunks/3iekosiz6_c1d.js",
+    "static/immutable/chunks/3jxp0rop9byl1.js",
+    "static/immutable/chunks/3kbd7e5n7fmlt.js",
+    "static/immutable/chunks/3kmyrkoh8q9vm.js",
+    "static/immutable/chunks/3mwbc9ihj_d2w.js",
+    "static/immutable/chunks/3s__ho3a875qt.js",
+    "static/immutable/chunks/3ttvn545yazdf.js",
+    "static/immutable/chunks/3u3jkx_cjvbv5.js",
+    "static/immutable/chunks/3urot_xai-nr2.js",
+    "static/immutable/chunks/43_bde1cdlf8q.js"
+  ],
+  "sourcemap_urls": [],
+  "inline_sourcemaps": 0,
+  "routes": [
+    "/api/analytics/ingest",
+    "/api/analytics/reset",
+    "/api/privacy/opt-out",
+    "/api/v4/repos/",
+    "/api/windsurf/download-redirect?build=",
+    "/v1/JEyswVyX2LeEph31CuYGUE/script.js",
+    "/v1/site/b4b021de-a595-4d20-a2ad-5f1ba1678b06/signals.js"
+  ],
+  "data_urls": [],
+  "flag_sdks": [],
+  "env_maps": [],
+  "structural_maps": [],
+  "switch_maps": [],
+  "template_urls": [
+    "http://",
+    "http://_",
+    "http://localhost",
+    "http://redacted.invalid",
+    "http://www.w3.org/1998/Math/MathML",
+    "http://www.w3.org/1999/xlink",
+    "http://www.w3.org/2000/svg",
+    "http://www.w3.org/XML/1998/namespace",
+    "https://",
+    "https://${*}",
+    "https://${*}/api/v4/repos/${*}",
+    "https://${e}",
+    "https://${e}/commits/${t}",
+    "https://${i}/${*}",
+    "https://${n}/-/blob/${e}/${a}",
+    "https://${n}/blob/${e}/${a}",
+    "https://${r}",
+    "https://${t}",
+    "https://admin.devin.info",
+    "https://api.devin.ai",
+    "https://api.devinenterprise.com",
+    "https://api.hsforms.com/submissions/v3/integration/submit/46599998/${N}",
+    "https://api.hsforms.com/submissions/v3/integration/submit/46599998/${S}",
+    "https://devin.ai/blog/devin-review-2",
+    "https://github.com/${e}/${n}/pull/${i}",
+    "https://github.com/${e}/${t}/pull/${n}",
+    "https://github.com/${n}/${r}/pull/${i}",
+    "https://github.com/${n}/blob/${e}/${a}",
+    "https://github.com/${r}/blob/${s}/${a}#L${l}-L${i}",
+    "https://github.com/${t}",
+    "https://github.com/jesseweed/seti-ui/commit/2d6c5e68b4ded73c92dac291845ee44e1182d511",
+    "https://github.com/syntax-tree/hast-util-to-jsx-runtime",
+    "https://player.vimeo.com/video/${i}?h=00000000&autoplay=1",
+    "https://react.dev/errors/",
+    "https://windsurf.com/api/windsurf/download-redirect?build=${e}&isNext=${t}"
+  ],
+  "peer_arrays": [
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "items": [
+        "default",
+        "devin-2-0",
+        "devin-2-5",
+        "devin-0929-brocade"
+      ]
+    },
+    {
+      "file": "2a15549438207f5a_0w9k4jjtpy744.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "381b7f986cebd560_2g2_9vdcz07mg.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "39a584f6e7dc539d_0kxz_ll49f9w_.js",
+      "items": [
+        "text-h1",
+        "text-h2",
+        "text-h3",
+        "text-h4",
+        "text-18",
+        "text-16",
+        "text-14",
+        "text-12",
+        "text-mono-12"
+      ]
+    },
+    {
+      "file": "48ff55aa226fb051_3ao1p-j-l7gan.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "4bdf46674ec711d8_2-m10-3_h1rq3.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "5d2490bc142c9cc1_app-initial-BSB0Ihnz.js",
+      "items": [
+        "swe-2-medium",
+        "swe-2-high",
+        "swe-2-max",
+        "swe-2-priority-medium",
+        "swe-2-priority-high",
+        "swe-2-priority-max",
+        "swe-2-flash-medium",
+        "swe-2-flash-high",
+        "swe-2-flash-max",
+        "swe-2-flash-lightning-medium",
+        "swe-2-flash-lightning-high",
+        "swe-2-flash-lightning-max",
+        "opus-5-5",
+        "gpt-6-1-sol",
+        "gpt-6-sol",
+        "gpt-5-6",
+        "gpt-6-astra",
+        "swe-2-lightning-medium",
+        "swe-2-lightning-high",
+        "swe-2-lightning-max",
+        "fable-5-1"
+      ]
+    },
+    {
+      "file": "5e75f5d163a14c01_2dejy928etjr0.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "68169b02695d592f_2jgb1pz1wfvzh.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "771d898a09c2a03e_1cl64h65qdddt.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "784f8c725e4548d9_app-initial-Bf-uZerl.js",
+      "items": [
+        "text-10",
+        "text-11",
+        "text-12",
+        "text-13",
+        "text-14",
+        "text-15",
+        "text-16",
+        "text-17",
+        "text-18",
+        "text-20"
+      ]
+    },
+    {
+      "file": "7ac28b7672c09207_1i8k4thoc3aay.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "87511a80c7e4904f_0ihse_-ndhal_.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "8bb505e3ed245332_0hcnrh5-qkhch.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "9ec8199c6cf40bc4_2wykznc4dfejg.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+      "items": [
+        "Claude Fable 5.1",
+        "GPT-6 Astra",
+        "GPT-5.6 Sol",
+        "Claude Opus 5"
+      ]
+    },
+    {
+      "file": "9ece75f06978a7a0_1mujhb-_xxeo6.js",
+      "items": [
+        "SWE-2 High",
+        "GPT-5.6 Luna High Thinking",
+        "SWE-1.7 Medium",
+        "GLM-5.2 High",
+        "GPT-5.6 Sol High Thinking"
+      ]
+    },
+    {
+      "file": "a64e4a6d1a037551_0pi4qjxg1z6ja.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "c3be9107e8c50a47_app-initial-DIEgqIpk.js",
+      "items": [
+        "pr-5",
+        "pr-10",
+        "pr-16",
+        "pr-[88px]"
+      ]
+    },
+    {
+      "file": "c7b9ab48abc89e5c_2glvpv-3yqu68.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "cba52fdcc6890223_3vaj18oex1vjn.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "cc6e10dabac46014_2hy-h_ir3zn3m.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "d0a30a94dbcd4b20_1qyu_2vi3jnrh.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "d0a30a94dbcd4b20_1qyu_2vi3jnrh.js",
+      "items": [
+        "Increased quotas, including frontier models from OpenAI, Claude, Gemini, and SpaceXAI",
+        "Full model availability",
+        "Free SWE model",
+        "Access to cloud agents (Devin Cloud)",
+        "Purchase extra usage at API pricing",
+        "2 concurrent sessions in Free mode",
+        "Use your ChatGPT plan"
+      ]
+    },
+    {
+      "file": "d5a0f6b8adb34c62_2-8cjmxgx37qe.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "e349b790ef4d3764_3xpty_yhz6dl-.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "ea89b99abf07a35a_0_5uh9vb74pdo.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "fd3fe5e761c1a08d_45b-n73zff1m9.js",
+      "items": [
+        "bg-1",
+        "bg-2",
+        "bg-3",
+        "bg-4",
+        "bg-5",
+        "bg-6"
+      ]
+    },
+    {
+      "file": "wc_f852dabe74_deobfuscated.js",
+      "items": [
+        "swe-2-medium",
+        "swe-2-high",
+        "swe-2-max",
+        "swe-2-priority-medium",
+        "swe-2-priority-high",
+        "swe-2-priority-max",
+        "swe-2-flash-medium",
+        "swe-2-flash-high",
+        "swe-2-flash-max",
+        "swe-2-flash-lightning-medium",
+        "swe-2-flash-lightning-high",
+        "swe-2-flash-lightning-max",
+        "opus-5-5",
+        "gpt-6-1-sol",
+        "gpt-6-sol",
+        "gpt-5-6",
+        "gpt-6-astra",
+        "swe-2-lightning-medium",
+        "swe-2-lightning-high",
+        "swe-2-lightning-max",
+        "fable-5-1"
+      ]
+    }
+  ],
+  "api_calls": [
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "PUT",
+      "url": "/{org_id}/sessions/{devin_id}/tags",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/prs/session",
+      "body_keys": [
+        "params",
+        "retry"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/prs/states",
+      "body_keys": [
+        "params",
+        "retry"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/{devin_id}/secure-mode-config",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/{org_id}/sessions/tags/search",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/bulk-archive",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/account/{account_id}/unified/ada/queries/bulk-archive",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/ada/queries/bulk-archive",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "DELETE",
+      "url": "/account/{account_id}/unified/ada/query/{query_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/sessions/{devin_id}/prs",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/session/{devin_id}/time-estimates",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/session/{devin_id}/session-time-estimate",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/queue-position/{devin_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/prompts/{prompt_uuid}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/{devin_id}/user-question-answered",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/pin",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "DELETE",
+      "url": "/sessions/pin/{devin_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/bulk-subscription",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/folder",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "DELETE",
+      "url": "/sessions/folder/{devin_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "PUT",
+      "url": "/sessions/{devin_id}/parent",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "DELETE",
+      "url": "/sessions/folder",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/folder/rename",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/folder/reorder",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/sessions/folder",
+      "body_keys": [
+        "params",
+        "headers"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/folder/archived",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/folder/create",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/acu-consumption",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/sessions/cloud-dollar-consumption",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/account/{account_id}/unified/limit-suspended-sessions",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/{org_id}/limit-suspended-sessions",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/account/{account_id}/unified/sessions/bulk-restart",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "POST",
+      "url": "/{org_id}/sessions/bulk-restart",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/sessions/{devin_id}",
+      "body_keys": [
+        "retry",
+        "params"
+      ]
+    },
+    {
+      "file": "074c6eab004aedc9_app-initial-P4riOd6A.js",
+      "method": "GET",
+      "url": "/sessions/{devin_id}/sharing",
+      "body_keys": [
+        "params",
+        "retry"
+      ]
+    },
+    {
+      "file": "45f5d5c7fd11fcdc_app-initial-DaC3uK9U.js",
+      "method": "GET",
+      "url": "/{org_id}/workflow-runs/{run_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/devin/{devin_id}/slack-link",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/{org_id}/integrations/slack/workspaces/{workspace_id}/authorization",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/{org_id}/integrations/slack/authorize",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/{org_id}/integrations/slack/can-migrate",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/{org_id}/integrations/slack/complete-migration",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/{org_id}/integrations/slack/workspaces/refresh",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/billing/startup-program/grant-eligibility",
+      "body_keys": [
+        "signal"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/billing/startup-program/claim",
+      "body_keys": []
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/integrations/tracker/connections",
+      "body_keys": []
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/validate-url",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/jira-cloud",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/api",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/webhook-secret",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "PATCH",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/settings",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/service-token",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/health",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "DELETE",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "DELETE",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/viewer-oauth/url",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/search",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/sessions/{devin_id}/work-items",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/sessions/{devin_id}/work-items",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/connections/{tracker_connection_id}/items",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "DELETE",
+      "url": "/sessions/{devin_id}/work-items/{link_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/local/sessions/{session_id}/hierarchy-work-items",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "DELETE",
+      "url": "/local/sessions/{session_id}/hierarchy-work-items/{link_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/integrations/tracker/items/views",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "GET",
+      "url": "/account/terms",
+      "body_keys": [
+        "timeout",
+        "retry"
+      ]
+    },
+    {
+      "file": "52116d538283328a_app-initial-Ctvyslcn.js",
+      "method": "POST",
+      "url": "/account/terms/accept",
+      "body_keys": [
+        "body",
+        "timeout",
+        "retry"
+      ]
+    },
+    {
+      "file": "598c4c8f5c56467e_app-initial-c05Z99XL.js",
+      "method": "GET",
+      "url": "/{org_id}/integrations/sentry/status",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "598c4c8f5c56467e_app-initial-c05Z99XL.js",
+      "method": "POST",
+      "url": "/{org_id}/integrations/sentry/connect",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "598c4c8f5c56467e_app-initial-c05Z99XL.js",
+      "method": "POST",
+      "url": "/{org_id}/integrations/sentry/disconnect",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/account-session-groups/organizations",
+      "body_keys": [
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/account-session-groups/people",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/account-session-groups",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/suggested",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/account-session-groups/session-assignments",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/session-assignments",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}/usage",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}/analytics/daily",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}/sessions/usage",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}/prs",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "POST",
+      "url": "/sessions/acu-consumption",
+      "body_keys": [
+        "body",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/{session_group_id}/users/usage",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/analytics/overview",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/analytics/export",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/account-session-groups/review/inbox",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/review/inbox",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/analytics/rollup",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "POST",
+      "url": "/{org_id}/session-groups",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "PATCH",
+      "url": "/{org_id}/session-groups/{session_group_id}",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "POST",
+      "url": "/{org_id}/session-groups/{session_group_id}/merge",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "POST",
+      "url": "/{org_id}/session-groups/{session_group_id}/members",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "GET",
+      "url": "/{org_id}/session-groups/sessions/{devin_id}/pending-suggestion",
+      "body_keys": [
+        "params",
+        "signal"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "POST",
+      "url": "/{org_id}/session-groups/suggestions/{suggestion_id}/resolve",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "da665c497f30922f_app-initial-DGrJLa0P.js",
+      "method": "PUT",
+      "url": "/{org_id}/session-groups/sessions/{devin_id}",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/pr-review/self-enrollment",
+      "body_keys": [
+        "signal"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/pr-review/settings/max-review-cadence",
+      "body_keys": [
+        "signal"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/pr-review/settings/max-review-cadence",
+      "body_keys": [
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/{org_id}/schedules/{schedule_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/{org_id}/schedules",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "POST",
+      "url": "/{org_id}/schedules",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PATCH",
+      "url": "/{org_id}/schedules/{schedule_id}",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "DELETE",
+      "url": "/{org_id}/schedules/{schedule_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "POST",
+      "url": "/{org_id}/schedules/migrate",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "POST",
+      "url": "/{org_id}/secrets",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "POST",
+      "url": "/{org_id}/secrets/bulk",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/{org_id}/repo-secrets",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/{org_id}/secrets",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/repo-secrets/{repo_secret_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/secrets/{secret_id}",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/repo-secrets/{repo_secret_id}/admin-decrypt",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "GET",
+      "url": "/secrets/{secret_id}/admin-decrypt",
+      "body_keys": [
+        "params"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/enterprise/{enterprise_id}/secrets/{enterprise_secret_id}",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/repo-secrets/{repo_secret_id}/update",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/secrets/{secret_id}/update",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/repo-secrets/{repo_secret_id}/note",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/secrets/{secret_id}/note",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    },
+    {
+      "file": "f04cd65a092ec826_app-initial-6NfyF0Ym.js",
+      "method": "PUT",
+      "url": "/repo-secrets/{repo_secret_id}/load-policy",
+      "body_keys": [
+        "params",
+        "body"
+      ]
+    }
+  ],
+  "proxy_hosts": [],
+  "resolved_env_urls": []
+}
