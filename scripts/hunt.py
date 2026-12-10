@@ -142,6 +142,11 @@ class HuntV2Runner:
         self.ferox_findings: list[dict[str, Any]] = []
         self.trufflehog_findings: list[dict[str, Any]] = []
         self.httpx_live: list[dict[str, Any]] = []
+        self.gitleaks_findings: list[dict[str, Any]] = []
+        self.retire_findings: list[dict[str, Any]] = []
+        self.graphql_ops: list[dict[str, Any]] = []
+        self.osv_findings: list[dict[str, Any]] = []
+        self.nuclei_findings: list[dict[str, Any]] = []
         self.unpacked_count: int = 0
         self.webcrack_count: int = 0
 
@@ -162,6 +167,20 @@ class HuntV2Runner:
             if c.is_file():
                 return str(c)
         return which_bin
+
+    def _node_tool_bin(self, name: str) -> str | None:
+        """Resolve an npm CLI shim installed under ~/tools/node/node_modules/.bin (not on PATH in hunt jobs)."""
+        bases: list[Path] = []
+        node_path = (os.environ.get("NODE_PATH") or "").strip()
+        if node_path:
+            bases.append(Path(node_path.split(os.pathsep)[0]).parent)
+        bases.append(Path.home() / "tools" / "node" / "node_modules")
+        for b in bases:
+            for cand in (b / ".bin" / name, b / name / "node_modules" / ".bin" / name):
+                if cand.is_file():
+                    return str(cand)
+        w = hu.which(name)
+        return w
 
     def record_status(self, tool: str, exit_code: int, duration_s: float, detail: str) -> None:
         with self._lock:
@@ -811,12 +830,16 @@ with open(out_path, "w", encoding="utf-8") as fh:
         rc2 = 0
         if time.monotonic() < deadline - 12 and not self.timer.stopped():
             head_txt = self.target_dir / "katana_urls.txt"
+            scroll_steps = max(0, min(10, int(self.settings.get("katana_headless_scroll_steps", 3))))
+            head_cmd = [
+                katana_bin, "-u", self.base_url, "-headless", "-d", str(head_depth),
+                "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
+                "-fs", "rdn", "-o", str(head_txt),
+            ]
+            if scroll_steps > 0:
+                head_cmd += ["-max-scroll-steps", str(scroll_steps)]
             rc2, _ = hu.run_cmd(
-                [
-                    katana_bin, "-u", self.base_url, "-headless", "-d", str(head_depth),
-                    "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
-                    "-fs", "rdn", "-o", str(head_txt),
-                ],
+                head_cmd,
                 self.logs_dir / "katana.log",
                 timeout=self.timer.cap(self.settings.get("katana_timeout", 90), deadline),
                 stop_event=self.timer.stop_event,
@@ -940,8 +963,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
                     cand_file = self.target_dir / "brute_candidates.txt"
                     cand_file.write_text("".join(f"{w}.{apex}\n" for w in SUB_BRUTE_WORDS), encoding="utf-8")
                     brute_out = self.target_dir / "brute_resolved.jsonl"
+                    brute_cmd = ["dnsx", "-l", str(cand_file), "-silent", "-a", "-json", "-o", str(brute_out)]
+                    if self.settings.get("dnsx_auto_wildcard", True):
+                        brute_cmd += ["-auto-wildcard"]
                     hu.run_cmd(
-                        ["dnsx", "-l", str(cand_file), "-silent", "-a", "-json", "-o", str(brute_out)],
+                        brute_cmd,
                         self.logs_dir / "dnsx.log",
                         timeout=self.timer.cap(self.settings.get("bruteforce_timeout", 45), deadline),
                         stop_event=self.timer.stop_event,
@@ -1313,6 +1339,261 @@ with open(out_path, "w", encoding="utf-8") as fh:
         self.record_status("stage2_trufflehog", rc, time.monotonic() - t0, f"findings={len(findings)}")
         return len(findings)
 
+    def _stage2_gitleaks(self, deadline: float) -> int:
+        """Second secret scanner (gitleaks dir mode, fully redacted, exit-code forced 0)."""
+        if not self.enabled("enable_gitleaks"):
+            self.record_status("stage2_gitleaks", 0, 0.0, "disabled")
+            return 0
+        gl_bin = self._pd_binary("gitleaks")
+        if not gl_bin:
+            self.record_status("stage2_gitleaks", 0, 0.0, "gitleaks missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        report = self.target_dir / "gitleaks.json"
+        rc, _ = hu.run_cmd(
+            [gl_bin, "dir", str(self.chunks_dir), "--report-format", "json",
+             "--report-path", str(report), "--redact=100", "--exit-code", "0", "--no-banner"],
+            self.logs_dir / "gitleaks.log",
+            timeout=self.timer.cap(self.settings.get("gitleaks_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1800,
+        )
+        findings: list[dict[str, Any]] = []
+        if report.is_file():
+            try:
+                rows = json.loads(report.read_text(encoding="utf-8", errors="replace"))
+                if isinstance(rows, list):
+                    for r in rows[:50]:
+                        if isinstance(r, dict):
+                            findings.append({
+                                "rule": str(r.get("RuleID") or "unknown")[:60],
+                                "file": Path(str(r.get("File") or "")).name,
+                                "line": r.get("StartLine"),
+                            })
+            except Exception:  # noqa: BLE001
+                findings = []
+        self.gitleaks_findings = findings
+        self.record_status("stage2_gitleaks", 0, time.monotonic() - t0, f"findings={len(findings)} (rc={rc})")
+        return len(findings)
+
+    def _stage2_retire(self, deadline: float) -> int:
+        """Vulnerable JS library inventory over downloaded chunks (retire.js, exit forced 0)."""
+        if not self.enabled("enable_retire"):
+            self.record_status("stage2_retire", 0, 0.0, "disabled")
+            return 0
+        retire_bin = self._node_tool_bin("retire")
+        if not retire_bin:
+            self.record_status("stage2_retire", 0, 0.0, "retire missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        out_json = self.target_dir / "retire.json"
+        rc, _ = hu.run_cmd(
+            [retire_bin, "--path", str(self.chunks_dir), "--outputformat", "json",
+             "--outputpath", str(out_json), "--exitwith", "0"],
+            self.logs_dir / "retire.log",
+            timeout=self.timer.cap(self.settings.get("retire_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1800,
+        )
+        findings: list[dict[str, Any]] = []
+        if out_json.is_file():
+            try:
+                data = json.loads(out_json.read_text(encoding="utf-8", errors="replace"))
+                for entry in (data.get("data") or [])[:50]:
+                    if not isinstance(entry, dict):
+                        continue
+                    for res in (entry.get("results") or [])[:10]:
+                        if not isinstance(res, dict):
+                            continue
+                        cves: list[str] = []
+                        for vuln in (res.get("vulnerabilities") or [])[:5]:
+                            if isinstance(vuln, dict):
+                                for c in ((vuln.get("identifiers") or {}).get("CVE") or []):
+                                    cves.append(str(c))
+                        findings.append({
+                            "component": str(res.get("component") or "")[:80],
+                            "version": str(res.get("version") or "")[:40],
+                            "file": Path(str(entry.get("file") or "")).name,
+                            "cves": cves[:5],
+                        })
+                        if len(findings) >= 50:
+                            break
+                    if len(findings) >= 50:
+                        break
+            except Exception:  # noqa: BLE001
+                findings = []
+        self.retire_findings = findings
+        self.record_status("stage2_retire", 0, time.monotonic() - t0, f"findings={len(findings)} (rc={rc})")
+        return len(findings)
+
+    def _stage2_schemafinder(self, deadline: float) -> int:
+        """GraphQL operation extraction from local JS only (passive; never introspects endpoints)."""
+        if not self.enabled("enable_schemafinder"):
+            self.record_status("stage2_schemafinder", 0, 0.0, "disabled")
+            return 0
+        sf_bin = self._node_tool_bin("schemafinder")
+        cmd_prefix: list[str] = []
+        if sf_bin:
+            cmd_prefix = [sf_bin]
+        else:
+            js_entry = Path.home() / "tools" / "node" / "node_modules" / "schemafinder" / "schemafinder.js"
+            if js_entry.is_file() and hu.which("node"):
+                cmd_prefix = ["node", str(js_entry)]
+        if not cmd_prefix:
+            self.record_status("stage2_schemafinder", 0, 0.0, "schemafinder missing (optional)")
+            return 0
+        t0 = time.monotonic()
+        out_json = self.target_dir / "graphql_ops.json"
+        glob_pat = str(self.chunks_dir / "*.js")
+        rc, _ = hu.run_cmd(
+            [*cmd_prefix, "-i", glob_pat, "-o", str(out_json)],
+            self.logs_dir / "schemafinder.log",
+            timeout=self.timer.cap(self.settings.get("schemafinder_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1800,
+        )
+        ops: list[dict[str, Any]] = []
+        if out_json.is_file():
+            try:
+                data = json.loads(out_json.read_text(encoding="utf-8", errors="replace"))
+                rows = data if isinstance(data, list) else (data.get("results") or data.get("files") or [])
+                for row in rows[:50]:
+                    if not isinstance(row, dict):
+                        continue
+                    names: list[str] = []
+                    for op in (row.get("operations") or row.get("queries") or [])[:10]:
+                        if isinstance(op, dict):
+                            names.append(str(op.get("operationName") or op.get("name") or op.get("type") or "op")[:80])
+                        elif isinstance(op, str):
+                            names.append(op[:80])
+                    ops.append({
+                        "file": Path(str(row.get("file") or row.get("url") or row.get("path") or "")).name,
+                        "ops": names,
+                    })
+            except Exception:  # noqa: BLE001
+                ops = []
+        self.graphql_ops = ops
+        self.record_status("stage2_schemafinder", 0, time.monotonic() - t0, f"files_with_ops={len(ops)} (rc={rc})")
+        return len(ops)
+
+    def _stage2_osv(self, deadline: float) -> int:
+        """Dependency vuln scan — only when a lockfile exists in recovered sources; else instant skip."""
+        if not self.enabled("enable_osv"):
+            self.record_status("stage2_osv", 0, 0.0, "disabled")
+            return 0
+        osv_bin = self._pd_binary("osv-scanner")
+        if not osv_bin:
+            self.record_status("stage2_osv", 0, 0.0, "osv-scanner missing (optional)")
+            return 0
+        lockfiles: list[Path] = []
+        for root in (self.target_dir / "sourcemaps_unpacked", self.chunks_dir):
+            if root.is_dir():
+                for name in ("package-lock.json", "yarn.lock", "pnpm-lock.yaml"):
+                    lockfiles.extend(sorted(root.rglob(name))[:2])
+            if len(lockfiles) >= 3:
+                break
+        if not lockfiles:
+            self.record_status("stage2_osv", 0, 0.0, "no lockfiles in recovered sources, skipped")
+            return 0
+        t0 = time.monotonic()
+        findings: list[dict[str, Any]] = []
+        for lf in lockfiles[:3]:
+            if time.monotonic() >= deadline or self.timer.stopped():
+                break
+            rc, out_text = hu.run_cmd(
+                [osv_bin, "scan", "source", "--lockfile", str(lf), "--format", "json"],
+                self.logs_dir / "osv.log",
+                timeout=self.timer.cap(self.settings.get("osv_timeout", 60), deadline),
+                stop_event=self.timer.stop_event,
+                read_stdout=True,
+                max_rss_mb=1500,
+            )
+            try:
+                obj = json.loads(out_text or "")
+            except Exception:  # noqa: BLE001
+                continue
+            for res in (obj.get("results") or [])[:10]:
+                if not isinstance(res, dict):
+                    continue
+                for pkg in (res.get("packages") or [])[:20]:
+                    if not isinstance(pkg, dict):
+                        continue
+                    for vuln in (pkg.get("vulnerabilities") or [])[:5]:
+                        if isinstance(vuln, dict):
+                            findings.append({
+                                "package": str((pkg.get("package") or {}).get("name") or "")[:80],
+                                "id": str(vuln.get("id") or "")[:40],
+                                "lockfile": lf.name,
+                            })
+                    if len(findings) >= 50:
+                        break
+                if len(findings) >= 50:
+                    break
+        self.osv_findings = findings
+        self.record_status("stage2_osv", 0, time.monotonic() - t0, f"findings={len(findings)} lockfiles={len(lockfiles[:3])}")
+        return len(findings)
+
+    def _stage3_nuclei(self, deadline: float) -> None:
+        """Custom HTTP-only templates (openapi/json-config) over live origins. No fuzz/headless/JS-protocol."""
+        if not self.enabled("enable_nuclei"):
+            self.record_status("stage3_nuclei", 0, 0.0, "disabled")
+            return
+        nuclei_bin = self._pd_binary("nuclei")
+        if not nuclei_bin:
+            self.record_status("stage3_nuclei", 0, 0.0, "nuclei missing (optional)")
+            return
+        templates_dir = SCRIPTS_DIR.parent / "config" / "nuclei_custom"
+        if not templates_dir.is_dir():
+            self.record_status("stage3_nuclei", 0, 0.0, "custom templates missing (optional)")
+            return
+        t0 = time.monotonic()
+        origins: list[str] = []
+        seen_o: set[str] = set()
+        for u in [self.origin] + [str(r.get("url") or "") for r in self.httpx_live]:
+            try:
+                p = urlparse(u)
+            except Exception:  # noqa: BLE001
+                continue
+            if p.scheme in ("http", "https") and p.netloc:
+                o = f"{p.scheme}://{p.netloc}"
+                if o not in seen_o and hu.is_first_party(o, self.exact_host, self.scope_apex):
+                    seen_o.add(o)
+                    origins.append(o)
+        max_t = max(1, int(self.settings.get("nuclei_max_targets", 60)))
+        origins = origins[:max_t]
+        if not origins:
+            self.record_status("stage3_nuclei", 0, 0.0, "no live origins")
+            return
+        list_file = self.target_dir / "nuclei_targets.txt"
+        list_file.write_text("\n".join(origins) + "\n", encoding="utf-8")
+        out_jsonl = self.target_dir / "nuclei.jsonl"
+        rc, _ = hu.run_cmd(
+            [nuclei_bin, "-l", str(list_file), "-t", str(templates_dir),
+             "-rl", "3", "-c", "5", "-bs", "5", "-timeout", "5", "-retries", "0",
+             "-duc", "-jsonl", "-omit-raw", "-silent", "-o", str(out_jsonl)],
+            self.logs_dir / "nuclei.log",
+            timeout=self.timer.cap(self.settings.get("nuclei_timeout", 120), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1500,
+        )
+        findings: list[dict[str, Any]] = []
+        for row in hu.read_jsonl(out_jsonl):
+            findings.append({
+                "template": str(row.get("template-id") or row.get("template_id") or "unknown")[:80],
+                "url": str(row.get("matched-at") or row.get("url") or row.get("host") or "")[:300],
+            })
+            if len(findings) >= 100:
+                break
+        self.nuclei_findings = findings
+        if rc == 124:
+            self.record_status("stage3_nuclei", 0, time.monotonic() - t0, f"degraded(rc=124 timeout): targets={len(origins)} findings={len(findings)}")
+        else:
+            self.record_status("stage3_nuclei", 0, time.monotonic() - t0, f"targets={len(origins)} findings={len(findings)} (rc={rc})")
+
     def _run_ast_extract(self, deadline: float) -> dict[str, Any]:
         ast_out = self.target_dir / "ast_findings.json"
         ast_script = SCRIPTS_DIR / "ast_extract.mjs"
@@ -1467,6 +1748,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 if norm and not hu.is_noise_url(norm):
                     self.data_urls.add(norm)
         self._stage2_trufflehog(deadline)
+        self._stage2_gitleaks(deadline)
+        self._stage2_retire(deadline)
+        self._stage2_schemafinder(deadline)
+        self._stage2_osv(deadline)
 
         self.record_status("stage2_chunks", 0, time.monotonic() - t0, f"downloaded={len(seen_hashes)} public_maps={len(public_maps)}")
         return ast_data, public_maps
@@ -1566,6 +1851,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 [
                     ferox_bin, "-u", target, "-w", str(word_file),
                     "--depth", str(depth), "--threads", str(threads),
+                    "--auto-bail", "--scan-limit", "10",
                     "--time-limit", f"{max(10, per_target - 10)}s",
                     "--json", "-q",
                 ],
@@ -2132,6 +2418,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "sourcemaps_unpacked": self.unpacked_count,
             "webcrack_outputs": self.webcrack_count,
             "trufflehog_findings": self.trufflehog_findings[:50],
+            "gitleaks_findings": self.gitleaks_findings[:50],
+            "retire_findings": self.retire_findings[:50],
+            "graphql_ops": self.graphql_ops[:50],
+            "osv_findings": self.osv_findings[:50],
+            "nuclei_findings": self.nuclei_findings[:100],
             "httpx_live": self.httpx_live[:100],
             "ferox_findings": self.ferox_findings[:100],
             "brute_subs_new": self.brute_subs_count,
@@ -2160,6 +2451,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 "sourcemaps_unpacked": self.unpacked_count,
                 "webcrack_outputs": self.webcrack_count,
                 "trufflehog_findings": len(self.trufflehog_findings),
+                "gitleaks_findings": len(self.gitleaks_findings),
+                "retire_findings": len(self.retire_findings),
+                "graphql_ops_files": len(self.graphql_ops),
+                "osv_findings": len(self.osv_findings),
+                "nuclei_findings": len(self.nuclei_findings),
                 "httpx_live": len(self.httpx_live),
                 "manifest_entries": len(self.manifest),
                 "ferox_findings": len(self.ferox_findings),
@@ -2268,6 +2564,17 @@ with open(out_path, "w", encoding="utf-8") as fh:
         if self.trufflehog_findings:
             detectors = ", ".join(sorted({str(f.get('detector')) for f in self.trufflehog_findings}))
             deep_lines.append(f"- TruffleHog offline scan ({len(self.trufflehog_findings)} findings, redacted; detectors: {detectors})")
+        if self.gitleaks_findings:
+            grules = ", ".join(sorted({str(f.get('rule')) for f in self.gitleaks_findings}))
+            deep_lines.append(f"- Gitleaks offline scan ({len(self.gitleaks_findings)} findings, redacted; rules: {grules})")
+        if self.retire_findings:
+            deep_lines.append(f"- Retire.js vulnerable JS libraries: `{len(self.retire_findings)}` hits (`retire.json`)")
+        if self.graphql_ops:
+            deep_lines.append(f"- SchemaFinder GraphQL operations in JS: `{len(self.graphql_ops)}` files (`graphql_ops.json`)")
+        if self.osv_findings:
+            deep_lines.append(f"- OSV-Scanner dependency advisories in recovered sources: `{len(self.osv_findings)}`")
+        if self.nuclei_findings:
+            deep_lines.append(f"- Nuclei custom-template exposure hits: `{len(self.nuclei_findings)}` (`nuclei.jsonl` — leads to verify, not leaks by themselves)")
         if self.httpx_live:
             deep_lines.append(f"- httpx live-200 verified: `{len(self.httpx_live)}` URLs (`httpx.jsonl`)")
         if self.ferox_findings:
@@ -2323,10 +2630,14 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "unpacked_sources": self.unpacked_count,
             "webcrack_outputs": self.webcrack_count,
             "trufflehog_findings": len(self.trufflehog_findings),
+            "gitleaks_findings": len(self.gitleaks_findings),
+            "retire_findings": len(self.retire_findings),
+            "graphql_ops_files": len(self.graphql_ops),
+            "osv_findings": len(self.osv_findings),
             "ferox_findings": len(self.ferox_findings),
             "brute_subs_new": self.brute_subs_count,
             "alterx_subs_new": self.alterx_subs_count,
-            "nuclei": 0,
+            "nuclei": len(self.nuclei_findings),
             "duration_seconds": round(total_duration, 1),
         }
         ctx = {
@@ -2407,6 +2718,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 hu.log(f"STAGE 3 (Active Smart Prober) on {len(self.discovered_routes)} routes")
                 self._detect_soft_404()
                 self._stage3_httpx(s3_dl)
+                self._stage3_nuclei(s3_dl)
                 self._stage3_feroxbuster(s3_dl)
                 flag_replays = self._stage3_replay_flag_sdks(ast_data, s3_dl)
                 live_json_hits, auth_gated_routes, host_swap_hits = self._stage3_probe_swaps_and_routes(s3_dl)

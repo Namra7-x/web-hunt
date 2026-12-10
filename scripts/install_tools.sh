@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Lean v4 deep-dig toolchain installer: Python (curl_cffi, aiohttp, patchright, optional camoufox),
-# Node (acorn, source-map, webcrack), and pinned optional binaries (subfinder, dnsx, katana, httpx, trufflehog).
+# Lean v6 toolchain installer: Python (curl_cffi, aiohttp, patchright, optional camoufox),
+# Node (acorn, source-map, webcrack, retire, schemafinder), and pinned optional binaries
+# (subfinder, dnsx, katana, httpx, trufflehog, gitleaks, nuclei, osv-scanner, feroxbuster, alterx).
 # Core-required: curl_cffi/aiohttp/patchright(+chromium)/acorn. Everything else degrades to SKIP, never fails.
 set -uo pipefail
 
@@ -23,7 +24,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v8"
+MARKER="$HOME/.cache/hunt-tools-ready-v9"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -78,10 +79,10 @@ if has_py_pkg camoufox; then
 fi
 echo "::endgroup::"
 
-echo "::group::Node packages (acorn, source-map, webcrack@2.16.0)"
+echo "::group::Node packages (acorn, source-map, webcrack@2.16.0, retire@6.1.2, schemafinder@2.4.0)"
 if have node && have npm; then
-  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
-    npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent acorn source-map webcrack@2.16.0 || echo "WARN npm install (webcrack optional)"
+  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
+    npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent acorn source-map webcrack@2.16.0 retire@6.1.2 schemafinder@2.4.0 || echo "WARN npm install (optional node tools)"
   fi
 else
   echo "WARN node/npm missing"
@@ -122,6 +123,7 @@ install_pd_bin dnsx dnsx v1.3.1
 install_pd_bin katana katana v1.9.0
 install_pd_bin httpx httpx v1.13.1
 install_pd_bin alterx alterx v0.1.0
+install_pd_bin nuclei nuclei v3.11.1
 echo "::endgroup::"
 
 echo "::group::Optional feroxbuster (pinned v2.14.0)"
@@ -156,7 +158,36 @@ if [ ! -x "$TOOLS_BIN/trufflehog" ]; then
 fi
 echo "::endgroup::"
 
-echo "::group::Verify v4 toolchain"
+echo "::group::Optional gitleaks (pinned v8.30.1)"
+if [ ! -x "$TOOLS_BIN/gitleaks" ]; then
+  GL_URL=$(curl -sSfL "https://api.github.com/repos/gitleaks/gitleaks/releases/tags/v8.30.1" 2>/dev/null \
+    | jq -r '.assets[]?.browser_download_url | select(test("linux_x64\\.tar\\.gz$"; "i"))' | head -n 1 || true)
+  if [ -n "$GL_URL" ] && curl -sSfL "$GL_URL" -o /tmp/gitleaks.tar.gz; then
+    mkdir -p /tmp/gitleaks_ext
+    tar -xzf /tmp/gitleaks.tar.gz -C /tmp/gitleaks_ext 2>/dev/null || true
+    find /tmp/gitleaks_ext -type f -name gitleaks -exec mv {} "$TOOLS_BIN/gitleaks" \; 2>/dev/null || true
+    chmod +x "$TOOLS_BIN/gitleaks" 2>/dev/null || true
+    rm -rf /tmp/gitleaks.tar.gz /tmp/gitleaks_ext
+  else
+    echo "WARN optional gitleaks download skipped"
+  fi
+fi
+echo "::endgroup::"
+
+echo "::group::Optional osv-scanner (pinned v2.7.1)"
+if [ ! -x "$TOOLS_BIN/osv-scanner" ]; then
+  OSV_URL=$(curl -sSfL "https://api.github.com/repos/google/osv-scanner/releases/tags/v2.7.1" 2>/dev/null \
+    | jq -r '.assets[]?.browser_download_url | select(test("osv-scanner_linux_amd64$"; "i"))' | head -n 1 || true)
+  if [ -n "$OSV_URL" ] && curl -sSfL "$OSV_URL" -o "$TOOLS_BIN/osv-scanner"; then
+    chmod +x "$TOOLS_BIN/osv-scanner" 2>/dev/null || true
+  else
+    echo "WARN optional osv-scanner download skipped"
+    rm -f "$TOOLS_BIN/osv-scanner"
+  fi
+fi
+echo "::endgroup::"
+
+echo "::group::Verify v6 toolchain"
 MISSING=0
 for pkg in curl_cffi aiohttp patchright; do
   if has_py_pkg "$pkg"; then echo "  OK   python:$pkg"; else echo "  MISS python:$pkg"; MISSING=1; fi
@@ -171,13 +202,18 @@ if [ -x "$TOOLS_BIN/alterx" ]; then echo "  OK   alterx (optional)"; else echo "
 if [ -x "$TOOLS_BIN/feroxbuster" ]; then echo "  OK   feroxbuster (optional)"; else echo "  SKIP feroxbuster (optional)"; fi
 if have trufflehog; then echo "  OK   trufflehog (optional)"; else echo "  SKIP trufflehog (optional)"; fi
 if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then echo "  OK   webcrack (optional)"; else echo "  SKIP webcrack (optional)"; fi
+if [ -x "$TOOLS_BIN/gitleaks" ]; then echo "  OK   gitleaks (optional)"; else echo "  SKIP gitleaks (optional)"; fi
+if [ -x "$TOOLS_BIN/nuclei" ]; then echo "  OK   nuclei (optional)"; else echo "  SKIP nuclei (optional)"; fi
+if [ -x "$TOOLS_BIN/osv-scanner" ]; then echo "  OK   osv-scanner (optional)"; else echo "  SKIP osv-scanner (optional)"; fi
+if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then echo "  OK   retire (optional)"; else echo "  SKIP retire (optional)"; fi
+if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then echo "  OK   schemafinder (optional)"; else echo "  SKIP schemafinder (optional)"; fi
 if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; else echo "  SKIP python:camoufox (optional fallback)"; fi
 echo "::endgroup::"
 
 if [ "$MISSING" -ne 0 ]; then
-  echo "::error::Required v4 tools missing."
+  echo "::error::Required v6 tools missing."
   exit 1
 fi
 
 touch "$MARKER"
-echo "v4 toolchain ready."
+echo "v6 toolchain ready."
