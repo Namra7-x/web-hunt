@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/katana -u https://claude.ai/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/claude.ai/katana_std_urls.txt
+TIMEOUT after 60s
+$ /home/runner/tools/bin/katana -u https://claude.ai/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/claude.ai/katana_urls.txt -max-scroll-steps 3
+exit=0

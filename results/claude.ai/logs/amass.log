@@ -1,0 +1,2 @@
+$ /home/runner/tools/bin/amass enum -passive -d claude.ai -silent
+TIMEOUT after 40s

@@ -1,0 +1,6 @@
+$ /home/runner/.local/bin/waymore -i claude.ai
+TIMEOUT after 60s
+No value for "URLSCAN_API_KEY" in config.yml - consider adding (you can get a FREE api key at urlscan.io)
+No value for "VIRUSTOTAL_API_KEY" in config.yml - consider adding (you can get a FREE api key at virustotal.com)
+AlienVault - [ ERR ] There was an unexpected response from the API
+

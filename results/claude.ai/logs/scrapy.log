@@ -1,0 +1,15 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 -c import scrapy, sys
+from scrapy.crawler import CrawlerProcess
+class S(scrapy.Spider):
+    name='h'
+    custom_settings={'DEPTH_LIMIT':1,'CONCURRENT_REQUESTS':4,'LOG_LEVEL':'ERROR','TELNETCONSOLE_ENABLED':False}
+    def __init__(self,*a,**kw):
+        super().__init__(*a,**kw); self.start_urls=[sys.argv[1]]
+    def parse(self,r):
+        for h in r.css('a::attr(href),script::attr(src),link::attr(href)').getall():
+            print(r.urljoin(h), flush=True)
+p=CrawlerProcess(); p.crawl(S); p.start()
+ https://claude.ai/
+exit=0
+2026-12-10 17:03:16 [scrapy.crawler] DEBUG: Using CrawlerProcess
+

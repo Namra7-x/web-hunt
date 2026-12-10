@@ -1,0 +1,17 @@
+{
+  "host": "claude.ai",
+  "generated_at": "2026-12-10T17:04:33Z",
+  "historical_sources": {
+    "commoncrawl": 1190,
+    "urlscan": 91
+  },
+  "counts": {
+    "all_urls_rows": 2020,
+    "unique_urls": 1626,
+    "historical_seeds": 1106,
+    "chunks": 211,
+    "katana": 466,
+    "httpx_live": 150,
+    "ferox": 13
+  }
+}

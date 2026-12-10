@@ -1,0 +1,50 @@
+$ /home/runner/tools/bin/jsluice urls results/claude.ai/chunks_unique
+exit=0
+error: read results/claude.ai/chunks_unique: is a directory
+
+$ /home/runner/tools/bin/jsluice -d results/claude.ai/chunks_unique
+exit=2
+unknown shorthand flag: 'd' in -d
+jsluice - Extract URLs, paths, and secrets from JavaScript files
+
+Usage:
+  jsluice <mode> [options] [file...]
+
+Modes:
+  urls      Extract URLs and paths
+  secrets   Extract secrets and other interesting bits
+  tree      Print syntax trees for input files
+  query     Run tree-sitter a query against input files
+  format    Format JavaScript source using jsbeautifier-go
+
+Global options:
+  -c, --concurrency int        Number of files to process concurrently (default 1)
+  -C, --cookie string          Cookies to use when making requests to the specified HTTP based arguments
+  -H, --header string          Headers to use when making requests to the specified HTTP based arguments (can be specified multiple times)
+  -P, --placeholder string     Set the expression placeholder to a custom string (default 'EXPR')
+  -j, --raw-input              Read raw JavaScript source from stdin
+  -w, --warc                   Treat the input files as WARC (Web ARChive) files
+  -i, --no-check-certificate	Ignore validation of server certificates
+
+URLs mode:
+  -I, --ignore-strings         Ignore matches from string literals
+  -S, --include-source         Include the source code where the URL was found
+  -R, --resolve-paths <url>    Resolve relative paths using the absolute URL provided
+  -u, --unique                 Only output each URL once per input file
+
+Secrets mode:
+  -p, --patterns <file>        JSON file containing user-defined secret patterns to look for
+
+Query mode:
+  -q, --query <query>          Tree sitter query to run; e.g. '(string) @matches'
+  -r, --raw-output             Do not convert values to native types
+  -f, --include-filename       Include the filename in the output
+  -F, --format                 Format source code in the output
+
+Examples:
+  jsluice urls -C 'auth=true; user=admin;' -H 'Specific-Header-One: true' -H 'Specific-Header-Two: false' local_file.js https://remote.host/example.js
+  jsluice query -q '(object) @m' one.js two.js
+  find . -name '*.js' | jsluice secrets -c 5 --patterns=apikeys.json
+
+unknown shorthand flag: 'd' in -d
+

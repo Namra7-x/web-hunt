@@ -1,0 +1,2 @@
+$ /home/runner/tools/bin/urlfinder -d claude.ai -silent
+exit=0

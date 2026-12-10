@@ -1,0 +1,7 @@
+$ trufflehog filesystem results/claude.ai/chunks_unique --no-update --json
+exit=0
+{"level":"info-0","ts":"2026-12-10T17:03:46Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - filesystem","source_type":"SOURCE_TYPE_FILESYSTEM","source_id":1,"job_id":1,"source_manager_worker_id":"ek3Kz","with_units":true}
+{"level":"info-0","ts":"2026-12-10T17:03:49Z","logger":"trufflehog","msg":"finished scanning","chunks":3787,"bytes":48183259,"verified_secrets":0,"unverified_secrets":1,"scan_duration":"3.088089547s","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":1,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":405}}
+
+{"SourceMetadata":{"Data":{"Filesystem":{"file":"results/claude.ai/chunks_unique/inline_camoufox_723b6ffb0f.js","line":1}}},"SourceID":1,"SourceType":15,"SourceName":"trufflehog - filesystem","DetectorType":938,"DetectorName":"Privacy","DetectorDescription":"Privacy provides virtual cards for secure online payments. Privacy API keys can be used to manage and create these virtual cards.","DecoderName":"PLAIN","Verified":false,"VerificationError":"unexpected HTTP response status 403","VerificationFromCache":false,"Raw":"baeb68...090c","RawV2":"","Redacted":"","ExtraData":null,"StructuredData":null,"SecretParts":{"key":"baeb68...090c"}}
+

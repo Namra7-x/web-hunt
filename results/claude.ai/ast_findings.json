@@ -1,0 +1,40 @@
+{
+  "files_parsed": 15,
+  "files_failed": 176,
+  "chunk_refs": [
+    "https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/sections-CiLKYcOr.js"
+  ],
+  "sourcemap_urls": [],
+  "inline_sourcemaps": 0,
+  "routes": [
+    "/api/event_logging/v2/batch?for=boot-crash",
+    "/api/v2/rum?ddsource=browser&dd-api-key=",
+    "/edge-api/client-health/check?",
+    "/edge-api/client-health/reload-request"
+  ],
+  "data_urls": [],
+  "flag_sdks": [],
+  "env_maps": [],
+  "structural_maps": [],
+  "switch_maps": [],
+  "template_urls": [
+    "https://${On}/api/v2/rum?ddsource=browser&dd-api-key=${Cn}&dd-evp-origin=browser&dd-request-id=${*}&ddtags="
+  ],
+  "peer_arrays": [],
+  "api_calls": [
+    {
+      "file": "inline_camoufox_80b8fa3c06.js",
+      "method": "POST",
+      "url": "/api/event_logging/v2/batch?for=boot-crash",
+      "body_keys": []
+    },
+    {
+      "file": "inline_camoufox_a15a699a10.js",
+      "method": "GET",
+      "url": "/edge-api/client-health/reload-request",
+      "body_keys": []
+    }
+  ],
+  "proxy_hosts": [],
+  "resolved_env_urls": []
+}
