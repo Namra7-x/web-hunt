@@ -1,2 +1,3 @@
 # Summary
 
+- `claude.ai` (https://claude.ai/): {"ai_endpoints": 15, "all_urls_rows": 2020, "alterx_subs_new": 0, "api_calls": 2, "brute_subs_new": 0, "collected": 1461, "duration": "5:38", "duration_seconds": 338.5, "ferox_findings": 13, "flags": 0, "gitleaks_findings": 0, "graphql_ops_files": 0, "historical_seeds": 1106, "js_endpoints": 4, "jsluice_findings": 0, "katana_urls": 466, "linkfinder_urls": 76, "live200": 15, "liveother": 0, "nuclei": 0, "osv_findings": 0, "peer_arrays": 0, "retire_findings": 0, "secrets": 0, "subdomains": 15, "top_chunks": 20, "trufflehog_findings": 1, "unpacked_sources": 0, "webcrack_outputs": 0}
