@@ -1,12 +1,11 @@
 # One target URL per line. Comments (#) and blank lines are ignored.
-https://claude.ai
-https://claude.com
-https://claude.com/download
-https://claude.ai/code
-https://code.claude.com
-https://console.anthropic.com
-https://platform.anthropic.com
-https://chatgpt.com
-https://chatgpt.com/codex
-https://platform.openai.com
-https://developers.openai.com/codex
+https://notebooklm.google.com
+https://jules.google.com
+https://flow.google.com
+https://cloud.google.com
+https://workspace.google.com
+https://colab.research.google.com
+https://enterprise.gemini.google.com
+https://status.aistudio.google.com
+https://pivot.claude.ai
+https://support.claude.com
