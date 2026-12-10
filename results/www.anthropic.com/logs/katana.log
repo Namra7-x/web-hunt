@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/katana -u https://www.anthropic.com/ -d 3 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.anthropic.com/katana_std_urls.txt
+exit=0
+$ /home/runner/tools/bin/katana -u https://www.anthropic.com/ -headless -d 2 -jc -jsl -kf all -silent -timeout 10 -fs rdn -o results/www.anthropic.com/katana_urls.txt
+TIMEOUT after 90s
