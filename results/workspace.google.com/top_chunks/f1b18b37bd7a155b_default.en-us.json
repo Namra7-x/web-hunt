@@ -1,0 +1,36 @@
+{
+  "internalTitle": "[Global] Default Search Suggestions",
+  "enInternalTitle": "[Global] Default Search Suggestions",
+  "id": "default",
+  "enId": "default",
+  "searchSuggestions": [
+    {
+      "tokenLabel": "[Search Suggestion] What's included in Google Workspace?",
+      "enTokenLabel": "[Search Suggestion] What's included in Google Workspace?",
+      "stringValue": "What's included in Google Workspace?",
+      "enStringValue": "What's included in Google Workspace?",
+      "isPricingToken": false
+    },
+    {
+      "tokenLabel": "[Search Suggestion] What AI features are included in Workspace plans?",
+      "enTokenLabel": "[Search Suggestion] What AI features are included in Workspace plans?",
+      "stringValue": "What AI features are included in Workspace plans?",
+      "enStringValue": "What AI features are included in Workspace plans?",
+      "isPricingToken": false
+    },
+    {
+      "tokenLabel": "[Search Suggestion] How to create a professional email account?",
+      "enTokenLabel": "[Search Suggestion] How to create a professional email account?",
+      "stringValue": "How to create a professional email account?",
+      "enStringValue": "How to create a professional email account?",
+      "isPricingToken": false
+    },
+    {
+      "tokenLabel": "[Search Suggestion] Are there resources to easily migrate to Workspace?",
+      "enTokenLabel": "[Search Suggestion] Are there resources to easily migrate to Workspace?",
+      "stringValue": "Are there resources to easily migrate to Workspace?",
+      "enStringValue": "Are there resources to easily migrate to Workspace?",
+      "isPricingToken": false
+    }
+  ]
+}

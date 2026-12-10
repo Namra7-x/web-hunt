@@ -1,0 +1,1309 @@
+{
+  "target": "https://workspace.google.com/",
+  "host": "workspace.google.com",
+  "generated_at": "2026-12-10T14:41:32Z",
+  "duration_seconds": 330.9,
+  "summary": {
+    "tier1_live_feeds": 5,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 8,
+    "chunks_downloaded": 122,
+    "inline_chunks": 29,
+    "top_chunks": 8,
+    "agent_context_bytes": 5039,
+    "cloudflare_challenged": false,
+    "katana_urls": 1875,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 0,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 527,
+    "manifest_entries": 105,
+    "ferox_findings": 207,
+    "brute_subs_new": 1,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://ces.googleapis.com/v1beta/projects/901965571044/locations/us/apps/7245dd61-32a7-43eb-8d0e-10ad0a2d3ce0/sessions/dfMessenger-efb96870-21f5-4044-90fa-3f7a43892938:generateChatToken",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "chatToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjZhM2E0N2NkMzdlYWZkMzJjMDQxOTM0YmM2NTFhZGI2OTM1YTc3N2EiLCJ0eXAiOiJKV1QifQ.eyJjZXNfc2Vzc2lvbiI6InByb2plY3RzLzkwMTk2NTU3MTA0NC9sb2NhdGlvbnMvdXMvYXBwcy83MjQ1ZGQ2MS0zMmE3LTQzZWItOGQwZS0xMGFkMGEyZDNjZTAvc2Vzc2lvbnMvZGZNZXNzZW5nZXItZWZiOTY4NzAtMjFmNS00MDQ0LTkwZmEtM2Y3YTQzODkyOTM4Iiwic3ViIjoic2VydmljZS05MDE5NjU1NzEwNDRAZ2NwLXNhLWNlcy5pYW0uZ3NlcnZpY2VhY2NvdW50LmNvbSIsImF1ZCI6Imh0dHBzOi8vY2VzLmdvb2dsZWFwaXMuY29tL2dvb2dsZS5jbG91ZC5jZXMudjFiZXRhLlNlc3Npb25TZXJ2aWNlIiwiaXNzIjoic2VydmljZS05MDE5NjU1NzEwNDRAZ2NwLXNhLWNlcy5pYW0uZ3NlcnZpY2VhY2NvdW50LmNvbSIsImV4cCI6MTc5NjkxNjk2NiwiaWF0IjoxNzk2OTEzMzY2LCJjZXNfZGVwbG95bWVudCI6InByb2plY3RzLzkwMTk2NTU3MTA0NC9sb2NhdGlvbnMvdXMvYXBwcy83MjQ1ZGQ2MS0zMmE3LTQzZWItOGQwZS0xMGFkMGEyZDNjZTAvZGVwbG95bWVudHMvNTkyZTNhZGItNDhkYy00ZDUwLWFiYzMtZmFjZGEwZTA2ZmE1In0.eUO5JccbVQGYBm2B9TB9Sq5P-c4UqWSX_y5qLy3H0ozHDoSkWI4un9d_LToUsGmye7yCxX58aR5r2ubXyr2zyNvZ-rIW_K0suqvIJHauviOZWDFU5JSEad2c-akMa70984_h3O-CeUcgFvF8_471sQmIfOHPKBDBJ5ial2ZCvhEKA2wYoxyfVNkxMIctpBLIpoVvIhzuQH9qF356DFR7U0f9_OyC7JV_AozyBBHmax-v1HNkNyDALodOgGIgwGLB0hacxqkLCGjubwFvDRlX0ZalQCsGW5o_kfPRih6__JbRpWLPmqVo-_7G-9EkLaNjFCZoQKAKHlHU3qRUO6O-XQ",
+          "expireTime": "2026-12-10T15:36:06.193983Z"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "chatToken",
+            "expireTime"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://play.google.com/log?format=json&hasfast=true&authuser=0",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://play.google.com/log?format=json&hasfast=true",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://workspace.google.com/robots.txt",
+        "status_code": 200,
+        "bytes": 977,
+        "preview": "User-agent: *\nAllow: /\nDisallow: /intl/*/customers/\nAllow: /intl/*/customers/$\nAllow: /intl/en_au/customers/\nAllow: /intl/en_ca/customers/\nAllow: /intl/en_id/customers/\nAllow: /intl/en_ie/customers/\nAllow: /intl/en_in/customers/\nAllow: /intl/en_my/customers/\nAllow: /intl/en_nz/customers/\nAllow: /intl/en_ph/customers/\nAllow: /intl/en_sg/customers/\nAllow: /intl/en_uk/customers/\nAllow: /intl/en_za/customers/\nAllow: /intl/es-419/customers/\nAllow: /intl/ja/customers/\nAllow: /intl/ko/customers/\nAllow: /intl/pt-BR/customers/\nDisallow: /intl/ja/pricing.html\nDisallow: /intl/fr/pricing.html\nDisallow: /intl/it/pricing.html\nDisallow: /learning-center/search\nDisallow: /marketplace/search\nDisallow: /marketplace/myapps\nDisallow: /marketplace/mydomainapps\nDisallow: /marketplace/category/MARQUEE\n\nSitemap: https://workspace.google.com/sitemap.xml\nSitemap: https://workspace.google.com/marketplace/sitemap.xml\nSitemap: https://cloud.google.com/blog/transform/sitemapsummary/workspace\n",
+        "inside_summary": {
+          "top_keys": [],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [],
+    "katana_urls": [
+      "https://workspace.google.com/sitemap-07.xml",
+      "https://workspace.google.com/sitemap-02.xml",
+      "https://workspace.google.com/sitemap-09.xml",
+      "https://workspace.google.com/sitemap-08.xml",
+      "https://workspace.google.com/sitemap-03.xml",
+      "https://workspace.google.com/sitemap-06.xml",
+      "https://workspace.google.com/sitemap-10.xml",
+      "https://workspace.google.com/sitemap-05.xml",
+      "https://workspace.google.com/sitemap-01.xml",
+      "https://workspace.google.com/sitemap-04.xml",
+      "https://workspace.google.com/marketplace/category/MARQUEE",
+      "https://workspace.google.com/intl/zh-TW/business/startups/",
+      "https://workspace.google.com/pricing?hl=zh-TW",
+      "https://workspace.google.com/marketplace/mydomainapps",
+      "https://workspace.google.com/intl/zh-TW/individual/",
+      "https://workspace.google.com/intl/zh-TW/business/",
+      "https://workspace.google.com/intl/zh-TW/business/small-business/",
+      "https://workspace.google.com/intl/zh-TW/business/new-business/",
+      "https://workspace.google.com/intl/zh-TW/enterprise/",
+      "https://workspace.google.com/intl/zh-TW/enterprise/frontline-workers/",
+      "https://workspace.google.com/intl/zh-TW/security/",
+      "https://workspace.google.com/intl/zh-TW/integrations/",
+      "https://edu.google.com/products/workspace-for-education/education-fundamentals?hl=zh-TW",
+      "https://www.google.com/nonprofits?hl=zh-TW",
+      "https://workspace.google.com/intl/zh-TW/products/gmail/",
+      "https://workspace.google.com/intl/zh-TW/products/drive/",
+      "https://workspace.google.com/intl/zh-TW/products/meet/",
+      "https://workspace.google.com/intl/zh-TW/products/chat/",
+      "https://workspace.google.com/intl/zh-TW/products/calendar/",
+      "https://workspace.google.com/intl/zh-TW/products/tasks/",
+      "https://workspace.google.com/intl/zh-TW/products/admin/",
+      "https://workspace.google.com/intl/zh-TW/products/docs/",
+      "https://workspace.google.com/intl/zh-TW/products/sheets/",
+      "https://workspace.google.com/intl/zh-TW/products/slides/",
+      "https://workspace.google.com/intl/zh-TW/products/forms/",
+      "https://workspace.google.com/intl/zh-TW/products/sites/",
+      "https://workspace.google.com/intl/zh-TW/products/keep/",
+      "https://workspace.google.com/intl/zh-TW/solutions/ai/",
+      "https://workspace.google.com/intl/zh-TW/products/gemini-notebook",
+      "https://workspace.google.com/intl/zh-TW/studio",
+      "https://workspace.google.com/intl/zh-TW/products/vids/",
+      "https://workspace.google.com/intl/zh-TW/products/pics/",
+      "https://about.appsheet.com/home/",
+      "https://workspace.google.com/pricing.html?source=gafb-startups-globalnav-zh-TW&hl=zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://workspace.google.com/intl/zh-TW/features/",
+      "https://workspace.google.com/intl/zh-TW/industries/finance/",
+      "https://workspace.google.com/intl/zh-TW/industries/healthcare/",
+      "https://workspace.google.com/intl/zh-TW/industries/retail/",
+      "https://workspace.google.com/intl/zh-TW/industries/manufacturing/",
+      "https://workspace.google.com/intl/zh-TW/industries/government/",
+      "https://workspace.google.com/intl/zh-TW/industries/professional-services/",
+      "https://workspace.google.com/intl/zh-TW/industries/technology/",
+      "https://workspace.google.com/intl/zh-TW/departments/sales-collaboration-solutions/",
+      "https://workspace.google.com/intl/zh-TW/departments/marketing-collaboration-solutions/",
+      "https://workspace.google.com/intl/zh-TW/departments/hr-collaboration-tools/",
+      "https://workspace.google.com/pricing?source=gafb-startups-globalnav-zh-TW&hl=zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://workspace.google.com/learning/?hl=zh-TW",
+      "https://workspace.google.com/blog/?hl=zh-TW",
+      "https://workspace.google.com/intl/zh-TW/customers/",
+      "https://workspace.google.com/intl/zh-TW/faq/",
+      "https://workspace.google.com/intl/zh-TW/training/",
+      "https://cloudonair.withgoogle.com/gws-events?utm_source=wgc&utm_medium=et&utm_campaign=FY25-gws-global-webinar-program-&utm_content=gws-nav-bar&utm_term=-",
+      "https://workspace.google.com/events/gen-ai-work-hub?utm_source=wgc&utm_medium=et&utm_campaign=FY24-Q2-global-WKSP296-website-er-gen-ai-at-work-hub-page&utm_content=globalnav&utm_term=-&hl=zh-TW",
+      "https://cloud.google.com/find-a-partner/?products=Google+Workspace&hl=zh-TW",
+      "https://workspace.google.com/marketplace?hl=zh-TW",
+      "https://workspace.google.com/intl/zh-TW/referral-program/",
+      "https://workspace.google.com/intl/zh-TW/resources/",
+      "https://workspace.google.com/intl/zh-TW/support/",
+      "https://support.google.com/a/users/?hl=zh-TW",
+      "https://admin.google.com/",
+      "https://workspace.google.com/intl/zh-TW/contact/?source=gafb-startups-globalnav-zh-TW",
+      "https://workspace.google.com/business/signup/welcome?hl=zh-TW&source=gafb-startups-globalnav-zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://workspace.google.com/intl/zh-TW/",
+      "https://workspace.google.com/business/signup/welcome?hl=zh-TW&source=gafb-startups-hero-zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://workspace.google.com/intl/zh-TW/contact/?source=gafb-startups-hero-zh-TW",
+      "https://workspace.google.com/intl/zh-TW/resources/video-conferencing/",
+      "https://workspace.google.com/business/signup/welcome?hl=zh-TW&source=gafb-startups-body-zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://inthecloud.withgoogle.com/startup-zh-tw/dl-cd.html?utm_source=google_start_up&utm_medium=et&utm_content=workspace-for-startup&utm_campaign=FY21-Q1-global-demandgen-website-cs-startup_program_mc",
+      "https://cloud.google.com/free?hl=zh-TW",
+      "https://cloud.google.com/blog/topics/startups/cast-ai-uses-google-cloud-to-lower-customers-cloud-costs?hl=zh-TW",
+      "https://cloud.google.com/blog/topics/startups/healthcare-startup-picnichealth-uses-google-cloud-to-grow?hl=zh-TW",
+      "https://cloud.google.com/blog/topics/startups/security-startup-dassana-uses-google-cloud?hl=zh-TW",
+      "https://workspace.google.com/business/signup/welcome?hl=zh-TW&source=gafb-startups-footer-zh-TW&ga_region=japac&ga_country=zh-TW&ga_lang=zh",
+      "https://policies.google.com/privacy?hl=zh-TW",
+      "https://policies.google.com/privacy?hl=zh-TW&gl=kr",
+      "https://policies.google.com/privacy?hl=zh-TW&gl=hk",
+      "https://policies.google.com/privacy?hl=zh-TW&gl=tw",
+      "https://x.com/googleworkspace",
+      "https://www.youtube.com/channel/UCBmwzQnSoj9b6HzNmFrg_yw/",
+      "https://www.linkedin.com/showcase/googleworkspace/",
+      "https://www.instagram.com/googleworkspace/",
+      "https://www.facebook.com/GoogleCloudTW",
+      "https://workspace.google.com/intl/zh-TW/products/gmail/ai/",
+      "https://workspace.google.com/intl/zh-TW/products/vids",
+      "https://workspace.google.com/intl/zh-TW/studio/",
+      "https://workspace.google.com/intl/zh-TW/products/gemini-notebook/",
+      "https://workspace.google.com/intl/zh-TW/products/apps-script/",
+      "https://workspace.google.com/intl/zh-TW/products/admin/endpoint/",
+      "https://workspace.google.com/intl/zh-TW/products/vault/",
+      "https://workspace.google.com/intl/zh-TW/products/workinsights/"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [],
+    "gitleaks_findings": [],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://workspace.google.com/assets/1GUv1ewc.min.js",
+        "status_code": 200,
+        "content_length": 6820
+      },
+      {
+        "url": "https://workspace.google.com/assets/AVOJ19tD.min.js",
+        "status_code": 200,
+        "content_length": 3631
+      },
+      {
+        "url": "https://workspace.google.com/assets/BAEQC_J3.min.js",
+        "status_code": 200,
+        "content_length": 2872
+      },
+      {
+        "url": "https://workspace.google.com/assets/BIU0v2SV.min.js",
+        "status_code": 200,
+        "content_length": 10103
+      },
+      {
+        "url": "https://workspace.google.com/assets/BQuFR9jS.min.js",
+        "status_code": 200,
+        "content_length": 8758
+      },
+      {
+        "url": "https://workspace.google.com/assets/BQVKnx9H.min.js",
+        "status_code": 200,
+        "content_length": 11655
+      },
+      {
+        "url": "https://workspace.google.com/_/IntegratedStaticPageMarketingUi/jserror?error=Failed+to+execute+%27attachInternals%27+on+%27HTMLElement%27%3A+ElementInternals+for+the+specified+element+was+already+attached.&line=Not+available&script=https%3A%2F%2Fworkspace.google.com%2F",
+        "status_code": 204,
+        "content_length": 0
+      },
+      {
+        "url": "https://workspace.google.com/assets/BXqV3802.min.js",
+        "status_code": 200,
+        "content_length": 5415
+      },
+      {
+        "url": "https://workspace.google.com/assets/B_KoPBuX.min.js",
+        "status_code": 200,
+        "content_length": 6783
+      },
+      {
+        "url": "https://workspace.google.com/assets/BeNZ_nHQ.min.js",
+        "status_code": 200,
+        "content_length": 810
+      },
+      {
+        "url": "https://workspace.google.com/assets/BrqO0yMD.min.js",
+        "status_code": 200,
+        "content_length": 47366
+      },
+      {
+        "url": "https://workspace.google.com/assets/BsM6ojCV.min.js",
+        "status_code": 200,
+        "content_length": 1658
+      },
+      {
+        "url": "https://workspace.google.com/assets/CFmV5vh2.min.js",
+        "status_code": 200,
+        "content_length": 9183
+      },
+      {
+        "url": "https://workspace.google.com/assets/CIQaF4U0.min.js",
+        "status_code": 200,
+        "content_length": 428
+      },
+      {
+        "url": "https://workspace.google.com/assets/C2JvQnDw.min.js",
+        "status_code": 200,
+        "content_length": 3356
+      },
+      {
+        "url": "https://workspace.google.com/assets/CkHvg_gW.min.js",
+        "status_code": 200,
+        "content_length": 540
+      },
+      {
+        "url": "https://workspace.google.com/assets/CYYY_lAi.min.js",
+        "status_code": 200,
+        "content_length": 5061
+      },
+      {
+        "url": "https://workspace.google.com/assets/CqS7OWQk.min.js",
+        "status_code": 200,
+        "content_length": 3885
+      },
+      {
+        "url": "https://workspace.google.com/assets/DBjGo4ft.min.js",
+        "status_code": 200,
+        "content_length": 735
+      },
+      {
+        "url": "https://workspace.google.com/assets/DJ-tMZTJ.min.js",
+        "status_code": 200,
+        "content_length": 6418
+      },
+      {
+        "url": "https://workspace.google.com/assets/DIe2DXUD.min.js",
+        "status_code": 200,
+        "content_length": 4111
+      },
+      {
+        "url": "https://workspace.google.com/assets/DS5pMIQZ.min.js",
+        "status_code": 200,
+        "content_length": 4892
+      },
+      {
+        "url": "https://workspace.google.com/assets/DRJ8u1op.min.js",
+        "status_code": 200,
+        "content_length": 1669
+      },
+      {
+        "url": "https://workspace.google.com/assets/Cz59mB8B.min.js",
+        "status_code": 200,
+        "content_length": 8814
+      },
+      {
+        "url": "https://workspace.google.com/assets/DXI5xFY2.min.js",
+        "status_code": 200,
+        "content_length": 25703
+      },
+      {
+        "url": "https://workspace.google.com/assets/DZNgkg5I.min.js",
+        "status_code": 200,
+        "content_length": 19432
+      },
+      {
+        "url": "https://workspace.google.com/assets/DLuyJb4V.min.js",
+        "status_code": 200,
+        "content_length": 174
+      },
+      {
+        "url": "https://workspace.google.com/assets/JflmoH3r.min.js",
+        "status_code": 200,
+        "content_length": 11756
+      },
+      {
+        "url": "https://workspace.google.com/assets/FO1J3XKI.min.js",
+        "status_code": 200,
+        "content_length": 14833
+      },
+      {
+        "url": "https://workspace.google.com/assets/LYIoAtLS.min.js",
+        "status_code": 200,
+        "content_length": 897
+      },
+      {
+        "url": "https://workspace.google.com/assets/DXMw5FZH.min.js",
+        "status_code": 200,
+        "content_length": 335713
+      },
+      {
+        "url": "https://workspace.google.com/assets/DyxPrdmt.min.js",
+        "status_code": 200,
+        "content_length": 17383
+      },
+      {
+        "url": "https://workspace.google.com/assets/DvD1x20L.min.js",
+        "status_code": 200,
+        "content_length": 4442
+      },
+      {
+        "url": "https://workspace.google.com/ai/project-management/",
+        "status_code": 200,
+        "content_length": 415798
+      },
+      {
+        "url": "https://workspace.google.com/assets/EcIVn6r0.min.js",
+        "status_code": 200,
+        "content_length": 9454
+      },
+      {
+        "url": "https://workspace.google.com/assets/bHOFGziR.min.js",
+        "status_code": 200,
+        "content_length": 10197
+      },
+      {
+        "url": "https://workspace.google.com/assets/a-HJiAwn.min.js",
+        "status_code": 200,
+        "content_length": 63
+      },
+      {
+        "url": "https://workspace.google.com/assets/vCPc-T9O.min.js",
+        "status_code": 200,
+        "content_length": 3087
+      },
+      {
+        "url": "https://workspace.google.com/assets/q121woC4.min.js",
+        "status_code": 200,
+        "content_length": 5743
+      },
+      {
+        "url": "https://workspace.google.com/assets/json/globalSearchSuggestions/default.en-us.json",
+        "status_code": 200,
+        "content_length": 1645
+      },
+      {
+        "url": "https://workspace.google.com/assets/zd869QcQ.min.js",
+        "status_code": 200,
+        "content_length": 34
+      },
+      {
+        "url": "https://workspace.google.com/assets/29WHRGZC.wasm",
+        "status_code": 200,
+        "content_length": 1753301
+      },
+      {
+        "url": "https://workspace.google.com/blog/\\&quot",
+        "status_code": 200,
+        "content_length": 207463
+      },
+      {
+        "url": "https://workspace.google.com/business/new-business/",
+        "status_code": 200,
+        "content_length": 371090
+      },
+      {
+        "url": "https://workspace.google.com/business/",
+        "status_code": 200,
+        "content_length": 543790
+      },
+      {
+        "url": "https://workspace.google.com/blog",
+        "status_code": 200,
+        "content_length": 491320
+      },
+      {
+        "url": "https://workspace.google.com/",
+        "status_code": 200,
+        "content_length": 1468871
+      },
+      {
+        "url": "https://workspace.google.com/business/signup",
+        "status_code": 200,
+        "content_length": 916300
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome",
+        "status_code": 200,
+        "content_length": 804621
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome\\&quot",
+        "status_code": 200,
+        "content_length": 804585
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&hl=zh-TW",
+        "status_code": 200,
+        "content_length": 804798
+      },
+      {
+        "url": "https://workspace.google.com/blog/ja?hl=ja",
+        "status_code": 200,
+        "content_length": 491554
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&hl=ja",
+        "status_code": 200,
+        "content_length": 806114
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&source=gafb-home-faq-en",
+        "status_code": 200,
+        "content_length": 804456
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&source=gafb-home-hero-en",
+        "status_code": 200,
+        "content_length": 896425
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&source=gafb-home-footer-en",
+        "status_code": 200,
+        "content_length": 826947
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&source=gafb-home-globalnav-en",
+        "status_code": 200,
+        "content_length": 878622
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&hl=en",
+        "status_code": 200,
+        "content_length": 801689
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?amp=&hl=en-CA",
+        "status_code": 200,
+        "content_length": 896538
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=ja&ga_lang=ja&ga_region=japac&hl=ja&source=gafb-znouyaku-globalnav-ja",
+        "status_code": 200,
+        "content_length": 824811
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&sku=businessplus&source=gafb-home-businessplus-en",
+        "status_code": 200,
+        "content_length": 802106
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&source=gafb-home-footer-en",
+        "status_code": 200,
+        "content_length": 804615
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=zh-TW&ga_lang=zh&ga_region=japac&hl=zh-TW&source=gafb-startups-footer-zh-TW",
+        "status_code": 200,
+        "content_length": 805375
+      },
+      {
+        "url": "https://workspace.google.com/chunks/-SVlFbQy.min.js",
+        "status_code": 200,
+        "content_length": 75232
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&source=gafb-home-hero-en",
+        "status_code": 200,
+        "content_length": 820847
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&source=gafb-home-globalnav-en",
+        "status_code": 200,
+        "content_length": 824042
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&sku=businessstarter&source=gafb-home-businessstarter-en",
+        "status_code": 200,
+        "content_length": 822559
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=zh-TW&ga_lang=zh&ga_region=japac&hl=zh-TW&source=gafb-startups-globalnav-zh-TW",
+        "status_code": 200,
+        "content_length": 802537
+      },
+      {
+        "url": "https://workspace.google.com/chunks/8ygNIdD5.min.js",
+        "status_code": 200,
+        "content_length": 805
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&source=gafb-home-faq-en",
+        "status_code": 200,
+        "content_length": 822444
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=zh-TW&ga_lang=zh&ga_region=japac&hl=zh-TW&source=gafb-startups-body-zh-TW",
+        "status_code": 200,
+        "content_length": 804848
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=us&ga_lang=en&ga_region=noram&hl=en&sku=businessstandard&source=gafb-home-businessstandard-en",
+        "status_code": 200,
+        "content_length": 803631
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?hl=ja",
+        "status_code": 200,
+        "content_length": 805724
+      },
+      {
+        "url": "https://workspace.google.com/chunks/00Ex3D45.min.js",
+        "status_code": 200,
+        "content_length": 26
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B3KLIx2E.min.js",
+        "status_code": 200,
+        "content_length": 340
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B2MLm1xz.min.js",
+        "status_code": 200,
+        "content_length": 963
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B1EIpwo-.min.js",
+        "status_code": 200,
+        "content_length": 7187
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B5BoX7qH.min.js",
+        "status_code": 200,
+        "content_length": 869
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B3nfOi5I.min.js",
+        "status_code": 200,
+        "content_length": 1364
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome?ga_country=zh-TW&ga_lang=zh&ga_region=japac&hl=zh-TW&source=gafb-startups-hero-zh-TW",
+        "status_code": 200,
+        "content_length": 897137
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BIpe3L86.min.js",
+        "status_code": 200,
+        "content_length": 135
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BHQI5dtM.min.js",
+        "status_code": 200,
+        "content_length": 921
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BSZPiF1A.min.js",
+        "status_code": 200,
+        "content_length": 318
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BOrwQ6Xo.min.js",
+        "status_code": 200,
+        "content_length": 1376
+      },
+      {
+        "url": "https://workspace.google.com/chunks/Be81wc3p.min.js",
+        "status_code": 200,
+        "content_length": 97
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BzcIp-Ud.min.js",
+        "status_code": 200,
+        "content_length": 1482
+      },
+      {
+        "url": "https://workspace.google.com/chunks/C84GVhP_.min.js",
+        "status_code": 200,
+        "content_length": 327
+      },
+      {
+        "url": "https://workspace.google.com/chunks/C3UCLIOt.min.js",
+        "status_code": 200,
+        "content_length": 15521
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BoUz3bMG.min.js",
+        "status_code": 200,
+        "content_length": 327832
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CDvNJdHT.min.js",
+        "status_code": 200,
+        "content_length": 188
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CAKah2gd.min.js",
+        "status_code": 200,
+        "content_length": 135
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CzOe-mPf.min.js",
+        "status_code": 200,
+        "content_length": 224
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CZZRO4cy.min.js",
+        "status_code": 200,
+        "content_length": 11804
+      },
+      {
+        "url": "https://workspace.google.com/chunks/C_g50Te5.min.js",
+        "status_code": 200,
+        "content_length": 1409
+      },
+      {
+        "url": "https://workspace.google.com/business/startups/",
+        "status_code": 200,
+        "content_length": 389152
+      },
+      {
+        "url": "https://workspace.google.com/chunks/ChRZcmFW.min.js",
+        "status_code": 200,
+        "content_length": 284
+      },
+      {
+        "url": "https://workspace.google.com/chunks/Cvxr6iUJ.min.js",
+        "status_code": 200,
+        "content_length": 910
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DCAhzU8D.min.js",
+        "status_code": 200,
+        "content_length": 723
+      },
+      {
+        "url": "https://workspace.google.com/chunks/D-iCnBvz.min.js",
+        "status_code": 200,
+        "content_length": 597
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DCwoZVnS.min.js",
+        "status_code": 200,
+        "content_length": 838
+      }
+    ],
+    "ferox_findings": [
+      {
+        "url": "https://workspace.google.com/sitemap.xml",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/robots.txt",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/pricing.html",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CZZRO4cy.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/zUzK8GJ_.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/BXqV3802.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/newsletter/thank-you.html",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/1GUv1ewc.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/index.html",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/*",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/C3UCLIOt.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/Cvxr6iUJ.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/XKyaHtl9.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/iPOAERqr.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BzcIp-Ud.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BIpe3L86.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/CEvVvqMD.css",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/contact",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DXRCcriY.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/CFmV5vh2.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/HrbQCs9W.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B3KLIx2E.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/BeNZ_nHQ.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/LH7r_X39.css",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/00Ex3D45.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DfQM5z2l.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/Cz59mB8B.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/C2JvQnDw.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DCAhzU8D.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/DZNgkg5I.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/BQuFR9jS.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/business/signup/welcome",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/training",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/telco",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/best-practices",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/partners-and-integrations",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/public-sector",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/search",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/ai-and-machine-learning/upskill-sales-hr-and-support-teams-with-ai-boost-bootcamp",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/training",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/DXMw5FZH.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/dev-guides",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/BHMSHj42.css",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/pricing",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/slides_randomizer/464683408022",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/learning/*",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/events/*",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/labs-sign-up/*",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/lumin_pdf_sign_and_edit_pdf_documents/1031094922298",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/voice_notes_for_google_docs_beep/557914975308",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/hugging_face_integration/19041781728",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/hypatia_create/590044986674",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/asana/923474483785",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/quilgo_timer_ai_proctoring_for_google_fo/992310177365",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/hubspot_connector/584788731981",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/ai-machine-learning",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/calendar",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/form_publisher/827172627657",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/developers-practitioners",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/blog/products",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/email_notifications_for_google_forms/984866591130",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/google_play_books/866840267307",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/rostersync_teacher_edition/732416499148",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/salesforce_connector/857627895310",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/google_drive/882371411600",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/whiteboard_for_google_meet/1005191159113",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/ai_mail_assistant_chatgpt_for_gmail/793320270264",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/category/business-tools/marketing-and-analytics",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/B_KoPBuX.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/DTscAdZo.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BOrwQ6Xo.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/DRJ8u1op.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CDvNJdHT.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/ChRZcmFW.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/BSZPiF1A.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/DOs-BB3q.css",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/DJ-tMZTJ.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/_28CJ4jO.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/B2MLm1xz.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/C84GVhP_.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/chunks/CAKah2gd.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/CqS7OWQk.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/assets/vCPc-T9O.min.js",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/category/connectors",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/category/productivity/task-management",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/category/top-rated",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/atlassian/331162826608",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/category/business-tools",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/easy_accents/543492044742",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/form_mule_email_merge_utility/968670674230",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/pear_deck_for_google_slides_addon/363332900703",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/screencastify_for_google/242262968495",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/adveronix/523964251627",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/zendesk_for_google_chat/577662735832",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/ck12/166617182059",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      },
+      {
+        "url": "https://workspace.google.com/marketplace/app/sanity_integration/863963183031",
+        "status": 200,
+        "target": "https://workspace.google.com"
+      }
+    ],
+    "brute_subs_new": 1,
+    "alterx_subs_new": 0
+  }
+}
