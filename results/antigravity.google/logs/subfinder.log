@@ -1,2 +1,4 @@
 $ subfinder -d antigravity.google -silent -max-time 1 -timeout 5 -o results/antigravity.google/subfinder_raw.txt
 TIMEOUT after 15s
+$ subfinder -d antigravity.google -silent -max-time 1 -timeout 5 -o results/antigravity.google/subfinder_raw.txt
+exit=0

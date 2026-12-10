@@ -2,3 +2,7 @@ $ /home/runner/tools/bin/alterx -l results/antigravity.google/alterx_in.txt -sil
 exit=1
 [[1;31mFTL[0m] alterx: no input found
 
+$ /home/runner/tools/bin/alterx -l results/antigravity.google/alterx_in.txt -silent -o results/antigravity.google/alterx_out.txt
+exit=1
+[[1;31mFTL[0m] alterx: no input found
+
