@@ -79,10 +79,25 @@ if has_py_pkg camoufox; then
 fi
 echo "::endgroup::"
 
-echo "::group::Node packages (acorn, source-map, webcrack@2.16.0, retire@6.1.2, schemafinder@2.4.0)"
+echo "::group::Node packages (core: acorn, source-map, webcrack@2.16.0; optional: retire@6.1.2, schemafinder)"
+# Installs are SPLIT per package group on purpose: one bad/absent optional package must never
+# take down the core (v6 first run: schemafinder is NOT published on npm -> whole install failed -> acorn MISS).
+npm_try() {
+  npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent "$@"
+}
 if have node && have npm; then
-  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ] || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
-    npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent acorn source-map webcrack@2.16.0 retire@6.1.2 schemafinder@2.4.0 || echo "WARN npm install (optional node tools)"
+  if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
+    npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install failed (retrying once)"
+    if ! has_node_pkg acorn; then
+      npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install retry failed"
+    fi
+  fi
+  if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then
+    npm_try retire@6.1.2 || npm_try retire || echo "WARN npm retire install skipped (optional)"
+  fi
+  if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/schemafinder" ]; then
+    # schemafinder is not on npm; install from GitHub tarball (bin field links .bin/schemafinder).
+    npm_try "https://codeload.github.com/abidakun1/SchemaFinder/tar.gz/refs/heads/main" || echo "WARN schemafinder install skipped (optional)"
   fi
 else
   echo "WARN node/npm missing"
