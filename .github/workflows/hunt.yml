@@ -185,8 +185,14 @@ jobs:
             # mid-run). Instead: reset to latest main (our results stay untracked in worktree),
             # re-add only this host's files, fresh commit, retry push.
             echo "Push rejected for $TARGET_DIR, resetting to latest main and recommitting (attempt $i/10)"
+            # Copy results aside FIRST: git reset --hard deletes tracked files absent in new main
+            # (a plain reset after committing them loses the data — false-success push).
+            rm -rf "/tmp/hunt-results-backup"
+            cp -a "$TARGET_DIR" "/tmp/hunt-results-backup" || true
             git fetch origin main || true
             git reset --hard origin/main || true
+            rm -rf "$TARGET_DIR"
+            cp -a "/tmp/hunt-results-backup" "$TARGET_DIR" || true
             find "$TARGET_DIR" -type f ! -path "*/chunks_unique/*" ! -path "*/raw_responses/*" ! -path "*/sourcemaps_unpacked/*" ! -path "*/webcrack_out/*" -print0 | xargs -0 -r git add -f
             git commit -m "Hunt results $HOST $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
             sleep $((RANDOM % 4 + 1))
