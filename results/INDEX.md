@@ -1,0 +1,22 @@
+# Hunt Results
+
+Generated: 2026-12-10T06:38:39Z
+
+Open a target's **REPORT.md** for the human summary or **ai_feed.json** for compact LLM-ready leads.
+
+| Target | Duration | Report | AI Feed | Accessible 200 | Exists/Blocked | Subdomains | JS Endpoints | Secrets/Flags | AI Leads | Nuclei | Routes |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `antigravity.google` | 1:52 | [REPORT.md](antigravity.google/REPORT.md) | - | 10 | 1 | 2 | 6 | 0/0 | 11 | 0 | 645 |
+| `chatgpt.com` | 3:05 | [REPORT.md](chatgpt.com/REPORT.md) | - | 11 | 16 | 60 | 2 | 0/0 | 11 | 0 | 1184 |
+| `claude.ai` | 2:16 | [REPORT.md](claude.ai/REPORT.md) | - | 11 | 0 | 7 | 4 | 0/0 | 11 | 0 | 356 |
+| `devin.ai` | 4:39 | [REPORT.md](devin.ai/REPORT.md) | - | 10 | 1 | 10 | 7 | 0/0 | 10 | 0 | 1028 |
+| `higgsfield.ai` | 5:19 | [REPORT.md](higgsfield.ai/REPORT.md) | - | 33 | 17 | 18 | 39 | 1/1 | 36 | 0 | 3984 |
+| `openai.com` | 2:50 | [REPORT.md](openai.com/REPORT.md) | - | 10 | 3 | 19 | 15 | 0/1 | 10 | 0 | 525 |
+| `www.anthropic.com` | 3:31 | [REPORT.md](www.anthropic.com/REPORT.md) | - | 4 | 1 | 92 | 3 | 0/0 | 4 | 0 | 769 |
+| `www.perplexity.ai` | 1:58 | [REPORT.md](www.perplexity.ai/REPORT.md) | - | 75 | 102 | 19 | 297 | 0/0 | 75 | 0 | 222 |
+
+- **Duration** = wall-clock time (`min:sec`, capped at `<= 12:00`).
+- **AI Feed** = deduplicated, ranked intelligence JSON (`ai_feed.json`) for LLM analysis.
+- **Secrets/Flags** = secret candidates (`titus` + `trufflehog` + `jsluice` + `xnLinkFinder`) / feature flags & role guards (`Jscope`).
+- **AI Leads** = `/v1alpha`, `/v1beta`, `/api/`, `graphql`, `llms.txt`, `openapi`, `$discovery`, model/config routes.
+- **Accessible 200** = confirmed live routes; **Exists/Blocked** = `301/302/401/403/405`.
