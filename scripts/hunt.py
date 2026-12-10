@@ -522,7 +522,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 self._ingest_browser_capture(data, "cdp")
             except Exception:  # noqa: BLE001
                 pass
-        self.record_status("stage1_cdp", rc, time.monotonic() - t0, f"scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
+        if rc == 2:
+            # exit 2 from the capture script = patchright/playwright import missing (degraded, not a stage failure)
+            self.record_status("stage1_cdp", 0, time.monotonic() - t0, f"degraded(rc=2 browser dep missing): scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
+        else:
+            self.record_status("stage1_cdp", rc, time.monotonic() - t0, f"scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
 
     def _stage1_camoufox(self, deadline: float) -> None:
         """Camoufox (Scrapling StealthyFetcher fallback) when Patchright got <10 chunks or hit a CF challenge."""
@@ -695,9 +699,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
             return
         out_txt = self.target_dir / "katana_urls.txt"
         depth = max(1, min(4, int(self.settings.get("katana_depth", 2))))
+        # Single-seed crawl: multi-seed explosions (3000+ URLs on higgsfield) starve the stage budget.
         seeds = [self.base_url]
-        for sub in self.live_subdomains[:3]:
-            seeds.append(f"https://{sub}/")
         rc, _ = hu.run_cmd(
             [
                 "katana", "-u", ",".join(seeds), "-headless", "-d", str(depth),
@@ -722,7 +725,11 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 self._add_chunk_url(u)
                 self._add_route(u)
                 found += 1
-        self.record_status("stage1_katana", rc, time.monotonic() - t0, f"urls={found} chunks={len(self.chunk_urls)}")
+        if rc == 124:
+            # Timeout-kill with partial output is degraded success, not a stage failure.
+            self.record_status("stage1_katana", 0, time.monotonic() - t0, f"degraded(rc=124 timeout): urls={found} chunks={len(self.chunk_urls)}")
+        else:
+            self.record_status("stage1_katana", rc, time.monotonic() - t0, f"urls={found} chunks={len(self.chunk_urls)}")
 
     def _stage1_subdomains(self, deadline: float) -> None:
         if not self.enabled("enable_subdomains") or self.timer.stopped():
@@ -733,6 +740,8 @@ with open(out_path, "w", encoding="utf-8") as fh:
         subs: list[str] = []
         seen: set[str] = set()
 
+        add_lock = threading.Lock()
+
         def add_sub(raw: str) -> None:
             s = (raw or "").strip().lower().lstrip("*.").rstrip(".")
             if not s or len(subs) >= max_subs or s in seen:
@@ -741,15 +750,23 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 return
             if not (s == apex or s.endswith("." + apex)):
                 return
-            seen.add(s)
-            subs.append(s)
+            with add_lock:
+                if s not in seen and len(subs) < max_subs:
+                    seen.add(s)
+                    subs.append(s)
 
         def time_left() -> float:
             return max(0.0, deadline - time.monotonic())
 
-        # crt.sh Certificate Transparency (fast, hard timeout — fixes v2 exit=124 hangs)
-        ct_timeout = int(self.settings.get("crtsh_timeout", 12))
-        if time_left() > 3 and not self.timer.stopped():
+        # crt.sh + subfinder in PARALLEL (serial crt(12s)+subfinder(15s) always ate the stage budget).
+        # subfinder: -max-time is MINUTES upstream, so use 1m/-timeout 5s + hard run_cmd cap.
+        sf_out = self.target_dir / "subfinder_raw.txt"
+        sf_rc: dict[str, int] = {"rc": 0}
+
+        def crt_worker() -> None:
+            ct_timeout = int(self.settings.get("crtsh_timeout", 12))
+            if time_left() <= 3 or self.timer.stopped():
+                return
             try:
                 ct_url = "https://crt.sh/?q=%25." + apex + "&output=json"
                 req = urllib.request.Request(ct_url, headers={"User-Agent": self.user_agent, "Accept": "application/json"})
@@ -760,11 +777,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
             except Exception:  # noqa: BLE001
                 pass
 
-        # subfinder: -max-time is MINUTES upstream, so use 1m/-timeout 5s + hard run_cmd cap (15s default)
-        rc = 0
-        if hu.which("subfinder") and time_left() > 4 and not self.timer.stopped():
-            sf_out = self.target_dir / "subfinder.txt"
-            rc, _ = hu.run_cmd(
+        def sf_worker() -> None:
+            if not hu.which("subfinder") or time_left() <= 4 or self.timer.stopped():
+                return
+            rc_sf, _ = hu.run_cmd(
                 ["subfinder", "-d", apex, "-silent", "-max-time", "1", "-timeout", "5", "-o", str(sf_out)],
                 self.logs_dir / "subfinder.log",
                 timeout=self.timer.cap(self.settings.get("subfinder_timeout", 15), deadline),
@@ -772,9 +788,32 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 read_stdout=False,
                 max_rss_mb=1500,
             )
-            if sf_out.is_file():
-                for line in sf_out.read_text(encoding="utf-8", errors="replace").splitlines():
-                    add_sub(line)
+            sf_rc["rc"] = int(rc_sf or 0)
+
+        workers = ThreadPoolExecutor(max_workers=2)
+        try:
+            futs = [workers.submit(crt_worker)]
+            if hu.which("subfinder"):
+                futs.append(workers.submit(sf_worker))
+            join_deadline = time.monotonic() + max(6.0, min(20.0, time_left()))
+            for fut in futs:
+                try:
+                    fut.result(timeout=max(1.0, join_deadline - time.monotonic()))
+                except Exception:  # noqa: BLE001
+                    pass
+        finally:
+            try:
+                workers.shutdown(wait=False, cancel_futures=True)
+            except TypeError:
+                workers.shutdown(wait=False)
+        rc = int(sf_rc.get("rc") or 0)
+        if sf_out.is_file():
+            for line in sf_out.read_text(encoding="utf-8", errors="replace").splitlines():
+                add_sub(line)
+            try:
+                sf_out.unlink()
+            except OSError:
+                pass
 
         (self.target_dir / "subdomains_all.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
         (self.target_dir / "subfinder.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
@@ -798,7 +837,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
             live = [s for s in subs if INTERESTING_SUB_RE.search(s)][:60]
 
         self.live_subdomains = sorted(set(live))
-        self.record_status("stage1_subdomains", rc, time.monotonic() - t0, f"{len(subs)} found -> {len(self.live_subdomains)} live")
+        if rc == 124:
+            self.record_status("stage1_subdomains", 0, time.monotonic() - t0, f"degraded(rc=124 subfinder timeout): {len(subs)} found -> {len(self.live_subdomains)} live")
+        else:
+            self.record_status("stage1_subdomains", rc, time.monotonic() - t0, f"{len(subs)} found -> {len(self.live_subdomains)} live")
 
     # ------------------------------------------------------------------
     # STAGE 2: Chunk Downloader + Node acorn AST Decompiler + Sourcemaps
@@ -1088,6 +1130,16 @@ with open(out_path, "w", encoding="utf-8") as fh:
             if len(findings) >= 50:
                 break
         self.trufflehog_findings = findings
+        # Scrub raw secret values from the pushed log (run_cmd appends stdout tail to it).
+        try:
+            log_path = self.logs_dir / "trufflehog.log"
+            if log_path.is_file():
+                txt = log_path.read_text(encoding="utf-8", errors="replace")
+                txt = re.sub(r'"Raw":"([^"]+)"', lambda m: '"Raw":"' + hu.redact_secret(m.group(1)) + '"', txt)
+                txt = re.sub(r'("(?:key|api_key|token)":")([^"]+)(")', lambda m: m.group(1) + hu.redact_secret(m.group(2)) + m.group(3), txt)
+                log_path.write_text(txt, encoding="utf-8", errors="replace")
+        except OSError:
+            pass
         self.record_status("stage2_trufflehog", rc, time.monotonic() - t0, f"findings={len(findings)}")
         return len(findings)
 
@@ -1113,12 +1165,19 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 data = json.loads(ast_out.read_text(encoding="utf-8", errors="replace"))
             except json.JSONDecodeError:
                 data = {}
-        self.record_status(
-            "stage2_ast",
-            rc,
-            time.monotonic() - t0,
-            f"parsed={data.get('files_parsed', 0)} routes={len(data.get('routes', []))} sdks={len(data.get('flag_sdks', []))} maps={len(data.get('structural_maps', []))}",
-        )
+        if rc == 2:
+            # exit 2 from ast_extract.mjs = acorn missing (degraded; BFS regex follow still ran)
+            self.record_status(
+                "stage2_ast", 0, time.monotonic() - t0,
+                f"degraded(rc=2 acorn missing): parsed={data.get('files_parsed', 0)}",
+            )
+        else:
+            self.record_status(
+                "stage2_ast",
+                rc,
+                time.monotonic() - t0,
+                f"parsed={data.get('files_parsed', 0)} routes={len(data.get('routes', []))} sdks={len(data.get('flag_sdks', []))} maps={len(data.get('structural_maps', []))}",
+            )
         return data
 
     def _stage2_chunks_and_ast(self, deadline: float) -> tuple[dict[str, Any], list[str]]:
@@ -1275,9 +1334,42 @@ with open(out_path, "w", encoding="utf-8") as fh:
         return False
 
     def _stage3_httpx(self, deadline: float) -> None:
-        """Bulk live-status pass over discovered URLs (optional; own prober still fetches bodies)."""
-        if not self.enabled("enable_httpx") or not hu.which("httpx"):
-            self.record_status("stage3_httpx", 0, 0.0, "disabled" if not self.enabled("enable_httpx") else "httpx missing (optional)")
+        """Bulk live-status pass over discovered URLs (optional; own prober still fetches bodies).
+
+        Resolution matters: GitHub runners ship a Python `httpx` CLI that shadows PATH and
+        rejects PD flags (`-l` -> exit 2 on every host in v4 runs). Prefer the pinned
+        ProjectDiscovery binary in $TOOLS_BIN / ~/tools/bin and validate it before use.
+        """
+        if not self.enabled("enable_httpx"):
+            self.record_status("stage3_httpx", 0, 0.0, "disabled")
+            return
+        candidates_bin: list[Path] = []
+        env_bin = (os.environ.get("TOOLS_BIN") or "").strip()
+        if env_bin:
+            candidates_bin.append(Path(env_bin) / "httpx")
+        candidates_bin.append(Path.home() / "tools" / "bin" / "httpx")
+        which_bin = hu.which("httpx")
+        if which_bin:
+            candidates_bin.append(Path(which_bin))
+        bin_path = next((str(c) for c in candidates_bin if c.is_file()), None)
+        if not bin_path:
+            self.record_status("stage3_httpx", 0, 0.0, "httpx missing (optional)")
+            return
+        # Validate ProjectDiscovery httpx (banner/version mentions ProjectDiscovery); else degrade-skip.
+        try:
+            _vrc, _vout = hu.run_cmd(
+                [bin_path, "-version"], self.logs_dir / "httpx.log",
+                timeout=6, stop_event=self.timer.stop_event, read_stdout=True, max_rss_mb=256,
+            )
+            vout = (_vout or "").lower()
+            try:
+                vout += " " + (self.logs_dir / "httpx.log").read_text(encoding="utf-8", errors="replace").lower()
+            except OSError:
+                pass
+        except Exception:  # noqa: BLE001
+            vout = ""
+        if "projectdiscovery" not in vout and "current version" not in vout:
+            self.record_status("stage3_httpx", 0, 0.0, f"degraded: non-PD httpx shadow at {bin_path}, skipped (optional)")
             return
         t0 = time.monotonic()
         candidates = [
@@ -1292,7 +1384,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
         out_jsonl = self.target_dir / "httpx.jsonl"
         rc, _ = hu.run_cmd(
             [
-                "httpx", "-l", str(list_file), "-silent", "-status-code", "-content-length",
+                bin_path, "-list", str(list_file), "-silent", "-nc", "-status-code", "-content-length",
                 "-json", "-o", str(out_jsonl), "-timeout", "5", "-threads", "25", "-retries", "0",
             ],
             self.logs_dir / "httpx.log",
@@ -1310,7 +1402,12 @@ with open(out_path, "w", encoding="utf-8") as fh:
             if sc in hu.STATUS_WIN and row.get("url"):
                 live.append({"url": str(row["url"]), "status_code": sc, "content_length": row.get("content_length")})
         self.httpx_live = live
-        self.record_status("stage3_httpx", rc, time.monotonic() - t0, f"candidates={len(candidates)} live200={len(live)}")
+        if rc == 124:
+            self.record_status("stage3_httpx", 0, time.monotonic() - t0, f"degraded(rc=124 timeout): candidates={len(candidates)} live200={len(live)}")
+        elif rc == 2:
+            self.record_status("stage3_httpx", 0, time.monotonic() - t0, f"degraded(rc=2 flag error): candidates={len(candidates)} live200={len(live)}")
+        else:
+            self.record_status("stage3_httpx", rc, time.monotonic() - t0, f"candidates={len(candidates)} live200={len(live)}")
 
     def _custom_proxy_endpoints(self, ast_data: dict[str, Any]) -> tuple[list[str], list[str]]:
         """First-party PostHog/StatSig proxy endpoints from AST proxy_hosts + CDP/JS routes."""
