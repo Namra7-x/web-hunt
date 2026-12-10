@@ -1,0 +1,705 @@
+{
+  "target": "https://deepmind.google/models",
+  "host": "deepmind.google",
+  "generated_at": "2026-12-10T09:40:22Z",
+  "duration_seconds": 182.9,
+  "summary": {
+    "tier1_live_feeds": 2,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 2,
+    "chunks_downloaded": 15,
+    "inline_chunks": 10,
+    "top_chunks": 2,
+    "agent_context_bytes": 1159,
+    "cloudflare_challenged": false,
+    "katana_urls": 1833,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 0,
+    "gitleaks_findings": 0,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 443,
+    "manifest_entries": 8,
+    "ferox_findings": 0,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://deepmind.google/api/newsletter/double-opt-in/",
+        "status_code": 200,
+        "bytes": 41,
+        "sample": {
+          "country": "US",
+          "double_opt_in": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "country",
+            "double_opt_in"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [],
+    "katana_urls": [
+      "https://deepmind.google/models",
+      "https://deepmind.google/science/",
+      "https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/",
+      "https://deepmind.google/models/gemma/",
+      "https://deepmind.google/research/evals/",
+      "https://deepmind.google/research/",
+      "https://deepmind.google/research/alphago/",
+      "https://deepmind.google/science/alphafold/",
+      "https://deepmind.google/responsibility-and-safety/",
+      "https://deepmind.google/frontier-safety/",
+      "https://deepmind.google/models/gemini-robotics/",
+      "https://deepmind.google/research/publications/",
+      "https://deepmind.google/static/dist/site/site-db45d2ba3631b7ba52db.js",
+      "https://deepmind.google/about",
+      "https://deepmind.google/responsibility-and-safety/gtm.js",
+      "https://deepmind.google/accelerators/robotics/",
+      "https://deepmind.google/models/gemini-robotics/responsibly-advancing-ai-and-robotics/",
+      "https://deepmind.google/about/gtm.js/",
+      "https://deepmind.google/responsibility-and-safety/gtm.js/gtm.js/",
+      "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+      "https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/",
+      "https://deepmind.google/blog/nowcasting-the-next-hour-of-rain/",
+      "https://deepmind.google/models/",
+      "https://deepmind.google/models/gemini/",
+      "https://deepmind.google/models/gemini-omni/",
+      "https://deepmind.google/models/nano-banana/",
+      "https://deepmind.google/models/gemini-audio/",
+      "https://deepmind.google/models/veo/",
+      "https://deepmind.google/models/lyria/",
+      "https://deepmind.google/models/genie/",
+      "https://deepmind.google/science/alphagenome/",
+      "https://deepmind.google/science/weathernext/",
+      "https://deepmind.google/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/",
+      "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "https://ai.google/gemini-for-science?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://labs.google/science?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://antigravity.google/use-cases/science?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://deepmind.google/about/",
+      "https://deepmind.google/blog/",
+      "https://deepmind.google/careers/",
+      "https://deepmind.google/education/",
+      "https://deepmind.google/national-partnerships-for-ai/",
+      "https://deepmind.google/accelerators/",
+      "https://deepmind.google/the-podcast/",
+      "https://institute.deepmind.com/",
+      "https://aistudio.google.com/prompts/new_chat?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://gemini.google.com/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://deepmind.google/",
+      "https://ai.google/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://deepmind.google?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://labs.google/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://research.google?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://antigravity.google/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://gemini.google/business?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=nav",
+      "https://twitter.com/intent/tweet?url=https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/&text=AlphaGenome%3A%20AI%20for%20better%20understanding%20the%20genome",
+      "https://www.facebook.com/sharer/sharer.php?u=https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+      "https://www.linkedin.com/sharing/share-offsite/?url=https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+      "https://www.nature.com/articles/s41586-025-10014-0",
+      "https://github.com/google-deepmind/alphagenome_research",
+      "https://github.com/google-deepmind/alphagenome",
+      "http://encodeproject.org/",
+      "https://www.gtexportal.org/",
+      "https://4dnucleome.org/",
+      "https://fantom.gsc.riken.jp/5/",
+      "https://deepmind.google/discover/blog/predicting-gene-expression-with-ai/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://deepmind.google/discover/blog/a-catalogue-of-genetic-mutations-to-help-pinpoint-the-cause-of-diseases/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://www.science.org/doi/10.1126/science.1259037",
+      "https://alphafold.ebi.ac.uk/entry/P17542?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://www.alphagenomecommunity.com/",
+      "https://docs.google.com/forms/d/e/1FAIpQLSd0iyoC0Mo1DGB1uiuECBB8OErYzSCNYocy6hZ7nbsCd_TXhQ/viewform",
+      "https://x.com/googledeepmind",
+      "https://www.instagram.com/googledeepmind",
+      "https://www.youtube.com/@googledeepmind",
+      "https://www.linkedin.com/company/googledeepmind/",
+      "https://github.com/google-deepmind",
+      "https://policies.google.com/privacy",
+      "https://deepmind.google/research/projects/",
+      "https://aistudio.google.com/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "https://www.google.com/?utm_source=ai.google&utm_medium=referral",
+      "https://about.google/",
+      "https://about.google/products/",
+      "https://policies.google.com/terms",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com",
+      "https://www.gstatic.com",
+      "https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap",
+      "https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@48,100..300,0..1,0,100&display=swap",
+      "https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.css",
+      "https://deepmind.google/static/dist/css/site.e2c26dd6.css",
+      "https://lh3.googleusercontent.com/yLg7d2oeaNPTxb9kKu5m6bM6lA7PAjnlJ2bmPMrtQSr2GGICGH_P9sV_z4k92yvmvrlvOnKfuKWzqO5X8-w5djihD8OSwuHWeexKShGmxmTpy6fr8w=w1440-h810-n-nu",
+      "https://lh3.googleusercontent.com/T3o3tze7lwqmp5QwIKSujpZTtKpKEXu_cLD59W2rYHlnIESVvcDAUlaS5LrYkqHciA9RNdPSLafTZ2KPSuUzZ8M_kKOIZSxR38vGbCWWDPML_BgcJ_I=w1440-h810-n-nu",
+      "https://deepmind.google/static/dist/",
+      "https://googleads.g.doubleclick.net",
+      "https://survey.g.doubleclick.net",
+      "https://www.google-analytics.com/",
+      "https://www.google.com",
+      "https://www.googletagmanager.com",
+      "https://www.youtube.com",
+      "https://youtube.googleapis.com",
+      "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/gtm.js"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [],
+    "gitleaks_findings": [],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://deepmind.google/",
+        "status_code": 200,
+        "content_length": 271939
+      },
+      {
+        "url": "https://deepmind.google/api/newsletter/double-opt-in/",
+        "status_code": 200,
+        "content_length": 41
+      },
+      {
+        "url": "https://deepmind.google/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/",
+        "status_code": 200,
+        "content_length": 156599
+      },
+      {
+        "url": "https://deepmind.google/blog/alphastar-mastering-the-real-time-strategy-game-starcraft-ii/",
+        "status_code": 200,
+        "content_length": 185997
+      },
+      {
+        "url": "https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/",
+        "status_code": 200,
+        "content_length": 161595
+      },
+      {
+        "url": "https://deepmind.google/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/",
+        "status_code": 200,
+        "content_length": 156473
+      },
+      {
+        "url": "https://deepmind.google/blog/competitive-programming-with-alphacode/",
+        "status_code": 200,
+        "content_length": 146120
+      },
+      {
+        "url": "https://deepmind.google/about/",
+        "status_code": 200,
+        "content_length": 170310
+      },
+      {
+        "url": "https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/",
+        "status_code": 200,
+        "content_length": 170238
+      },
+      {
+        "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+        "status_code": 200,
+        "content_length": 155634
+      },
+      {
+        "url": "https://deepmind.google/accelerators/",
+        "status_code": 200,
+        "content_length": 146554
+      },
+      {
+        "url": "https://deepmind.google/blog/advancing-discovery-of-better-drugs-and-medicine/",
+        "status_code": 200,
+        "content_length": 163738
+      },
+      {
+        "url": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/",
+        "status_code": 200,
+        "content_length": 154952
+      },
+      {
+        "url": "https://deepmind.google/blog/",
+        "status_code": 200,
+        "content_length": 186388
+      },
+      {
+        "url": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
+        "status_code": 200,
+        "content_length": 153400
+      },
+      {
+        "url": "https://deepmind.google/accelerators/robotics/",
+        "status_code": 200,
+        "content_length": 172423
+      },
+      {
+        "url": "https://deepmind.google/blog/computational-predictions-of-protein-structures-associated-with-covid-19/",
+        "status_code": 200,
+        "content_length": 142514
+      },
+      {
+        "url": "https://deepmind.google/blog/2023-a-year-of-groundbreaking-advances-in-ai-and-computing/",
+        "status_code": 200,
+        "content_length": 230926
+      },
+      {
+        "url": "https://deepmind.google/?utm_campaign=gdm&utm_content=&utm_medium=referral&utm_source=deepmind.google",
+        "status_code": 200,
+        "content_length": 271939
+      },
+      {
+        "url": "https://deepmind.google/blog/deep-reinforcement-learning/",
+        "status_code": 200,
+        "content_length": 154145
+      },
+      {
+        "url": "https://deepmind.google/blog/facts-grounding-a-new-benchmark-for-evaluating-the-factuality-of-large-language-models/",
+        "status_code": 200,
+        "content_length": 153764
+      },
+      {
+        "url": "https://deepmind.google/blog/facts-benchmark-suite-systematically-evaluating-the-factuality-of-large-language-models/",
+        "status_code": 200,
+        "content_length": 166491
+      },
+      {
+        "url": "https://deepmind.google/blog/creating-plastic-eating-enzymes-that-could-save-us-from-pollution/",
+        "status_code": 200,
+        "content_length": 170865
+      },
+      {
+        "url": "https://deepmind.google/blog/images-altered-to-trick-machine-vision-can-influence-humans-too/",
+        "status_code": 200,
+        "content_length": 138715
+      },
+      {
+        "url": "https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/",
+        "status_code": 200,
+        "content_length": 178341
+      },
+      {
+        "url": "https://deepmind.google/blog/google-deepmind-at-neurips-2023/",
+        "status_code": 200,
+        "content_length": 148538
+      },
+      {
+        "url": "https://deepmind.google/blog/identifying-ai-generated-images-with-synthid/",
+        "status_code": 200,
+        "content_length": 162364
+      },
+      {
+        "url": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+        "status_code": 200,
+        "content_length": 174692
+      },
+      {
+        "url": "https://deepmind.google/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/",
+        "status_code": 200,
+        "content_length": 167280
+      },
+      {
+        "url": "https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/",
+        "status_code": 200,
+        "content_length": 157315
+      },
+      {
+        "url": "https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/",
+        "status_code": 200,
+        "content_length": 162084
+      },
+      {
+        "url": "https://deepmind.google/blog/muzeros-first-step-from-research-into-the-real-world/",
+        "status_code": 200,
+        "content_length": 151268
+      },
+      {
+        "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+        "status_code": 200,
+        "content_length": 191358
+      },
+      {
+        "url": "https://deepmind.google/blog/muzero-mastering-go-chess-shogi-and-atari-without-rules/",
+        "status_code": 200,
+        "content_length": 165652
+      },
+      {
+        "url": "https://deepmind.google/blog/nowcasting-the-next-hour-of-rain/",
+        "status_code": 200,
+        "content_length": 144382
+      },
+      {
+        "url": "https://deepmind.google/blog/shaping-the-future-of-advanced-robotics/",
+        "status_code": 200,
+        "content_length": 157574
+      },
+      {
+        "url": "https://deepmind.google/blog/muzero-alphazero-and-alphadev-optimizing-computer-systems/",
+        "status_code": 200,
+        "content_length": 166682
+      },
+      {
+        "url": "https://deepmind.google/blog/sima-generalist-ai-agent-for-3d-virtual-environments/",
+        "status_code": 200,
+        "content_length": 162790
+      },
+      {
+        "url": "https://deepmind.google/blog/robocat-a-self-improving-robotic-agent/",
+        "status_code": 200,
+        "content_length": 153736
+      },
+      {
+        "url": "https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/",
+        "status_code": 200,
+        "content_length": 174794
+      },
+      {
+        "url": "https://deepmind.google/blog/the-podcast-episode-2-go-to-zero/",
+        "status_code": 200,
+        "content_length": 155651
+      },
+      {
+        "url": "https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/",
+        "status_code": 200,
+        "content_length": 244315
+      },
+      {
+        "url": "https://deepmind.google/careers/",
+        "status_code": 200,
+        "content_length": 153932
+      },
+      {
+        "url": "https://deepmind.google/blog/stacking-our-way-to-more-general-robots/",
+        "status_code": 200,
+        "content_length": 158574
+      },
+      {
+        "url": "https://deepmind.google/education/",
+        "status_code": 200,
+        "content_length": 139593
+      },
+      {
+        "url": "https://deepmind.google/models/",
+        "status_code": 200,
+        "content_length": 243819
+      },
+      {
+        "url": "https://deepmind.google/blog/transforming-the-future-of-music-creation/",
+        "status_code": 200,
+        "content_length": 177633
+      },
+      {
+        "url": "https://deepmind.google/frontier-safety/",
+        "status_code": 200,
+        "content_length": 153531
+      },
+      {
+        "url": "https://deepmind.google/fairwind-program/",
+        "status_code": 200,
+        "content_length": 215281
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-robotics/embodied-reasoning/",
+        "status_code": 200,
+        "content_length": 157514
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-audio/ai-transcription/",
+        "status_code": 200,
+        "content_length": 230395
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-diffusion/",
+        "status_code": 200,
+        "content_length": 135525
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-audio/speech-generation/",
+        "status_code": 200,
+        "content_length": 217512
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-robotics/on-device/",
+        "status_code": 200,
+        "content_length": 141968
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-audio/",
+        "status_code": 200,
+        "content_length": 259787
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-robotics/vla/",
+        "status_code": 200,
+        "content_length": 143808
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-omni/prompt-guide/",
+        "status_code": 200,
+        "content_length": 335499
+      },
+      {
+        "url": "https://deepmind.google/models/gemini/",
+        "status_code": 200,
+        "content_length": 245078
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-robotics/",
+        "status_code": 200,
+        "content_length": 226162
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/cellgemma/",
+        "status_code": 200,
+        "content_length": 143611
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-robotics/responsibly-advancing-ai-and-robotics/",
+        "status_code": 200,
+        "content_length": 174593
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-audio/live-dialogue/",
+        "status_code": 200,
+        "content_length": 327533
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/codegemma/",
+        "status_code": 200,
+        "content_length": 143346
+      },
+      {
+        "url": "https://deepmind.google/models/gemini/embedding/",
+        "status_code": 200,
+        "content_length": 186451
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/datagemma/",
+        "status_code": 200,
+        "content_length": 139465
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/diffusiongemma/",
+        "status_code": 200,
+        "content_length": 142068
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/embeddinggemma/",
+        "status_code": 200,
+        "content_length": 147531
+      },
+      {
+        "url": "https://deepmind.google/models/gemini-omni/",
+        "status_code": 200,
+        "content_length": 513288
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/dolphingemma/",
+        "status_code": 200,
+        "content_length": 152195
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/",
+        "status_code": 200,
+        "content_length": 332701
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemma-3/",
+        "status_code": 200,
+        "content_length": 191086
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemma-4/",
+        "status_code": 200,
+        "content_length": 214614
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemma-scope/",
+        "status_code": 200,
+        "content_length": 143369
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemma-3n/",
+        "status_code": 200,
+        "content_length": 155336
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/functiongemma/",
+        "status_code": 200,
+        "content_length": 155412
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/adaptiveml/",
+        "status_code": 200,
+        "content_length": 146256
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/epermit/",
+        "status_code": 200,
+        "content_length": 145675
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemma-aps/",
+        "status_code": 200,
+        "content_length": 131377
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/gaia/",
+        "status_code": 200,
+        "content_length": 140612
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/cue-ai/",
+        "status_code": 200,
+        "content_length": 149544
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/betterspeak/",
+        "status_code": 200,
+        "content_length": 148755
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/levro/",
+        "status_code": 200,
+        "content_length": 149573
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/gemma-2-llama-swallow/",
+        "status_code": 200,
+        "content_length": 146859
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/lettria/",
+        "status_code": 200,
+        "content_length": 154986
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/living-models/",
+        "status_code": 200,
+        "content_length": 166411
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/craneai/",
+        "status_code": 200,
+        "content_length": 150036
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/forgis/",
+        "status_code": 200,
+        "content_length": 152094
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/castfox/",
+        "status_code": 200,
+        "content_length": 146401
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/hirundo/",
+        "status_code": 200,
+        "content_length": 147002
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/k-health/",
+        "status_code": 200,
+        "content_length": 145730
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/navatech/",
+        "status_code": 200,
+        "content_length": 155483
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/insait/",
+        "status_code": 200,
+        "content_length": 151786
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/",
+        "status_code": 200,
+        "content_length": 275311
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/roboflow/",
+        "status_code": 200,
+        "content_length": 150723
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/omniaudio/",
+        "status_code": 200,
+        "content_length": 148810
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/sea-lion-v4/",
+        "status_code": 200,
+        "content_length": 156715
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/sarvam-ai/",
+        "status_code": 200,
+        "content_length": 154084
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/satlyt/",
+        "status_code": 200,
+        "content_length": 157856
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/quarks/",
+        "status_code": 200,
+        "content_length": 153016
+      },
+      {
+        "url": "https://deepmind.google/models/gemma/gemmaverse/sea-lion/",
+        "status_code": 200,
+        "content_length": 149263
+      }
+    ],
+    "ferox_findings": [],
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  }
+}

@@ -1,0 +1,4 @@
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/deepmind.google/chunks_unique results/deepmind.google/ast_findings.json --max-bytes 4194304
+exit=2
+acorn package not found
+

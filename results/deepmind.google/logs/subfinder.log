@@ -1,0 +1,2 @@
+$ subfinder -d deepmind.google -silent -max-time 1 -timeout 5 -o results/deepmind.google/subfinder_raw.txt
+exit=0
