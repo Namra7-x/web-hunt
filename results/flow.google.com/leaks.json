@@ -1,0 +1,821 @@
+{
+  "target": "https://flow.google.com/",
+  "host": "flow.google.com",
+  "generated_at": "2026-12-10T14:38:08Z",
+  "duration_seconds": 134.5,
+  "summary": {
+    "tier1_live_feeds": 4,
+    "tier1_flag_replays": 0,
+    "tier1_rsc_hits": 0,
+    "tier2_public_sourcemaps": 0,
+    "tier2_ast_maps": 0,
+    "tier2_auth_gated": 0,
+    "subdomains": 0,
+    "chunks_downloaded": 24,
+    "inline_chunks": 14,
+    "top_chunks": 13,
+    "agent_context_bytes": 3165,
+    "cloudflare_challenged": false,
+    "katana_urls": 1159,
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 15,
+    "gitleaks_findings": 15,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "nuclei_findings": 0,
+    "httpx_live": 73,
+    "manifest_entries": 18,
+    "ferox_findings": 0,
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  },
+  "tier1_elite": {
+    "live_unauthenticated_json_and_manifests": [
+      {
+        "url": "https://www.gstatic.com/glue/cookienotificationbar/config/2a.json?hl=en",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": {
+          "required": false
+        },
+        "inside_summary": {
+          "top_keys": [
+            "required"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://ogads-pa.clients6.google.com/$rpc/google.internal.onegoogle.asyncdata.v1.AsyncDataService/GetAsyncData",
+        "status_code": 200,
+        "source": "cdp_xhr",
+        "sample": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=11>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://play.google.com/log?format=json&hasfast=true",
+        "status_code": 200,
+        "source": "cdp_body",
+        "sample": [
+          "-1",
+          null,
+          [
+            [
+              [
+                "ANDROID_BACKUP",
+                0
+              ],
+              [
+                "BATTERY_STATS",
+                0
+              ],
+              [
+                "SMART_SETUP",
+                0
+              ],
+              [
+                "TRON",
+                0
+              ]
+            ],
+            -3334737594024971225
+          ],
+          [],
+          {
+            "175237375": [
+              10000
+            ]
+          }
+        ],
+        "inside_summary": {
+          "top_keys": [
+            "<list len=5>"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": []
+        }
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "bytes": 448,
+        "sample": {
+          "name": "Google Flow",
+          "short_name": "Flow",
+          "start_url": "/?lfhs=2",
+          "display": "standalone",
+          "scope": "/",
+          "theme_color": "#000000",
+          "icons": [
+            {
+              "src": "https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_icon_192.png",
+              "type": "image/png",
+              "sizes": "192x192",
+              "purpose": "any"
+            },
+            {
+              "src": "https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_icon_512.png",
+              "type": "image/png",
+              "sizes": "512x512",
+              "purpose": "any"
+            }
+          ],
+          "background_color": "#000000"
+        },
+        "inside_summary": {
+          "top_keys": [
+            "name",
+            "short_name",
+            "start_url",
+            "display",
+            "scope",
+            "theme_color",
+            "icons",
+            "background_color"
+          ],
+          "model_ids": [],
+          "flag_names": [],
+          "pricing_tier_keys": [],
+          "config_fields": [
+            "start_url"
+          ]
+        }
+      }
+    ],
+    "feature_flag_sdk_replays": [],
+    "nextjs_rsc_hydration_hits": []
+  },
+  "tier2_high": {
+    "public_sourcemaps": [],
+    "structural_ast_maps": [],
+    "switch_route_maps": [],
+    "env_maps": [],
+    "flag_sdks_detected": [],
+    "peer_arrays": [],
+    "api_calls": [],
+    "proxy_hosts": [],
+    "template_urls": [],
+    "resolved_env_urls": [],
+    "auth_gated_routes": [],
+    "interesting_subdomains": [],
+    "katana_urls": [
+      "https://flow.google.com/",
+      "https://flow.google.com/credits-terms",
+      "https://flow.google.com/changelogs",
+      "https://flow.google.com/widget/app/so",
+      "https://flow.google.com/&amp",
+      "https://flow.google.com/Edg/",
+      "https://flow.google.com/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+      "https://ogads-pa.clients6.google.com",
+      "https://accounts.google.com/v3/signin/identifier?passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1023986522:1796913382665924",
+      "https://www.google.com",
+      "https://ogs.google.com/widget/app/so?awwd=1&em=2&scv=1&dpi=96797242",
+      "https://ogs.google.com/widget/app/so?awwd=1\\u0026em=2\\u0026scv=1\\u0026dpi=96797242",
+      "https://flow.google.com/_/AiSandboxAngularFrontend/",
+      "https://ogs.google.com/widget/callout?dc=1",
+      "https://flow.google.com/changelogs&amp",
+      "https://flow.google.com/credits-terms&amp",
+      "https://accounts.google.com/ServiceLogin?passive=1209600&amp",
+      "https://accounts.google.com/ServiceLogin",
+      "https://myaccount.google.com/?utm_source=OGB&utm_medium=app",
+      "https://www.google.com/",
+      "https://maps.google.com/",
+      "https://news.google.com",
+      "https://mail.google.com/mail/",
+      "https://meet.google.com?hs=197",
+      "https://chat.google.com",
+      "https://contacts.google.com/",
+      "https://drive.google.com/",
+      "https://calendar.google.com/calendar",
+      "https://play.google.com/",
+      "https://translate.google.com/",
+      "https://photos.google.com/",
+      "https://www.google.com/shopping?source=og",
+      "https://www.google.com/finance",
+      "https://docs.google.com/document/?usp=docs_alc",
+      "https://docs.google.com/spreadsheets/?usp=sheets_alc",
+      "https://docs.google.com/presentation/?usp=slides_alc",
+      "https://books.google.com/",
+      "https://www.blogger.com/",
+      "https://keep.google.com",
+      "https://earth.google.com/web/",
+      "https://www.google.com/save",
+      "https://artsandculture.google.com/?utm_source=ogs.google.com&utm_medium=referral",
+      "https://ads.google.com/ups/routing?subid=ww-ww-xs-ip-awhc-a-ogb_cons!o2&source=203",
+      "https://merchants.google.com",
+      "https://www.google.com/travel/?dest_src=al",
+      "https://docs.google.com/forms/",
+      "https://store.google.com?utm_source=app_launcher&utm_medium=google_oo&utm_campaign=GS107345",
+      "https://chrome.google.com/webstore?utm_source=app-launcher",
+      "https://fi.google.com/?utm_source=app_launcher&utm_medium=embedded_promo",
+      "https://analytics.google.com/analytics/web?utm_source=OGB&utm_medium=app",
+      "https://about.google/products/?utm_source=ogs.google.com&utm_medium=referral",
+      "https://www.gstatic.com",
+      "https://ogs.google.com/widget/app/so",
+      "https://ssl.gstatic.com",
+      "https://ogs.google.com/",
+      "https://www.gstatic.com/_/mss/boq-one-google/_/js/k=boq-one-google.OneGoogleWidgetUi.en_US.S57mrvCW_9I.es5.O/am=AAAAcEAAAAAAAJAH/d=1/excm=_b,_tp,appwidgetnoauthview/ed=1/dg=0/wt=2/ujg=1/rs=AM-SdHuIvuIUykGvNXIbxGC-gA0fvg--PQ/dti=1/m=_b,_tp",
+      "https://ogs.google.com/_/OneGoogleWidgetUi",
+      "https://ogs.google.com/_/OneGoogleWidgetUi/",
+      "https://www.gstatic.com/_/boq-one-google/_/r/",
+      "https://workspace.google.com/marketplace?pann=ogb",
+      "https://accounts.google.com/AccountChooser?continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%26em%3D2%26scv%3D1%26dpi%3D96797242\\x26hl\\x3den-US",
+      "https://accounts.google.com/ServiceLogin?hl\\x3den-US\\x26continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%26em%3D2%26scv%3D1%26dpi%3D96797242",
+      "https://accounts.google.com/SignOutOptions?continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%26em%3D2%26scv%3D1%26dpi%3D96797242",
+      "https://myaccount.google.com/privacypolicy?hl\\x3den-US",
+      "https://myaccount.google.com/termsofservice?hl\\x3den-US",
+      "https://www.google.com/shopping?source\\u003dog",
+      "https://docs.google.com/document/?usp\\u003ddocs_alc",
+      "https://docs.google.com/spreadsheets/?usp\\u003dsheets_alc",
+      "https://docs.google.com/presentation/?usp\\u003dslides_alc",
+      "https://ads.google.com/ups/routing?subid\\u003dww-ww-xs-ip-awhc-a-ogb_cons!o2\\u0026source\\u003d203",
+      "https://www.google.com/travel/?dest_src\\u003dal",
+      "https://chrome.google.com/webstore?utm_source\\u003dapp-launcher",
+      "https://analytics.google.com/analytics/web?utm_source\\u003dOGB\\u0026utm_medium\\u003dapp",
+      "https://workspace.google.com/marketplace?pann\\u003dogb",
+      "https://about.google/products/?utm_source\\u003dogs.google.com\\u0026utm_medium\\u003dreferral",
+      "https://accounts.google.com/AccountChooser?continue\\x3dhttps",
+      "https://accounts.google.com/ServiceLogin?hl\\x3den-US\\x26continue\\x3dhttps",
+      "https://accounts.google.com/SignOutOptions?continue\\x3dhttps",
+      "https://www.gstatic.com/_/mss/boq-one-google/_/ss/k=boq-one-google.OneGoogleWidgetUi.5YFPQaxeBIY.L.B1.O/am=AAAAcEAgAAEADJAHAADA/d=1/ed=1/rs=AM-SdHvi1VUFhc-f1t9CThPgtTTLW9f2Nw/m=appwidgetnoauthview",
+      "https://www.gstatic.com/_/mss/boq-one-google/_/js/k=boq-one-google.OneGoogleWidgetUi.en_US.S57mrvCW_9I.es5.O/am=AAAAcEAAAAAAAJAH/d=1/excm=_b",
+      "https://myaccount.google.com/?utm_source=OGB&amp",
+      "https://artsandculture.google.com/?utm_source=ogs.google.com&amp",
+      "https://ads.google.com/ups/routing?subid=ww-ww-xs-ip-awhc-a-ogb_cons",
+      "https://fi.google.com/?utm_source=app_launcher&amp",
+      "https://analytics.google.com/analytics/web?utm_source=OGB&amp",
+      "https://about.google/products/?utm_source=ogs.google.com&amp",
+      "https://myaccount.google.com/?utm_source\\u003dOGB\\u0026utm_medium\\u003dapp",
+      "https://artsandculture.google.com/?utm_source\\u003dogs.google.com\\u0026utm_medium\\u003dreferral",
+      "https://ads.google.com/ups/routing?subid\\u003dww-ww-xs-ip-awhc-a-ogb_cons",
+      "https://fi.google.com/?utm_source\\u003dapp_launcher\\u0026utm_medium\\u003dembedded_promo",
+      "https://accounts.google.com/AccountChooser?continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%255Cu0026em%253D2%255Cu0026scv%253D1%255Cu0026dpi%253D96797242\\x26hl\\x3den-US",
+      "https://accounts.google.com/ServiceLogin?hl\\x3den-US\\x26continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%255Cu0026em%253D2%255Cu0026scv%253D1%255Cu0026dpi%253D96797242",
+      "https://accounts.google.com/SignOutOptions?continue\\x3dhttps://ogs.google.com/widget/app/so?awwd%3D1%255Cu0026em%253D2%255Cu0026scv%253D1%255Cu0026dpi%253D96797242",
+      "https://accounts.google.com/v3/signin/identifier?continue=https://flow.google.com/credits-terms&ec=GAZA7QU&followup=https://flow.google.com/credits-terms&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1373328155:1796913383034376",
+      "https://accounts.google.com/v3/signin/identifier?continue=https://flow.google.com/changelogs&ec=GAZA7QU&followup=https://flow.google.com/changelogs&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1194191141:1796913383118606",
+      "https://www.google.com/intl/en/about/products",
+      "https://accounts.google.com/ServiceLogin?passive=1209600&osid=1&continue=https://flow.google.com/Edg/&followup=https://flow.google.com/Edg/&ec=GAZA7QU",
+      "https://fonts.googleapis.com/css2?family=Google+Sans+Text:wght@400;500;700",
+      "https://www.gstatic.com/glue/cookienotificationbar/cookienotificationbar.min.css",
+      "https://flow.google.com/Edg/_/AiSandboxAngularFrontend/manifest.json"
+    ],
+    "sourcemaps_unpacked": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": [
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_cdp_d4cd7c2d7b.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_cdp_d4cd7c2d7b.js",
+        "redacted": "AIzaSy...V278"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_static_750ebca4a9.js",
+        "redacted": "AIzaSy...V278"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/36133fc5dfe8eec5_manifest.json",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/d054cad951e07a3d_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/61784ae93c0dafc6_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/6cb96ad6a45b74fc_manifest.json",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_camoufox_f5475b594c.js",
+        "redacted": "AIzaSy...V278"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_camoufox_f5475b594c.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/3ee2db9e5fab29e1_manifest.json",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/c632d89a5fe7b8cf_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/0d60619ec53c9e28_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/inline_static_750ebca4a9.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/8d28887031a72171_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "redacted": "AIzaSy...t3sk"
+      },
+      {
+        "detector": "GoogleGeminiAPIKey",
+        "file": "results/flow.google.com/chunks_unique/4817c4c47e8599fd_manifest.json",
+        "redacted": "AIzaSy...t3sk"
+      }
+    ],
+    "gitleaks_findings": [
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_static_750ebca4a9.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_static_750ebca4a9.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_camoufox_f5475b594c.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_camoufox_f5475b594c.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_cdp_d4cd7c2d7b.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "inline_cdp_d4cd7c2d7b.js",
+        "line": 1
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "d054cad951e07a3d_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "8d28887031a72171_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "61784ae93c0dafc6_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "6cb96ad6a45b74fc_manifest.json",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "3ee2db9e5fab29e1_manifest.json",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "36133fc5dfe8eec5_manifest.json",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "0d60619ec53c9e28_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "c632d89a5fe7b8cf_gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "line": 12
+      },
+      {
+        "rule": "gcp-api-key",
+        "file": "4817c4c47e8599fd_manifest.json",
+        "line": 12
+      }
+    ],
+    "retire_findings": [],
+    "graphql_ops": [],
+    "osv_findings": [],
+    "nuclei_findings": [],
+    "httpx_live": [
+      {
+        "url": "https://flow.google.com/\\\\u0026osid\\\\u003d1\\",
+        "status_code": 200,
+        "content_length": 179424
+      },
+      {
+        "url": "https://flow.google.com/?lfhs=2",
+        "status_code": 200,
+        "content_length": 174884
+      },
+      {
+        "url": "https://flow.google.com/\\x26osid\\x3d1\\x26passive\\x3d1209600\\x26flowName\\x3dGlifWebSignIn\\x26flowEntry\\x3dServiceLogin\\x26dsh\\x3dS1194191141",
+        "status_code": 200,
+        "content_length": 179407
+      },
+      {
+        "url": "https://flow.google.com/\\x26ec\\x3dGAZA7QU\\x26followup\\x3dhttps",
+        "status_code": 200,
+        "content_length": 175679
+      },
+      {
+        "url": "https://flow.google.com/",
+        "status_code": 200,
+        "content_length": 174751
+      },
+      {
+        "url": "https://flow.google.com/&ec=GAZA7QU&followup=https",
+        "status_code": 200,
+        "content_length": 175266
+      },
+      {
+        "url": "https://flow.google.com/&dsh=S1194191141",
+        "status_code": 200,
+        "content_length": 174973
+      },
+      {
+        "url": "https://flow.google.com/Edg/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "content_length": 173612
+      },
+      {
+        "url": "https://flow.google.com/&dsh=S-2144721216",
+        "status_code": 200,
+        "content_length": 174896
+      },
+      {
+        "url": "https://flow.google.com/&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-2144721216",
+        "status_code": 200,
+        "content_length": 174800
+      },
+      {
+        "url": "https://flow.google.com/&osid=1\\",
+        "status_code": 200,
+        "content_length": 175179
+      },
+      {
+        "url": "https://flow.google.com/&amp",
+        "status_code": 200,
+        "content_length": 175455
+      },
+      {
+        "url": "https://flow.google.com/Edg/",
+        "status_code": 200,
+        "content_length": 175476
+      },
+      {
+        "url": "https://flow.google.com/&quot",
+        "status_code": 200,
+        "content_length": 171305
+      },
+      {
+        "url": "https://flow.google.com/\\x26flowName\\x3dGlifWebSignIn\\x26flowEntry\\x3dServiceLogin\\x26dsh\\x3dS-2144721216",
+        "status_code": 200,
+        "content_length": 175281
+      },
+      {
+        "url": "https://flow.google.com/&dsh=S-1609491429",
+        "status_code": 200,
+        "content_length": 175511
+      },
+      {
+        "url": "https://flow.google.com/&osid=1",
+        "status_code": 200,
+        "content_length": 174512
+      },
+      {
+        "url": "https://flow.google.com/Edg/&amp",
+        "status_code": 200,
+        "content_length": 175168
+      },
+      {
+        "url": "https://flow.google.com/?amp=&lfhs%3D2=",
+        "status_code": 200,
+        "content_length": 174516
+      },
+      {
+        "url": "https://flow.google.com/\\u0026osid\\u003d1",
+        "status_code": 200,
+        "content_length": 175541
+      },
+      {
+        "url": "https://flow.google.com/Edg/Edg/",
+        "status_code": 200,
+        "content_length": 174856
+      },
+      {
+        "url": "https://flow.google.com/\\x26flowName\\x3dGlifWebSignIn\\x26flowEntry\\x3dServiceLogin\\x26dsh\\x3dS-1609491429",
+        "status_code": 200,
+        "content_length": 175323
+      },
+      {
+        "url": "https://flow.google.com/&amp&amp",
+        "status_code": 200,
+        "content_length": 175476
+      },
+      {
+        "url": "https://flow.google.com/&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1609491429",
+        "status_code": 200,
+        "content_length": 178792
+      },
+      {
+        "url": "https://flow.google.com/\\u0026amp",
+        "status_code": 200,
+        "content_length": 174775
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "content_length": 448
+      },
+      {
+        "url": "https://flow.google.com/changelogs\\x26ec\\x3dGAZA7QU\\x26followup\\x3dhttps",
+        "status_code": 200,
+        "content_length": 174671
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/Edg/",
+        "status_code": 200,
+        "content_length": 174958
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/",
+        "status_code": 200,
+        "content_length": 175550
+      },
+      {
+        "url": "https://flow.google.com/Edg/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "status_code": 200,
+        "content_length": 174631
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "content_length": 174711
+      },
+      {
+        "url": "https://flow.google.com/_/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "content_length": 174628
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend&amp",
+        "status_code": 200,
+        "content_length": 175591
+      },
+      {
+        "url": "https://flow.google.com/changelogs&dsh=S1194191141",
+        "status_code": 200,
+        "content_length": 174814
+      },
+      {
+        "url": "https://flow.google.com/changelogs\\\\u0026osid\\\\u003d1\\",
+        "status_code": 200,
+        "content_length": 174617
+      },
+      {
+        "url": "https://flow.google.com/changelogs&ec=GAZA7QU&followup=https",
+        "status_code": 200,
+        "content_length": 175308
+      },
+      {
+        "url": "https://flow.google.com/_/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "status_code": 200,
+        "content_length": 174615
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend",
+        "status_code": 200,
+        "content_length": 175547
+      },
+      {
+        "url": "https://flow.google.com/about",
+        "status_code": 200,
+        "content_length": 174456
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/&amp",
+        "status_code": 200,
+        "content_length": 174814
+      },
+      {
+        "url": "https://flow.google.com/changelogs\\x26osid\\x3d1\\x26passive\\x3d1209600\\x26flowName\\x3dGlifWebSignIn\\x26flowEntry\\x3dServiceLogin\\x26dsh\\x3dS1194191141",
+        "status_code": 200,
+        "content_length": 175472
+      },
+      {
+        "url": "https://flow.google.com/changelogs&amp&amp",
+        "status_code": 200,
+        "content_length": 175533
+      },
+      {
+        "url": "https://flow.google.com/_/AiSandboxAngularFrontend/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "status_code": 200,
+        "content_length": 175716
+      },
+      {
+        "url": "https://flow.google.com/changelogs",
+        "status_code": 200,
+        "content_length": 174483
+      },
+      {
+        "url": "https://flow.google.com/changelogs\\u0026amp",
+        "status_code": 200,
+        "content_length": 178587
+      },
+      {
+        "url": "https://flow.google.com/_/Edg/",
+        "status_code": 200,
+        "content_length": 174869
+      },
+      {
+        "url": "https://flow.google.com/changelogs&osid=1",
+        "status_code": 200,
+        "content_length": 174518
+      },
+      {
+        "url": "https://flow.google.com/changelogs\\u0026osid\\u003d1",
+        "status_code": 200,
+        "content_length": 174986
+      },
+      {
+        "url": "https://flow.google.com/about&amp",
+        "status_code": 200,
+        "content_length": 175171
+      },
+      {
+        "url": "https://flow.google.com/changelogs&amp",
+        "status_code": 200,
+        "content_length": 174501
+      },
+      {
+        "url": "https://flow.google.com/changelogs&osid=1\\",
+        "status_code": 200,
+        "content_length": 174846
+      },
+      {
+        "url": "https://flow.google.com/credits-terms\\u0026osid\\u003d1",
+        "status_code": 200,
+        "content_length": 175580
+      },
+      {
+        "url": "https://flow.google.com/changelogs&quot",
+        "status_code": 200,
+        "content_length": 174759
+      },
+      {
+        "url": "https://flow.google.com/credits-terms",
+        "status_code": 200,
+        "content_length": 175475
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&ec=GAZA7QU&followup=https",
+        "status_code": 200,
+        "content_length": 175333
+      },
+      {
+        "url": "https://flow.google.com/credits-terms\\x26ec\\x3dGAZA7QU\\x26followup\\x3dhttps",
+        "status_code": 200,
+        "content_length": 174982
+      },
+      {
+        "url": "https://flow.google.com/credits-terms\\u0026amp",
+        "status_code": 200,
+        "content_length": 174581
+      },
+      {
+        "url": "https://flow.google.com/credits-terms\\x26osid\\x3d1\\x26passive\\x3d1209600\\x26flowName\\x3dGlifWebSignIn\\x26flowEntry\\x3dServiceLogin\\x26dsh\\x3dS-1373328155",
+        "status_code": 200,
+        "content_length": 175068
+      },
+      {
+        "url": "https://flow.google.com/widget/app/_/AiSandboxAngularFrontend/manifest.json",
+        "status_code": 200,
+        "content_length": 174646
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&amp&amp",
+        "status_code": 200,
+        "content_length": 174551
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&dsh=S-1373328155",
+        "status_code": 200,
+        "content_length": 175590
+      },
+      {
+        "url": "https://flow.google.com/widget/app/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "status_code": 200,
+        "content_length": 175015
+      },
+      {
+        "url": "https://flow.google.com/widget/app/so&amp",
+        "status_code": 200,
+        "content_length": 175226
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&osid=1\\",
+        "status_code": 200,
+        "content_length": 173594
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&osid=1",
+        "status_code": 200,
+        "content_length": 175243
+      },
+      {
+        "url": "https://flow.google.com/manifest.json",
+        "status_code": 200,
+        "content_length": 175189
+      },
+      {
+        "url": "https://flow.google.com/widget/app/so",
+        "status_code": 200,
+        "content_length": 175161
+      },
+      {
+        "url": "https://flow.google.com/credits-terms\\\\u0026osid\\\\u003d1\\",
+        "status_code": 200,
+        "content_length": 174648
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&amp",
+        "status_code": 200,
+        "content_length": 178531
+      },
+      {
+        "url": "https://flow.google.com/credits-terms&quot",
+        "status_code": 200,
+        "content_length": 171278
+      },
+      {
+        "url": "https://flow.google.com/gci_91f30755d6a6b787dcc2a4062e6e9824.js",
+        "status_code": 200,
+        "content_length": 175285
+      },
+      {
+        "url": "https://flow.google.com/gci_91f30755d6a6b787dcc2a4062e6e9824.js&amp",
+        "status_code": 200,
+        "content_length": 175621
+      },
+      {
+        "url": "https://flow.google.com/widget/app/Edg/",
+        "status_code": 200,
+        "content_length": 200617
+      }
+    ],
+    "ferox_findings": [],
+    "brute_subs_new": 0,
+    "alterx_subs_new": 0
+  }
+}
