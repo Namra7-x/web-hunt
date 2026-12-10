@@ -1,0 +1,114 @@
+{
+  "target": "https://higgsfield.ai/",
+  "host": "higgsfield.ai",
+  "scope_apex": "higgsfield.ai",
+  "duration_seconds": 319.1,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 172.397706702,
+    "Stage 2 (Chunks + AST)": 78.60780516,
+    "Stage 3 (Active Prober)": 65.638026567,
+    "Stage 4 (Rank & Save)": 1.1519999816300697e-06
+  },
+  "stats": {
+    "collected": 3984,
+    "live200": 33,
+    "liveother": 17,
+    "subdomains": 18,
+    "js_endpoints": 39,
+    "secrets": 1,
+    "flags": 1,
+    "ai_endpoints": 36,
+    "peer_arrays": 80,
+    "api_calls": 34,
+    "top_chunks": 20,
+    "katana_urls": 3749,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 20,
+    "trufflehog_findings": 4,
+    "ferox_findings": 0,
+    "brute_subs_new": 18,
+    "alterx_subs_new": 0,
+    "nuclei": 0,
+    "duration_seconds": 319.1
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.4,
+      "detail": "chunks=187 rsc=0"
+    },
+    {
+      "tool": "stage1_bruteforce",
+      "exit_code": 0,
+      "duration_s": 2.5,
+      "detail": "new=18"
+    },
+    {
+      "tool": "stage1_alterx",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "candidates=0"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 19.2,
+      "detail": "degraded(rc=124 subfinder timeout): 18 found -> 18 live"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 21.7,
+      "detail": "scripts=431 xhr_json=27"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 0,
+      "duration_s": 150.7,
+      "detail": "degraded(rc=124 timeout): urls=3749 (std=866 headless=2883) chunks=2243"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 3.2,
+      "detail": "parsed=1313 routes=39 sdks=1 maps=3"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 31.0,
+      "detail": "outputs=20"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 3.2,
+      "detail": "parsed=1319 routes=39 sdks=1 maps=3"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 2.8,
+      "detail": "findings=4"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 78.6,
+      "detail": "downloaded=1523 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 0,
+      "duration_s": 6.5,
+      "detail": "candidates=800 live200=677"
+    },
+    {
+      "tool": "stage3_feroxbuster",
+      "exit_code": 0,
+      "duration_s": 0.5,
+      "detail": "degraded(rc=124/2): targets=1 found200=0"
+    }
+  ]
+}

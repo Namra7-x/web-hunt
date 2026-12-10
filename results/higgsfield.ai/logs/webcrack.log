@@ -1,0 +1,540 @@
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/917289bd7d582dd3_1cba634f-F7z8SDRjFX8RzPIT.js -o results/higgsfield.ai/webcrack_out/917289bd7d582dd3_1cba634f-F7z8SDRjFX8RzPIT
+exit=0
+2026-12-10T06:36:29.597Z webcrack:transforms prepare: started
+2026-12-10T06:36:29.725Z webcrack:transforms prepare: finished with 481 changes
+2026-12-10T06:36:29.725Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:29.889Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:29.890Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:29.890Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:30.021Z webcrack:transforms transpile, unminify: finished with 1917 changes
+2026-12-10T06:36:30.021Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:31.029Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 272 changes
+2026-12-10T06:36:31.030Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:31.131Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/91c5aa6e4486eef0_1cba634f-GeyWNJhA3pO3pNHS.js -o results/higgsfield.ai/webcrack_out/91c5aa6e4486eef0_1cba634f-GeyWNJhA3pO3pNHS
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (2:206866)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 2, column: 206866, index: 211349 },
+  pos: 211349,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/dcb2beffa8cd90b9_1cba634f-7BKQDZAfNTBSrkaX.js -o results/higgsfield.ai/webcrack_out/dcb2beffa8cd90b9_1cba634f-7BKQDZAfNTBSrkaX
+exit=0
+2026-12-10T06:36:32.802Z webcrack:transforms prepare: started
+2026-12-10T06:36:32.889Z webcrack:transforms prepare: finished with 302 changes
+2026-12-10T06:36:32.890Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:33.006Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:33.006Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:33.006Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:33.108Z webcrack:transforms transpile, unminify: finished with 951 changes
+2026-12-10T06:36:33.108Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:33.139Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:33.140Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:33.210Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/2537c9fc7e0715d2_1cba634f-7XGxotBP4OrU9o6H.js -o results/higgsfield.ai/webcrack_out/2537c9fc7e0715d2_1cba634f-7XGxotBP4OrU9o6H
+exit=0
+2026-12-10T06:36:34.021Z webcrack:transforms prepare: started
+2026-12-10T06:36:34.122Z webcrack:transforms prepare: finished with 331 changes
+2026-12-10T06:36:34.122Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:34.255Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:34.255Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:34.256Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:34.352Z webcrack:transforms transpile, unminify: finished with 1190 changes
+2026-12-10T06:36:34.352Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:34.619Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 131 changes
+2026-12-10T06:36:34.620Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:34.700Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/de04c5e08c03742f_1cba634f-JCPk-QC25zBh0GLI.js -o results/higgsfield.ai/webcrack_out/de04c5e08c03742f_1cba634f-JCPk-QC25zBh0GLI
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (1:63919)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parsePropertyName (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:9018:18)
+    at JSXParserMixin.parseBindingProperty (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7509:12)
+    at JSXParserMixin.parseObjectLike (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8827:21)
+    at JSXParserMixin.parseBindingAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7439:21)
+    at JSXParserMixin.parseMaybeDefault (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7531:39)
+    at JSXParserMixin.parseBindingElement (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7515:23)
+    at JSXParserMixin.parseBindingList (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7479:24) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 1, column: 63919, index: 63919 },
+  pos: 63919,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/ac830fb79165602b_1cba634f-73j9asArYH3rU7EC.js -o results/higgsfield.ai/webcrack_out/ac830fb79165602b_1cba634f-73j9asArYH3rU7EC
+exit=0
+2026-12-10T06:36:36.075Z webcrack:transforms prepare: started
+2026-12-10T06:36:36.198Z webcrack:transforms prepare: finished with 513 changes
+2026-12-10T06:36:36.199Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:36.367Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:36.367Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:36.367Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:36.501Z webcrack:transforms transpile, unminify: finished with 1503 changes
+2026-12-10T06:36:36.501Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:36.549Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 1 changes
+2026-12-10T06:36:36.549Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:36.655Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/8eeac3435951f4ad_1cba634f-7WsBtHBvuDqo_uRR.js -o results/higgsfield.ai/webcrack_out/8eeac3435951f4ad_1cba634f-7WsBtHBvuDqo_uRR
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:29848)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 29848, index: 29848 },
+  pos: 29848,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/a93870818d52d05f_1cba634f-1X1TrskXwJzAk_ii.js -o results/higgsfield.ai/webcrack_out/a93870818d52d05f_1cba634f-1X1TrskXwJzAk_ii
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unexpected token (2:7942)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at JSXParserMixin.unexpected (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6633:16)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8436:22)
+    at JSXParserMixin.parseExprAtom (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4781:20)
+    at JSXParserMixin.parseExprSubscripts (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8058:23)
+    at JSXParserMixin.parseUpdate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8043:21)
+    at JSXParserMixin.parseMaybeUnary (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8023:23)
+    at JSXParserMixin.parseMaybeUnaryOrPrivate (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7860:61)
+    at JSXParserMixin.parseExprOps (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7865:23) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnexpectedToken',
+  loc: Position { line: 2, column: 7942, index: 58123 },
+  pos: 58123,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/1f0c20c8504e795f_1cba634f-SrJjkdq7v6Zq3UdZ.js -o results/higgsfield.ai/webcrack_out/1f0c20c8504e795f_1cba634f-SrJjkdq7v6Zq3UdZ
+exit=0
+2026-12-10T06:36:38.448Z webcrack:transforms prepare: started
+2026-12-10T06:36:38.515Z webcrack:transforms prepare: finished with 158 changes
+2026-12-10T06:36:38.515Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:38.598Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:38.598Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:38.598Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:38.648Z webcrack:transforms transpile, unminify: finished with 856 changes
+2026-12-10T06:36:38.648Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:38.680Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 77 changes
+2026-12-10T06:36:38.681Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:38.718Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/b2a5d9e6946f197b_1cba634f-HHUV9OzH5rMbA7kT.js -o results/higgsfield.ai/webcrack_out/b2a5d9e6946f197b_1cba634f-HHUV9OzH5rMbA7kT
+exit=0
+2026-12-10T06:36:39.260Z webcrack:transforms prepare: started
+2026-12-10T06:36:39.332Z webcrack:transforms prepare: finished with 158 changes
+2026-12-10T06:36:39.332Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:39.411Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:39.411Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:39.411Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:39.460Z webcrack:transforms transpile, unminify: finished with 856 changes
+2026-12-10T06:36:39.460Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:39.489Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 77 changes
+2026-12-10T06:36:39.489Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:39.527Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/1ecf3740e5c62737_1cba634f-V5IR3dOCQcQeuwGQ.js -o results/higgsfield.ai/webcrack_out/1ecf3740e5c62737_1cba634f-V5IR3dOCQcQeuwGQ
+exit=0
+2026-12-10T06:36:40.139Z webcrack:transforms prepare: started
+2026-12-10T06:36:40.288Z webcrack:transforms prepare: finished with 608 changes
+2026-12-10T06:36:40.289Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:40.476Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:40.477Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:40.477Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:40.637Z webcrack:transforms transpile, unminify: finished with 1985 changes
+2026-12-10T06:36:40.637Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:41.096Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 218 changes
+2026-12-10T06:36:41.096Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:41.229Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/950e2fbe0ac9adf2_1cba634f-BNy4Sz71NzLrUmpX.js -o results/higgsfield.ai/webcrack_out/950e2fbe0ac9adf2_1cba634f-BNy4Sz71NzLrUmpX
+exit=0
+2026-12-10T06:36:42.103Z webcrack:transforms prepare: started
+2026-12-10T06:36:42.182Z webcrack:transforms prepare: finished with 232 changes
+2026-12-10T06:36:42.182Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:42.284Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:42.284Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:42.284Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:42.369Z webcrack:transforms transpile, unminify: finished with 775 changes
+2026-12-10T06:36:42.369Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:42.396Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:42.396Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:42.458Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/inline_static_89bc3f8dab.js -o results/higgsfield.ai/webcrack_out/inline_static_89bc3f8dab
+exit=0
+2026-12-10T06:36:43.342Z webcrack:transforms prepare: started
+2026-12-10T06:36:43.411Z webcrack:transforms prepare: finished with 9 changes
+2026-12-10T06:36:43.411Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:43.490Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:43.491Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:43.491Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:43.558Z webcrack:transforms transpile, unminify: finished with 7175 changes
+2026-12-10T06:36:43.558Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:43.580Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:43.580Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:43.623Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/f701bc38eb2aebd2_1cba634f-4jc9_yVEQqyqXLog.js -o results/higgsfield.ai/webcrack_out/f701bc38eb2aebd2_1cba634f-4jc9_yVEQqyqXLog
+exit=0
+2026-12-10T06:36:44.101Z webcrack:transforms prepare: started
+2026-12-10T06:36:44.139Z webcrack:transforms prepare: finished with 83 changes
+2026-12-10T06:36:44.139Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:44.198Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:44.198Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:44.198Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:44.243Z webcrack:transforms transpile, unminify: finished with 420 changes
+2026-12-10T06:36:44.243Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:44.258Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 1 changes
+2026-12-10T06:36:44.258Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:44.281Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/810856ed1e03395b_1cba634f-C4TvKoBpCaF09q9S.js -o results/higgsfield.ai/webcrack_out/810856ed1e03395b_1cba634f-C4TvKoBpCaF09q9S
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:64307)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseCoverCallAndAsyncArrowHead (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:8152:10) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 64307, index: 64307 },
+  pos: 64307,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/b5d0f1b437becc65_1cba634f-1bfLoMtPSPyzgCT3.js -o results/higgsfield.ai/webcrack_out/b5d0f1b437becc65_1cba634f-1bfLoMtPSPyzgCT3
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (11:2428)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 11, column: 2428, index: 62067 },
+  pos: 62067,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/9b83ead3d64ba3ab_1cba634f-I8m-ZUBZPjqmv36e.js -o results/higgsfield.ai/webcrack_out/9b83ead3d64ba3ab_1cba634f-I8m-ZUBZPjqmv36e
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (2:121979)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 2, column: 121979, index: 124550 },
+  pos: 124550,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/ad5a8753c5a6f88d_1cba634f-OyEca4nMXKukzJAu.js -o results/higgsfield.ai/webcrack_out/ad5a8753c5a6f88d_1cba634f-OyEca4nMXKukzJAu
+exit=0
+2026-12-10T06:36:46.974Z webcrack:transforms prepare: started
+2026-12-10T06:36:47.029Z webcrack:transforms prepare: finished with 93 changes
+2026-12-10T06:36:47.029Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:47.102Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:47.102Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:47.103Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:47.145Z webcrack:transforms transpile, unminify: finished with 567 changes
+2026-12-10T06:36:47.145Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:47.355Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 200 changes
+2026-12-10T06:36:47.355Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:47.382Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/5bea9b831899f395_1cba634f-K7kzZEU1QKcEbCYX.js -o results/higgsfield.ai/webcrack_out/5bea9b831899f395_1cba634f-K7kzZEU1QKcEbCYX
+exit=0
+2026-12-10T06:36:48.142Z webcrack:transforms prepare: started
+2026-12-10T06:36:48.170Z webcrack:transforms prepare: finished with 52 changes
+2026-12-10T06:36:48.170Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:48.209Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:48.209Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:48.209Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:48.238Z webcrack:transforms transpile, unminify: finished with 239 changes
+2026-12-10T06:36:48.238Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:48.246Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:48.247Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:48.258Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/8b6d256fe529deeb_1cba634f-6IWHDzwYrHf42FZx.js -o results/higgsfield.ai/webcrack_out/8b6d256fe529deeb_1cba634f-6IWHDzwYrHf42FZx
+exit=0
+2026-12-10T06:36:48.983Z webcrack:transforms prepare: started
+2026-12-10T06:36:49.043Z webcrack:transforms prepare: finished with 191 changes
+2026-12-10T06:36:49.044Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:49.112Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:49.112Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:49.113Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:49.166Z webcrack:transforms transpile, unminify: finished with 534 changes
+2026-12-10T06:36:49.166Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:49.198Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 33 changes
+2026-12-10T06:36:49.198Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:49.236Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/92c445cd02cfb02b_1cba634f-OpDCu-1RYTq_0GB7.js -o results/higgsfield.ai/webcrack_out/92c445cd02cfb02b_1cba634f-OpDCu-1RYTq_0GB7
+exit=0
+2026-12-10T06:36:49.788Z webcrack:transforms prepare: started
+2026-12-10T06:36:49.861Z webcrack:transforms prepare: finished with 19 changes
+2026-12-10T06:36:49.861Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:49.978Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:49.978Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:49.978Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:50.023Z webcrack:transforms transpile, unminify: finished with 110 changes
+2026-12-10T06:36:50.023Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:50.190Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 13 changes
+2026-12-10T06:36:50.190Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:50.252Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/df8f54023b3a4414_1cba634f-0Mc0GCJTAJFZeDmN.js -o results/higgsfield.ai/webcrack_out/df8f54023b3a4414_1cba634f-0Mc0GCJTAJFZeDmN
+exit=0
+2026-12-10T06:36:50.965Z webcrack:transforms prepare: started
+2026-12-10T06:36:50.993Z webcrack:transforms prepare: finished with 52 changes
+2026-12-10T06:36:50.993Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:51.033Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:51.034Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:51.034Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:51.066Z webcrack:transforms transpile, unminify: finished with 239 changes
+2026-12-10T06:36:51.066Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:51.074Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:51.074Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:51.085Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/d6f87f08db69036b_1cba634f-D-dsMoPXRYpeqVNw.js -o results/higgsfield.ai/webcrack_out/d6f87f08db69036b_1cba634f-D-dsMoPXRYpeqVNw
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:65580)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 65580, index: 65580 },
+  pos: 65580,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/dc2846c36aef2c16_1cba634f-S_DkXK-NGwAinbux.js -o results/higgsfield.ai/webcrack_out/dc2846c36aef2c16_1cba634f-S_DkXK-NGwAinbux
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (2:57618)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.parseMaybeAssign (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:7818:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 2, column: 57618, index: 156544 },
+  pos: 156544,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/3acac5a75f2167f0_1cba634f-HHYY31mMRu4CXSj8.js -o results/higgsfield.ai/webcrack_out/3acac5a75f2167f0_1cba634f-HHYY31mMRu4CXSj8
+exit=0
+2026-12-10T06:36:53.464Z webcrack:transforms prepare: started
+2026-12-10T06:36:53.559Z webcrack:transforms prepare: finished with 511 changes
+2026-12-10T06:36:53.559Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:53.709Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:53.709Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:53.709Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:53.826Z webcrack:transforms transpile, unminify: finished with 1365 changes
+2026-12-10T06:36:53.826Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:54.007Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 16 changes
+2026-12-10T06:36:54.007Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:54.094Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/502f21e79acf9a00_1cba634f-AyzrBosGptpZOS9z.js -o results/higgsfield.ai/webcrack_out/502f21e79acf9a00_1cba634f-AyzrBosGptpZOS9z
+exit=1
+/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369
+    const error = new SyntaxError();
+                  ^
+
+SyntaxError: Unterminated template. (1:12069)
+    at constructor (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:369:19)
+    at JSXParserMixin.raise (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6613:19)
+    at Object.unterminated (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5650:20)
+    at readStringContents (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5338:14)
+    at JSXParserMixin.readTemplateToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6532:9)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:6210:14)
+    at JSXParserMixin.getTokenFromCode (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:4814:11)
+    at JSXParserMixin.nextToken (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5764:10)
+    at JSXParserMixin.next (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5672:10)
+    at JSXParserMixin.eat (/home/runner/tools/node/node_modules/@babel/parser/lib/index.js:5676:12) {
+  code: 'BABEL_PARSER_SYNTAX_ERROR',
+  reasonCode: 'UnterminatedTemplate',
+  loc: Position { line: 1, column: 12069, index: 12069 },
+  pos: 12069,
+  syntaxPlugin: undefined
+}
+
+Node.js v22.23.5
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/inline_static_3575862fa4.js -o results/higgsfield.ai/webcrack_out/inline_static_3575862fa4
+exit=0
+2026-12-10T06:36:54.991Z webcrack:transforms prepare: started
+2026-12-10T06:36:54.996Z webcrack:transforms prepare: finished with 0 changes
+2026-12-10T06:36:54.996Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:55.003Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:55.003Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:55.003Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:55.022Z webcrack:transforms transpile, unminify: finished with 1096 changes
+2026-12-10T06:36:55.022Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:55.025Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 0 changes
+2026-12-10T06:36:55.025Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:55.029Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/285765abaaaca90c_1cba634f-OnccGv-8xTHD7P2o.js -o results/higgsfield.ai/webcrack_out/285765abaaaca90c_1cba634f-OnccGv-8xTHD7P2o
+exit=0
+2026-12-10T06:36:55.461Z webcrack:transforms prepare: started
+2026-12-10T06:36:55.522Z webcrack:transforms prepare: finished with 162 changes
+2026-12-10T06:36:55.522Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:55.593Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:55.593Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:55.594Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:55.657Z webcrack:transforms transpile, unminify: finished with 662 changes
+2026-12-10T06:36:55.657Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:55.717Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 119 changes
+2026-12-10T06:36:55.717Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:55.757Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/6724b016be54aca0_0d165153-aY8oxGlCwSk9ASK3.js -o results/higgsfield.ai/webcrack_out/6724b016be54aca0_0d165153-aY8oxGlCwSk9ASK3
+exit=0
+2026-12-10T06:36:56.255Z webcrack:transforms prepare: started
+2026-12-10T06:36:56.293Z webcrack:transforms prepare: finished with 81 changes
+2026-12-10T06:36:56.293Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:56.351Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:56.351Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:56.352Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:56.399Z webcrack:transforms transpile, unminify: finished with 382 changes
+2026-12-10T06:36:56.399Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:56.572Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 109 changes
+2026-12-10T06:36:56.572Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:56.587Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
+$ /home/runner/tools/node/node_modules/.bin/webcrack results/higgsfield.ai/chunks_unique/c64b91a3fcaee40c_1cba634f-EVnWkmhFQ0WgwjXj.js -o results/higgsfield.ai/webcrack_out/c64b91a3fcaee40c_1cba634f-EVnWkmhFQ0WgwjXj
+exit=0
+2026-12-10T06:36:57.103Z webcrack:transforms prepare: started
+2026-12-10T06:36:57.187Z webcrack:transforms prepare: finished with 273 changes
+2026-12-10T06:36:57.188Z webcrack:transforms deobfuscate: started
+2026-12-10T06:36:57.299Z webcrack:deobfuscate String Array: no
+2026-12-10T06:36:57.299Z webcrack:transforms deobfuscate: finished with 0 changes
+2026-12-10T06:36:57.299Z webcrack:transforms transpile, unminify: started
+2026-12-10T06:36:57.385Z webcrack:transforms transpile, unminify: finished with 1567 changes
+2026-12-10T06:36:57.385Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: started
+2026-12-10T06:36:58.081Z webcrack:transforms self-defending, debug-protection, jsx, jsx-new: finished with 165 changes
+2026-12-10T06:36:58.082Z webcrack:transforms merge-object-assignments, evaluate-globals: started
+2026-12-10T06:36:58.138Z webcrack:transforms merge-object-assignments, evaluate-globals: finished with 0 changes
+
