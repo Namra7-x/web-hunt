@@ -1,0 +1,4 @@
+$ /home/runner/tools/bin/alterx -l results/developers.openai.com/alterx_in.txt -silent -o results/developers.openai.com/alterx_out.txt
+exit=1
+[[1;31mFTL[0m] alterx: no input found
+

@@ -1,0 +1,2 @@
+$ subfinder -d openai.com -silent -max-time 1 -timeout 5 -o results/developers.openai.com/subfinder_raw.txt
+TIMEOUT after 15s

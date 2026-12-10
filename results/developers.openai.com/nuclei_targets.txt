@@ -1,0 +1,4 @@
+https://developers.openai.com
+https://cdn.platform.openai.com
+https://community.openai.com
+https://help.openai.com
