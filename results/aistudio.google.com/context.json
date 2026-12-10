@@ -1,0 +1,148 @@
+{
+  "target": "https://aistudio.google.com/",
+  "host": "aistudio.google.com",
+  "scope_apex": "aistudio.google.com",
+  "duration_seconds": 192.0,
+  "wave_timings": {
+    "Stage 1 (CDP + RSC)": 178.732983946,
+    "Stage 2 (Chunks + AST)": 5.750817104000021,
+    "Stage 3 (Active Prober)": 7.471255517999992,
+    "Stage 4 (Rank & Save)": 1.810099996646386e-05
+  },
+  "stats": {
+    "collected": 271,
+    "live200": 3,
+    "liveother": 3,
+    "subdomains": 3,
+    "js_endpoints": 0,
+    "secrets": 0,
+    "flags": 0,
+    "ai_endpoints": 3,
+    "peer_arrays": 0,
+    "api_calls": 0,
+    "top_chunks": 2,
+    "katana_urls": 1165,
+    "unpacked_sources": 0,
+    "webcrack_outputs": 0,
+    "trufflehog_findings": 4,
+    "gitleaks_findings": 3,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "ferox_findings": 0,
+    "brute_subs_new": 1,
+    "alterx_subs_new": 0,
+    "nuclei": 0,
+    "duration_seconds": 192.0
+  },
+  "tools": [
+    {
+      "tool": "stage1_static_rsc",
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "detail": "chunks=1 rsc=0"
+    },
+    {
+      "tool": "stage1_bruteforce",
+      "exit_code": 0,
+      "duration_s": 1.6,
+      "detail": "new=1"
+    },
+    {
+      "tool": "stage1_alterx",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "candidates=0"
+    },
+    {
+      "tool": "stage1_cdp",
+      "exit_code": 0,
+      "duration_s": 16.2,
+      "detail": "scripts=1 xhr_json=1"
+    },
+    {
+      "tool": "stage1_subdomains",
+      "exit_code": 0,
+      "duration_s": 16.6,
+      "detail": "3 found -> 3 live"
+    },
+    {
+      "tool": "stage1_camoufox",
+      "exit_code": 0,
+      "duration_s": 11.7,
+      "detail": "mode=camoufox scripts=1 xhr_json=2"
+    },
+    {
+      "tool": "stage1_katana",
+      "exit_code": 0,
+      "duration_s": 150.4,
+      "detail": "degraded(rc=124 timeout): urls=1165 (std=1070 headless=95) chunks=2"
+    },
+    {
+      "tool": "stage2_ast",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "degraded(rc=2 acorn missing): parsed=0"
+    },
+    {
+      "tool": "stage2_webcrack",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "webcrack missing (optional)"
+    },
+    {
+      "tool": "stage2_trufflehog",
+      "exit_code": 0,
+      "duration_s": 2.4,
+      "detail": "findings=4"
+    },
+    {
+      "tool": "stage2_gitleaks",
+      "exit_code": 0,
+      "duration_s": 0.8,
+      "detail": "findings=3 (rc=0)"
+    },
+    {
+      "tool": "stage2_retire",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "retire missing (optional)"
+    },
+    {
+      "tool": "stage2_schemafinder",
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "detail": "files_with_ops=0 (rc=0)"
+    },
+    {
+      "tool": "stage2_osv",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "no lockfiles in recovered sources, skipped"
+    },
+    {
+      "tool": "stage2_chunks",
+      "exit_code": 0,
+      "duration_s": 5.8,
+      "detail": "downloaded=16 public_maps=0"
+    },
+    {
+      "tool": "stage3_httpx",
+      "exit_code": 0,
+      "duration_s": 2.8,
+      "detail": "candidates=272 live200=6"
+    },
+    {
+      "tool": "stage3_nuclei",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "targets=1 findings=0 (rc=0)"
+    },
+    {
+      "tool": "stage3_feroxbuster",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "degraded(rc=124/2): targets=1 found200=0"
+    }
+  ]
+}
