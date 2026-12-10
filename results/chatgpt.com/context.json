@@ -2,40 +2,44 @@
   "target": "https://chatgpt.com/",
   "host": "chatgpt.com",
   "scope_apex": "chatgpt.com",
-  "duration_seconds": 185.3,
+  "duration_seconds": 296.4,
   "wave_timings": {
-    "Stage 1 (CDP + RSC)": 119.95290043400001,
-    "Stage 2 (Chunks + AST)": 38.38967140599999,
-    "Stage 3 (Active Prober)": 25.910694151,
-    "Stage 4 (Rank & Save)": 2.4240000016106933e-06
+    "Stage 1 (CDP + RSC)": 122.96430548699999,
+    "Stage 2 (Chunks + AST)": 34.700296563999984,
+    "Stage 3 (Active Prober)": 137.79932939600002,
+    "Stage 4 (Rank & Save)": 2.3140000280363893e-06
   },
   "stats": {
-    "collected": 1184,
-    "live200": 11,
-    "liveother": 16,
-    "subdomains": 60,
+    "collected": 1175,
+    "live200": 12,
+    "liveother": 15,
+    "subdomains": 61,
     "js_endpoints": 2,
     "secrets": 0,
     "flags": 0,
-    "ai_endpoints": 11,
+    "ai_endpoints": 12,
     "peer_arrays": 11,
     "api_calls": 12,
     "top_chunks": 20,
-    "katana_urls": 1268,
+    "katana_urls": 1224,
     "unpacked_sources": 0,
-    "webcrack_outputs": 21,
+    "webcrack_outputs": 0,
     "trufflehog_findings": 0,
-    "ferox_findings": 0,
-    "brute_subs_new": 1,
+    "gitleaks_findings": 1,
+    "retire_findings": 0,
+    "graphql_ops_files": 0,
+    "osv_findings": 0,
+    "ferox_findings": 71,
+    "brute_subs_new": 2,
     "alterx_subs_new": 0,
     "nuclei": 0,
-    "duration_seconds": 185.3
+    "duration_seconds": 296.4
   },
   "tools": [
     {
       "tool": "stage1_static_rsc",
       "exit_code": 0,
-      "duration_s": 1.8,
+      "duration_s": 1.2,
       "detail": "chunks=7 rsc=0"
     },
     {
@@ -47,8 +51,8 @@
     {
       "tool": "stage1_bruteforce",
       "exit_code": 0,
-      "duration_s": 1.6,
-      "detail": "new=1"
+      "duration_s": 2.0,
+      "detail": "new=2"
     },
     {
       "tool": "stage1_alterx",
@@ -59,68 +63,92 @@
     {
       "tool": "stage1_subdomains",
       "exit_code": 0,
-      "duration_s": 15.2,
-      "detail": "69 found -> 60 live"
+      "duration_s": 18.5,
+      "detail": "degraded(rc=124 subfinder timeout): 67 found -> 61 live"
     },
     {
       "tool": "stage1_camoufox",
       "exit_code": 0,
-      "duration_s": 9.7,
-      "detail": "mode=camoufox scripts=179 xhr_json=5"
+      "duration_s": 9.2,
+      "detail": "mode=camoufox scripts=179 xhr_json=4"
     },
     {
       "tool": "stage1_katana",
       "exit_code": 0,
-      "duration_s": 95.1,
-      "detail": "degraded(rc=124 timeout): urls=1268 (std=10 headless=1258) chunks=736"
+      "duration_s": 95.2,
+      "detail": "degraded(rc=124 timeout): urls=1224 (std=10 headless=1214) chunks=709"
     },
     {
       "tool": "stage2_ast",
       "exit_code": 0,
-      "duration_s": 1.2,
-      "detail": "parsed=513 routes=2 sdks=0 maps=0"
+      "duration_s": 0.4,
+      "detail": "degraded(rc=2 acorn missing): parsed=534"
     },
     {
       "tool": "stage2_ast",
       "exit_code": 0,
-      "duration_s": 1.2,
-      "detail": "parsed=513 routes=2 sdks=0 maps=0"
+      "duration_s": 0.4,
+      "detail": "degraded(rc=2 acorn missing): parsed=534"
     },
     {
       "tool": "stage2_webcrack",
       "exit_code": 0,
-      "duration_s": 17.0,
-      "detail": "outputs=21"
-    },
-    {
-      "tool": "stage2_ast",
-      "exit_code": 0,
-      "duration_s": 1.2,
-      "detail": "parsed=534 routes=2 sdks=0 maps=0"
+      "duration_s": 0.0,
+      "detail": "webcrack missing (optional)"
     },
     {
       "tool": "stage2_trufflehog",
       "exit_code": 0,
-      "duration_s": 2.4,
+      "duration_s": 2.0,
       "detail": "findings=0"
+    },
+    {
+      "tool": "stage2_gitleaks",
+      "exit_code": 0,
+      "duration_s": 1.3,
+      "detail": "findings=1 (rc=0)"
+    },
+    {
+      "tool": "stage2_retire",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "retire missing (optional)"
+    },
+    {
+      "tool": "stage2_schemafinder",
+      "exit_code": 0,
+      "duration_s": 4.1,
+      "detail": "files_with_ops=0 (rc=0)"
+    },
+    {
+      "tool": "stage2_osv",
+      "exit_code": 0,
+      "duration_s": 0.0,
+      "detail": "no lockfiles in recovered sources, skipped"
     },
     {
       "tool": "stage2_chunks",
       "exit_code": 0,
-      "duration_s": 38.4,
-      "detail": "downloaded=691 public_maps=0"
+      "duration_s": 34.7,
+      "detail": "downloaded=666 public_maps=0"
     },
     {
       "tool": "stage3_httpx",
       "exit_code": 0,
-      "duration_s": 20.2,
-      "detail": "candidates=800 live200=572"
+      "duration_s": 20.6,
+      "detail": "candidates=800 live200=576"
+    },
+    {
+      "tool": "stage3_nuclei",
+      "exit_code": 0,
+      "duration_s": 0.4,
+      "detail": "targets=1 findings=0 (rc=0)"
     },
     {
       "tool": "stage3_feroxbuster",
       "exit_code": 0,
-      "duration_s": 0.4,
-      "detail": "degraded(rc=124/2): targets=1 found200=0"
+      "duration_s": 110.4,
+      "detail": "targets=1 found200=71"
     }
   ]
 }

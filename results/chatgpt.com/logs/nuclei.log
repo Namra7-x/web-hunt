@@ -1,0 +1,2 @@
+$ /home/runner/tools/bin/nuclei -l results/chatgpt.com/nuclei_targets.txt -t /home/runner/work/web-hunt/web-hunt/config/nuclei_custom -rl 3 -c 5 -bs 5 -timeout 5 -retries 0 -duc -jsonl -omit-raw -silent -o results/chatgpt.com/nuclei.jsonl
+exit=0

@@ -3,3 +3,8 @@ exit=0
 {"level":"info-0","ts":"2026-12-10T06:35:39Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - filesystem","source_type":"SOURCE_TYPE_FILESYSTEM","source_id":1,"job_id":1,"source_manager_worker_id":"f9bfX","with_units":true}
 {"level":"info-0","ts":"2026-12-10T06:35:40Z","logger":"trufflehog","msg":"finished scanning","chunks":1544,"bytes":12981292,"verified_secrets":0,"unverified_secrets":0,"scan_duration":"686.998743ms","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":11,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":2102}}
 
+$ trufflehog filesystem results/chatgpt.com/chunks_unique --no-update --json
+exit=0
+{"level":"info-0","ts":"2026-12-10T13:59:47Z","logger":"trufflehog","msg":"running source","source_name":"trufflehog - filesystem","source_type":"SOURCE_TYPE_FILESYSTEM","source_id":1,"job_id":1,"source_manager_worker_id":"4XpG1","with_units":true}
+{"level":"info-0","ts":"2026-12-10T13:59:47Z","logger":"trufflehog","msg":"finished scanning","chunks":1396,"bytes":11498244,"verified_secrets":0,"unverified_secrets":0,"scan_duration":"239.498083ms","trufflehog_version":"3.100.1","verification_caching":{"Hits":0,"Misses":0,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":0}}
+
