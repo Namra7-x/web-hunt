@@ -24,7 +24,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v9"
+MARKER="$HOME/.cache/hunt-tools-ready-v10"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -83,13 +83,20 @@ echo "::group::Node packages (core: acorn, source-map, webcrack@2.16.0; optional
 # Installs are SPLIT per package group on purpose: one bad/absent optional package must never
 # take down the core (v6 first run: schemafinder is NOT published on npm -> whole install failed -> acorn MISS).
 npm_try() {
-  npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent "$@"
+  npm --prefix "$NODE_TOOLS_DIR" install --no-save --silent --force --ignore-scripts "$@"
 }
 if have node && have npm; then
+  # A stale lockfile in a restored cache can poison every later install (v9 incident:
+  # lock referencing the phantom npm 'schemafinder' made even core installs fail). Drop it.
+  rm -f "$NODE_TOOLS_DIR/package-lock.json" "$NODE_TOOLS_DIR/npm-shrinkwrap.json" "$NODE_TOOLS_DIR/node_modules/.package-lock.json"
+  npm cache clean --force >/dev/null 2>&1 || true
   if ! has_node_pkg acorn || ! has_node_pkg source-map || [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then
-    npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install failed (retrying once)"
+    npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install failed (clean-retry next)"
     if ! has_node_pkg acorn; then
-      npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core install retry failed"
+      # Nuclear recovery: wipe the whole node_modules tree and reinstall core from scratch.
+      echo "WARN node_modules unhealthy — clean reinstall of core packages"
+      rm -rf "$NODE_TOOLS_DIR/node_modules" "$NODE_TOOLS_DIR/package-lock.json"
+      npm_try acorn source-map webcrack@2.16.0 || echo "WARN npm core clean-reinstall failed"
     fi
   fi
   if [ ! -x "$NODE_TOOLS_DIR/node_modules/.bin/retire" ]; then
