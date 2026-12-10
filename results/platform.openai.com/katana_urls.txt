@@ -1,0 +1,5 @@
+https://platform.openai.com/
+https://platform.openai.com/cdn-cgi/challenge-platform/h/b/scripts/alpha/invisible.js?ts=1796904000
+https://platform.openai.com/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/g
+https://platform.openai.com/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1?ray=a67cc3242858d703
+https://platform.openai.com/cdn-cgi/challenge-platform/h/b/fo/2532676425:1796908824:5_otvZDO5SmzCSI6Dqx6SfXqXE1MKwmGVvrQih3lRGE/a67cc3242858d703/CrQ20OOp3CcDelIWNMfiqQibNM21U5KVdOQf1sZFuV--lsv13NSBeJh9TDB8IIfoXhxV48kVmg57m5xHqKV4TAKj6a1kmnQa-t-8xgGSgliveIUHbIJhjqUXAJgUngBa
