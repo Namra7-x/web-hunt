@@ -1,0 +1,31 @@
+id: web-hunt-public-json-config
+
+info:
+  name: Public JSON Config/Model Endpoint
+  author: web-hunt
+  severity: info
+  description: Detects public JSON endpoints serving model/config/pricing structures at standard paths.
+  tags: web-hunt,exposure,json,config
+
+http:
+  - method: GET
+    path:
+      - "/api/config"
+      - "/api/models"
+      - "/api/v1/models"
+      - "/api/model-catalog"
+      - "/nextjs-api/model-catalog"
+      - "/api/pricing"
+    max-size: 1048576
+    stop-at-first-match: true
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"models"'
+          - '"pricing"'
+          - '"config"'
+        condition: or
+      - type: status
+        status:
+          - 200
