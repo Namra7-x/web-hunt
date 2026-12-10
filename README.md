@@ -1,4 +1,4 @@
-# web-hunt — High-Speed Concurrent Web & Early-Signal Hunt Pipeline (v4 Deep-Dig)
+# web-hunt — High-Speed Concurrent Web & Early-Signal Hunt Pipeline (v5 Beast Deep-Dig)
 
 A fast, 4-stage parallel reconnaissance and client-side intelligence pipeline built for GitHub Actions (per-target wall-clock budget, checkpoint-saved after every stage). Inputs stay dynamic: `urls_file` / `urls_inline`, `max_parallel`, and `time_budget_minutes` are chosen at dispatch time.
 
@@ -8,8 +8,8 @@ A fast, 4-stage parallel reconnaissance and client-side intelligence pipeline bu
    - `curl_cffi` static fetch + Next.js `__NEXT_DATA__` / `self.__next_f.push(...)` RSC parsing
    - Inline `<script>` bodies saved to `chunks_unique/inline_*.js` so bootstrap config (e.g. `window.__HF_I18N__`) reaches the AST
    - Patchright CDP with HAR-lite response-body capture + service-worker script harvest; **automatic Camoufox fallback** (Scrapling StealthyFetcher second fallback) when CDP yields `< 10` chunks or a Cloudflare challenge is detected
-   - **Katana** shallow headless crawl (`-d 2 -jc -jsl -kf all`, pinned v1.9.0, 90s cap, apex scope) for linked routes beyond the shell
-   - Fast subdomains: `crt.sh` Certificate Transparency (12s cap) + `subfinder -max-time 1 -timeout 5` under a hard 15s `run_cmd` cap + capped `dnsx`
+   - **Katana dual-pass crawl** (pinned v1.9.0, apex scope): standard `-jc -d 3` fast pass (JS-literal endpoints, ~5× faster than headless) **merged with** headless `-d 2` pass (runtime-rendered routes) — benchmarks show neither mode alone covers both classes
+   - Fast subdomains: `crt.sh` + `subfinder` in parallel (capped), dnsx-resolved wordlist brute-force (wildcard-probed, skipped on wildcard apexes), **alterx** permutations of resolved subs into the resolution pool
 2. **Stage 2 — Chunk Graph BFS + Deep AST + Unpack (`<= 420s` default)**
    - **BFS expansion loop (4 hops):** download chunks → extract every URL inside → fetch those URLs → new chunks → repeat, with provenance (`chunk_manifest.jsonl`: url → parent chunk → hop → sha256)
    - Concurrent chunk downloader with SHA-256 dedup (inline chunks pre-seeded into the hash set); discovered data URLs fetched and raw-saved under `raw_responses/`
@@ -19,7 +19,8 @@ A fast, 4-stage parallel reconnaissance and client-side intelligence pipeline bu
    - **TruffleHog** offline filesystem scan of local chunks only (pinned v3.100.1, 60s cap, redacted output — keys are never used)
    - Structural maps filtered: pure UI/icon/nav objects dropped unless they carry an AI/model/flag/pricing/API clue
 3. **Stage 3 — Active Smart Prober (`<= 480s` default)**
-   - **httpx** bulk live-status pass (pinned v1.13.1, optional) over discovered URLs
+   - **httpx** bulk live-status pass (pinned v1.13.1, optional, PD binary resolved from tools cache — never the Python `httpx` shadow) over discovered URLs
+   - **Feroxbuster** targeted recursive discovery (pinned v2.14.0, depth 2, ≤120s cap) on live API roots with a mined+curated wordlist — finds unlinked paths crawlers cannot see; hits join the probe queue
    - PostHog/StatSig replay against default endpoints **and** every custom first-party proxy host discovered in CDP/JS (e.g. `e.higgsfield.ai/decide?v=3`, `ab.chatgpt.com/v1/initialize`)
    - Env-map URL fetch + hash env values substituted into template URLs
    - Apex-aware host swaps: 2-label apex → `dev.`, `staging.`, `beta.`, `dev-api.`, `staging-api.`, `dev-edge.` (+ discovered live subdomains)
@@ -35,7 +36,7 @@ Slow/noisy engines stay **OFF**: `waymore`, `nuclei`, `feroxbuster`, `x8` (gener
 
 - **Per-run concurrency group** (`web-hunt-${{ github.run_id }}`): trigger multiple workflow dispatches back-to-back without queuing.
 - **Matrix parallelism** (`max_parallel: 10` default): every URL in `urls.txt` (or ad-hoc `urls_inline` input) runs simultaneously with race-safe `git push` retries; each target's results are pushed immediately when its job finishes.
-- **Runtime-only cache** (`hunt-tools-v7`): pinned binary + browser toolchain cache stays isolated in the `tools` builder job so `hunt` runners restore only ready binaries & browsers in ~15-20s. Katana/httpx/TruffleHog/webcrack/Camoufox are all optional — any of them missing degrades one stage, never fails the job.
+- **Runtime-only cache** (`hunt-tools-v8`): pinned binary + browser toolchain cache stays isolated in the `tools` builder job so `hunt` runners restore only ready binaries & browsers in ~15-20s. Katana/httpx/Feroxbuster/alterx/TruffleHog/webcrack/Camoufox are all optional — any of them missing degrades one stage, never fails the job. Hunt job timeout is **45 min**, so a `time_budget_minutes=30` dispatch finishes gracefully inside it.
 - **No-fail contract:** per-tool timeouts + RSS caps, checkpoint saves after Stage 1/2/4, `fail-fast: false` matrix, `if: always()` push (10 race-safe retries) + artifact + index steps. A tool failure costs findings, never the run.
 
 ## Outputs (`results/<host>/`)
