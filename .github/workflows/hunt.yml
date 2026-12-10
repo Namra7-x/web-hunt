@@ -89,29 +89,29 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Cache v4 runtime toolchain
+      - name: Cache v5 runtime toolchain
         id: cache
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v7
+            ~/.cache/hunt-tools-ready-v8
             ~/.cache/camoufox
             ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v7-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v8-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v7-${{ runner.os }}-
+            hunt-tools-v8-${{ runner.os }}-
 
-      - name: Verify or build v4 tool cache
+      - name: Verify or build v5 tool cache
         run: bash scripts/install_tools.sh
 
   hunt:
     needs: [prepare, tools]
     if: needs.prepare.outputs.count != '0'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.max_parallel) }}
@@ -127,19 +127,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Restore v4 runtime toolchain
+      - name: Restore v5 runtime toolchain
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/hunt-tools-ready-v7
+            ~/.cache/hunt-tools-ready-v8
             ~/.cache/camoufox
             ~/.cache/katana
             ~/.local
             ~/tools
             ~/.cache/ms-playwright
-          key: hunt-tools-v7-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
+          key: hunt-tools-v8-${{ runner.os }}-${{ hashFiles('scripts/install_tools.sh') }}
           restore-keys: |
-            hunt-tools-v7-${{ runner.os }}-
+            hunt-tools-v8-${{ runner.os }}-
 
       - name: Activate cached toolchain
         run: bash scripts/install_tools.sh

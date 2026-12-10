@@ -23,7 +23,7 @@ if [ -n "${GITHUB_ENV:-}" ]; then
   echo "NODE_PATH=$NODE_TOOLS_DIR/node_modules" >> "$GITHUB_ENV"
 fi
 
-MARKER="$HOME/.cache/hunt-tools-ready-v7"
+MARKER="$HOME/.cache/hunt-tools-ready-v8"
 have() { command -v "$1" >/dev/null 2>&1; }
 
 has_py_pkg() {
@@ -121,6 +121,23 @@ install_pd_bin subfinder subfinder v2.17.0
 install_pd_bin dnsx dnsx v1.3.1
 install_pd_bin katana katana v1.9.0
 install_pd_bin httpx httpx v1.13.1
+install_pd_bin alterx alterx v0.1.0
+echo "::endgroup::"
+
+echo "::group::Optional feroxbuster (pinned v2.14.0)"
+if [ ! -x "$TOOLS_BIN/feroxbuster" ]; then
+  FX_URL=$(curl -sSfL "https://api.github.com/repos/epi052/feroxbuster/releases/tags/v2.14.0" 2>/dev/null \
+    | jq -r '.assets[]?.browser_download_url | select(test("x86_64-linux-feroxbuster\\.zip$"; "i"))' | head -n 1 || true)
+  if [ -n "$FX_URL" ] && curl -sSfL "$FX_URL" -o /tmp/feroxbuster.zip; then
+    mkdir -p /tmp/feroxbuster_ext
+    unzip -o -q /tmp/feroxbuster.zip -d /tmp/feroxbuster_ext
+    find /tmp/feroxbuster_ext -type f -name feroxbuster -exec mv {} "$TOOLS_BIN/feroxbuster" \; 2>/dev/null || true
+    chmod +x "$TOOLS_BIN/feroxbuster" 2>/dev/null || true
+    rm -rf /tmp/feroxbuster.zip /tmp/feroxbuster_ext
+  else
+    echo "WARN optional feroxbuster download skipped"
+  fi
+fi
 echo "::endgroup::"
 
 echo "::group::Optional trufflehog (pinned v3.100.1)"
@@ -150,6 +167,8 @@ if have subfinder; then echo "  OK   subfinder (optional)"; else echo "  SKIP su
 if have dnsx; then echo "  OK   dnsx (optional)"; else echo "  SKIP dnsx (optional)"; fi
 if have katana; then echo "  OK   katana (optional)"; else echo "  SKIP katana (optional)"; fi
 if have httpx; then echo "  OK   httpx (optional)"; else echo "  SKIP httpx (optional)"; fi
+if [ -x "$TOOLS_BIN/alterx" ]; then echo "  OK   alterx (optional)"; else echo "  SKIP alterx (optional)"; fi
+if [ -x "$TOOLS_BIN/feroxbuster" ]; then echo "  OK   feroxbuster (optional)"; else echo "  SKIP feroxbuster (optional)"; fi
 if have trufflehog; then echo "  OK   trufflehog (optional)"; else echo "  SKIP trufflehog (optional)"; fi
 if [ -x "$NODE_TOOLS_DIR/node_modules/.bin/webcrack" ]; then echo "  OK   webcrack (optional)"; else echo "  SKIP webcrack (optional)"; fi
 if has_py_pkg camoufox; then echo "  OK   python:camoufox (optional fallback)"; else echo "  SKIP python:camoufox (optional fallback)"; fi

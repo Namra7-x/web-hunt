@@ -76,3 +76,18 @@
 - **Workflow:** cache `hunt-tools-v7` (+ Katana cache dir); git push excludes `chunks_unique/`, `raw_responses/`, `sourcemaps_unpacked/`, `webcrack_out/`; artifact keeps the full raw pack for agents.
 - **Pinned tools:** subfinder v2.17.0 · dnsx v1.3.1 · katana v1.9.0 · httpx v1.13.1 · trufflehog v3.100.1 · webcrack 2.16.0. Core-required stays Python/Node/Chromium only.
 - **Verified locally:** `py_compile`, `bash -n`, sourcemap unit tests, localhost BFS smoke (chunk→linked chunk+data hops, inline-map unpack, graceful degradation with all optional tools absent).
+
+---
+
+## 5. v5 Beast Addendum (implemented — owner-directed)
+
+> **Date:** 2026-12-10 · **Basis:** v4 run evidence (Perplexity unlocked deep; systematic `stage3_httpx exit=2` on all hosts; Katana 90s timeout-kills on Higgsfield/ChatGPT/Devin/Anthropic despite thousands of URLs) + 2026 crawler benchmarks (Katana standard `-jc` finds JS-literal endpoints headless misses at ~5× less time; no single mode covers both classes → dual-pass).
+
+- **Katana dual-pass:** standard `-jc -jsl` depth 3 (60s cap) merged with headless depth 2 (90s cap), single seed (base URL), `tools/bin` binary preferred. Timeout-with-output recorded as degraded, not failed.
+- **Feroxbuster v2.14.0** targeted stage: recursive depth 2 on origin + discovered API hosts only, mined+curated wordlist (~400), threads 50, per-target `--time-limit` under the run_cmd cap; 200 hits join the probe queue. Catches unlinked paths crawlers cannot see.
+- **Subdomain max-coverage:** crt.sh ∥ subfinder in parallel; dnsx-resolved wordlist brute-force (wildcard-probed first, skipped on wildcard apexes); **alterx v0.1.0** permutations into the resolution pool; single dnsx live pass over the merged pool.
+- **httpx shadow fix:** installer always installs pinned PD httpx into `$TOOLS_BIN` (PATH shadows ignored); runtime resolves `$TOOLS_BIN` first, validates PD banner, uses long `-list` flag.
+- **Robustness:** timeout/flag/missing-dep exits for optional tools recorded as degraded (exit 0 in tables, detail preserved); TruffleHog pushed log scrubbed of raw secret values.
+- **Workflow:** cache `hunt-tools-v8`; hunt job timeout **45 min** so operator-set `time_budget_minutes=30` finishes gracefully (recommended limits: budget 25–30, `max_parallel` 10). Inputs unchanged.
+- **Explicitly not added:** Hakrawler (overlaps Katana standard), GoSpider (garbage-heavy + Wayback sources), OpenCrawler (vendor-claimed only), standalone ffuf (Feroxbuster covers depth), Amass (too slow for Actions), puredns/massdns (no prebuilt massdns binaries — dnsx brute covers it without a fragile C build).
+- **Verified locally:** `py_compile`, `bash -n`, localhost BFS smoke, Ferox wordlist generation, graceful degradation with all optional tools absent.

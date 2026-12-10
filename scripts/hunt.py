@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-Web-Hunt v4 — Deep-Dig 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
+Web-Hunt v5 — Beast Deep-Dig 4-Stage Automated Reverse-Engineering Engine (1-3 min per target).
 
 Stage 1: Stealth Fetch (curl_cffi) + Next.js RSC Hydration + inline <script> capture +
          Patchright CDP (HAR-lite bodies + service-worker harvest) -> Camoufox/Scrapling fallback
-         on Cloudflare/low chunks + Katana shallow JS crawl + Fast Subdomains (crt.sh + capped subfinder)
+         on Cloudflare/low chunks + Katana DUAL-PASS crawl (standard -jc depth3 fast + headless depth2)
+         + Fast Subdomains (crt.sh ∥ subfinder parallel, dnsx wordlist brute-force, alterx permutations)
 Stage 2: Chunk Graph BFS (chunk -> URLs inside -> fetch -> new chunks, 4 hops, provenance manifest)
          + Node acorn AST Decompiler (template literals, env-hash resolution, peer arrays, api_calls,
          proxy hosts) + Sourcemap Unpack (original sources) + webcrack Unpack/Deobfuscate (top chunks)
          + TruffleHog offline secret scan + httpx bulk verification (Stage 3 entry)
-Stage 3: Active Smart Prober (Flag SDK Replay incl. custom proxy hosts, apex-aware host swaps,
+Stage 3: Active Smart Prober (httpx bulk verify, Feroxbuster targeted recursive discovery on
+         live API roots, Flag SDK Replay incl. custom proxy hosts, apex-aware host swaps,
          zero-slop gate, static GET routes with raw-body saving, subdomains)
 Stage 4: Inside-Out Ranker -> LEAKS.md (JSON-summarized) + leaks.json + agent_context.json + top_chunks/
          + chunk_manifest.jsonl (provenance graph) + raw_responses/ (artifact pack) + REPORT.md + context.json
@@ -21,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import collections
 import json
 import os
 import re
@@ -57,6 +60,38 @@ RSC_FLAG_RE = re.compile(
     re.I,
 )
 INTERESTING_SUB_RE = re.compile(r"(?:^|\.)(?:dev|staging|stage|edge|api|platform|beta|alpha|preview|canary|internal|admin|models?)(?:\.|-)", re.I)
+
+# Curated subdomain brute words (dnsx-resolved; small on purpose for Actions time caps)
+SUB_BRUTE_WORDS = [
+    "api", "app", "www", "dev", "staging", "stage", "stg", "beta", "alpha", "admin", "mail", "cdn", "static",
+    "assets", "docs", "doc", "blog", "help", "support", "auth", "login", "accounts", "cloud", "console",
+    "dashboard", "portal", "gateway", "edge", "cache", "media", "files", "file", "download", "downloads",
+    "uploads", "upload", "test", "testing", "qa", "uat", "preprod", "prod", "production", "internal",
+    "private", "secure", "vpn", "git", "ci", "jenkins", "grafana", "kibana", "sentry", "status", "monitoring",
+    "metrics", "logs", "log", "data", "db", "database", "redis", "kafka", "queue", "worker", "workers", "jobs",
+    "billing", "payments", "payment", "checkout", "user", "users", "account", "accounts2", "profile", "settings",
+    "config", "api2", "api-v1", "v1", "v2", "ws", "wss", "stream", "streams", "live", "chat", "bot", "ai", "ml",
+    "model", "models", "openai", "platform", "studio", "lab", "labs", "sandbox", "demo", "playground", "preview",
+    "canary", "nightly", "edge2", "origin", "control", "panel", "cms", "crm", "erp", "hr", "pay", "shop", "store",
+    "market", "marketplace", "partner", "partners", "clients", "client", "customer", "customers", "enterprise",
+    "business", "corp", "internal-api", "api-internal", "gateway2", "lb", "loadbalancer", "proxy", "relay",
+    "webhook", "webhooks", "events", "event", "track", "tracking", "analytics", "search", "index", "solr",
+    "elastic", "es", "opensearch", "images", "img", "video", "videos", "audio", "voice", "tts", "stt", "ocr",
+    "translate", "translation", "i18n", "l10n", "news", "press", "careers", "jobs-board", "hiring", "legal",
+]
+
+# Curated endpoint seed words for targeted Feroxbuster (mined segments are merged at runtime)
+FEROX_SEED_WORDS = [
+    "api", "api/v1", "api/v2", "api/v3", "v1", "v2", "rest", "graphql", "graphiql", "admin", "internal",
+    "config", "debug", "metrics", "health", "ready", "live", "status", "swagger", "swagger.json", "openapi.json",
+    "openapi.yaml", "docs", "doc", "redoc", "actuator", "actuator/health", "env", ".env", "robots.txt",
+    "sitemap.xml", "manifest.json", "asset-manifest.json", "build-manifest.json", "version", "versions",
+    "releases", "release", "changelog", "updates", "models", "model", "catalog", "pricing", "billing", "plans",
+    "features", "flags", "experiments", "config.json", "settings", "settings.json", "well-known", ".well-known",
+    "security.txt", "llms.txt", "llms-full.txt", "openapi", "public", "private", "staging", "beta", "alpha",
+    "canary", "preview", "internal-api", "backend", "services", "users", "accounts", "auth", "login", "signup",
+    "register", "webhook", "webhooks", "assets", "static", "uploads", "files", "download", "downloads",
+]
 
 
 class HuntV2Runner:
@@ -102,6 +137,9 @@ class HuntV2Runner:
         self._top_chunks_cache: tuple[Any, list[dict[str, Any]]] | None = None
         self.manifest: list[dict[str, Any]] = []
         self.katana_urls: list[str] = []
+        self.brute_subs_count: int = 0
+        self.alterx_subs_count: int = 0
+        self.ferox_findings: list[dict[str, Any]] = []
         self.trufflehog_findings: list[dict[str, Any]] = []
         self.httpx_live: list[dict[str, Any]] = []
         self.unpacked_count: int = 0
@@ -109,6 +147,21 @@ class HuntV2Runner:
 
     def enabled(self, key: str) -> bool:
         return bool(self.settings.get(key, True))
+
+    def _pd_binary(self, name: str) -> str | None:
+        """Resolve a pinned ProjectDiscovery/tool binary: $TOOLS_BIN first (beats PATH shadows like Python httpx)."""
+        candidates: list[Path] = []
+        env_bin = (os.environ.get("TOOLS_BIN") or "").strip()
+        if env_bin:
+            candidates.append(Path(env_bin) / name)
+        candidates.append(Path.home() / "tools" / "bin" / name)
+        which_bin = hu.which(name)
+        if which_bin:
+            candidates.append(Path(which_bin))
+        for c in candidates:
+            if c.is_file():
+                return str(c)
+        return which_bin
 
     def record_status(self, tool: str, exit_code: int, duration_s: float, detail: str) -> None:
         with self._lock:
@@ -689,47 +742,89 @@ with open(out_path, "w", encoding="utf-8") as fh:
         self.record_status("stage1_camoufox", rc, time.monotonic() - t0, f"mode={mode_str} scripts={len(self.chunk_urls)} xhr_json={len(self.cdp_json_hits)}")
 
     def _stage1_katana(self, deadline: float) -> None:
-        """Shallow headless crawl (depth-capped) to discover linked routes/chunks beyond the shell."""
-        if not self.enabled("enable_katana") or not hu.which("katana") or self.timer.stopped():
-            self.record_status("stage1_katana", 0, 0.0, "disabled" if not self.enabled("enable_katana") else "katana missing")
+        """Dual-pass crawl: standard -jc (fast, JS-literal endpoints) + headless (runtime DOM).
+
+        Benchmarks (2026) show no single Katana mode covers both endpoint classes and
+        headless costs ~5x standard. Run both, merge outputs. Single seed only:
+        multi-seed crawls explode (3000+ URLs on higgsfield, 90s timeout-kill).
+        """
+        if not self.enabled("enable_katana") or self.timer.stopped():
+            self.record_status("stage1_katana", 0, 0.0, "disabled")
+            return
+        katana_bin = self._pd_binary("katana")
+        if not katana_bin:
+            self.record_status("stage1_katana", 0, 0.0, "katana missing (optional)")
             return
         t0 = time.monotonic()
         if deadline - time.monotonic() < 10:
             self.record_status("stage1_katana", 0, 0.0, "skipped: no stage1 time left")
             return
-        out_txt = self.target_dir / "katana_urls.txt"
-        depth = max(1, min(4, int(self.settings.get("katana_depth", 2))))
-        # Single-seed crawl: multi-seed explosions (3000+ URLs on higgsfield) starve the stage budget.
-        seeds = [self.base_url]
-        rc, _ = hu.run_cmd(
-            [
-                "katana", "-u", ",".join(seeds), "-headless", "-d", str(depth),
-                "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
-                "-fs", "rdn", "-o", str(out_txt),
-            ],
-            self.logs_dir / "katana.log",
-            timeout=self.timer.cap(self.settings.get("katana_timeout", 90), deadline),
-            stop_event=self.timer.stop_event,
-            read_stdout=False,
-            max_rss_mb=1800,
-        )
-        found = 0
-        if out_txt.is_file():
-            seen_urls: set[str] = set()
-            for line in out_txt.read_text(encoding="utf-8", errors="replace").splitlines()[:3000]:
+        std_depth = max(1, min(4, int(self.settings.get("katana_standard_depth", 3))))
+        head_depth = max(1, min(3, int(self.settings.get("katana_headless_depth", self.settings.get("katana_depth", 2)))))
+        merged: list[str] = []
+        seen_urls: set[str] = set()
+        degraded = False
+
+        def ingest(txt_path: Path, cap_lines: int) -> int:
+            n = 0
+            if not txt_path.is_file():
+                return 0
+            for line in txt_path.read_text(encoding="utf-8", errors="replace").splitlines()[:cap_lines]:
                 u = line.strip()
                 if not u or u in seen_urls:
                     continue
                 seen_urls.add(u)
+                merged.append(u)
                 self.katana_urls.append(u)
                 self._add_chunk_url(u)
                 self._add_route(u)
-                found += 1
-        if rc == 124:
-            # Timeout-kill with partial output is degraded success, not a stage failure.
-            self.record_status("stage1_katana", 0, time.monotonic() - t0, f"degraded(rc=124 timeout): urls={found} chunks={len(self.chunk_urls)}")
+                n += 1
+            return n
+
+        # Pass 1: standard mode with JS crawl (fast)
+        std_txt = self.target_dir / "katana_std_urls.txt"
+        rc1, _ = hu.run_cmd(
+            [
+                katana_bin, "-u", self.base_url, "-d", str(std_depth),
+                "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
+                "-fs", "rdn", "-o", str(std_txt),
+            ],
+            self.logs_dir / "katana.log",
+            timeout=self.timer.cap(self.settings.get("katana_standard_timeout", 60), deadline),
+            stop_event=self.timer.stop_event,
+            read_stdout=False,
+            max_rss_mb=1500,
+        )
+        if rc1 == 124:
+            degraded = True
+        n_std = ingest(std_txt, 4000)
+
+        # Pass 2: headless mode (runtime-rendered routes), only if time remains
+        n_head = 0
+        rc2 = 0
+        if time.monotonic() < deadline - 12 and not self.timer.stopped():
+            head_txt = self.target_dir / "katana_urls.txt"
+            rc2, _ = hu.run_cmd(
+                [
+                    katana_bin, "-u", self.base_url, "-headless", "-d", str(head_depth),
+                    "-jc", "-jsl", "-kf", "all", "-silent", "-timeout", "10",
+                    "-fs", "rdn", "-o", str(head_txt),
+                ],
+                self.logs_dir / "katana.log",
+                timeout=self.timer.cap(self.settings.get("katana_timeout", 90), deadline),
+                stop_event=self.timer.stop_event,
+                read_stdout=False,
+                max_rss_mb=1800,
+            )
+            if rc2 == 124:
+                degraded = True
+            n_head = ingest(head_txt, 3000)
+
+        found = len(merged)
+        if degraded:
+            self.record_status("stage1_katana", 0, time.monotonic() - t0, f"degraded(rc=124 timeout): urls={found} (std={n_std} headless={n_head}) chunks={len(self.chunk_urls)}")
         else:
-            self.record_status("stage1_katana", rc, time.monotonic() - t0, f"urls={found} chunks={len(self.chunk_urls)}")
+            self.record_status("stage1_katana", 0 if rc1 == 0 and rc2 == 0 else max(rc1, rc2), time.monotonic() - t0, f"urls={found} (std={n_std} headless={n_head}) chunks={len(self.chunk_urls)}")
 
     def _stage1_subdomains(self, deadline: float) -> None:
         if not self.enabled("enable_subdomains") or self.timer.stopped():
@@ -814,6 +909,74 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 sf_out.unlink()
             except OSError:
                 pass
+
+        # Brute-force common sub words (dnsx-resolved; skipped entirely on wildcard apexes)
+        if self.enabled("enable_bruteforce") and hu.which("dnsx") and time_left() > 8 and not self.timer.stopped():
+            bt0 = time.monotonic()
+            try:
+                probe_name = f"zzqxwildprobe98765.{apex}"
+                probe_file = self.target_dir / "brute_probe.txt"
+                probe_file.write_text(probe_name + "\n", encoding="utf-8")
+                probe_out = self.target_dir / "brute_probe.jsonl"
+                hu.run_cmd(
+                    ["dnsx", "-l", str(probe_file), "-silent", "-a", "-json", "-o", str(probe_out)],
+                    self.logs_dir / "dnsx.log",
+                    timeout=self.timer.cap(8, deadline),
+                    stop_event=self.timer.stop_event,
+                    read_stdout=False,
+                    max_rss_mb=1024,
+                )
+                wildcard = any(str(r.get("host") or "").lower() == probe_name for r in hu.read_jsonl(probe_out))
+                if wildcard:
+                    self.record_status("stage1_bruteforce", 0, time.monotonic() - bt0, "wildcard apex detected, brute skipped")
+                else:
+                    cand_file = self.target_dir / "brute_candidates.txt"
+                    cand_file.write_text("".join(f"{w}.{apex}\n" for w in SUB_BRUTE_WORDS), encoding="utf-8")
+                    brute_out = self.target_dir / "brute_resolved.jsonl"
+                    hu.run_cmd(
+                        ["dnsx", "-l", str(cand_file), "-silent", "-a", "-json", "-o", str(brute_out)],
+                        self.logs_dir / "dnsx.log",
+                        timeout=self.timer.cap(self.settings.get("bruteforce_timeout", 45), deadline),
+                        stop_event=self.timer.stop_event,
+                        read_stdout=False,
+                        max_rss_mb=1500,
+                    )
+                    before = len(subs)
+                    for row in hu.read_jsonl(brute_out):
+                        h = str(row.get("host") or "").strip().lower()
+                        if h:
+                            add_sub(h)
+                    self.brute_subs_count = max(0, len(subs) - before)
+                    self.record_status("stage1_bruteforce", 0, time.monotonic() - bt0, f"new={self.brute_subs_count}")
+            except Exception:  # noqa: BLE001
+                self.record_status("stage1_bruteforce", 0, time.monotonic() - bt0, "degraded: brute error (optional)")
+
+        # alterx permutations of known subs -> candidate pool (resolved by the dnsx pass below)
+        alterx_bin = self._pd_binary("alterx")
+        if self.enabled("enable_alterx") and alterx_bin and subs and time_left() > 6 and not self.timer.stopped():
+            at0 = time.monotonic()
+            try:
+                in_file = self.target_dir / "alterx_in.txt"
+                in_file.write_text("\n".join(subs[:300]) + "\n", encoding="utf-8")
+                out_file = self.target_dir / "alterx_out.txt"
+                hu.run_cmd(
+                    [alterx_bin, "-l", str(in_file), "-silent", "-o", str(out_file)],
+                    self.logs_dir / "alterx.log",
+                    timeout=self.timer.cap(self.settings.get("alterx_timeout", 30), deadline),
+                    stop_event=self.timer.stop_event,
+                    read_stdout=False,
+                    max_rss_mb=1500,
+                )
+                before = len(subs)
+                if out_file.is_file():
+                    for line in out_file.read_text(encoding="utf-8", errors="replace").splitlines()[:1000]:
+                        add_sub(line)
+                self.alterx_subs_count = max(0, len(subs) - before)
+                self.record_status("stage1_alterx", 0, time.monotonic() - at0, f"candidates={self.alterx_subs_count}")
+            except Exception:  # noqa: BLE001
+                self.record_status("stage1_alterx", 0, time.monotonic() - at0, "degraded: alterx error (optional)")
+        elif self.enabled("enable_alterx"):
+            self.record_status("stage1_alterx", 0, 0.0, "alterx missing (optional)")
 
         (self.target_dir / "subdomains_all.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
         (self.target_dir / "subfinder.txt").write_text("\n".join(subs) + ("\n" if subs else ""), encoding="utf-8")
@@ -1333,6 +1496,106 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 return True
         return False
 
+    def _ferox_wordlist(self) -> list[str]:
+        words: list[str] = list(FEROX_SEED_WORDS)
+        seen_words = set(words)
+        seg_counts: collections.Counter[str] = collections.Counter()
+        for u in list(self.discovered_routes) + list(self.data_urls):
+            try:
+                segs = [s.lower() for s in urlparse(u).path.split("/") if s and len(s) >= 3 and re.fullmatch(r"[a-z0-9][a-z0-9._-]*", s.lower())]
+            except Exception:  # noqa: BLE001
+                continue
+            for seg in segs:
+                seg_counts[seg] += 1
+        for seg, _n in seg_counts.most_common(250):
+            if seg not in seen_words:
+                seen_words.add(seg)
+                words.append(seg)
+        return words[:400]
+
+    def _stage3_feroxbuster(self, deadline: float) -> None:
+        """Targeted recursive content discovery on live API roots (optional, hard-capped).
+
+        Finds unlinked paths crawlers cannot see. Targets are capped (origin + discovered
+        API hosts), depth 2, threads from settings, per-target time-limit inside ferox
+        plus run_cmd timeout backstop. 200 hits are added as routes + findings.
+        """
+        if not self.enabled("enable_feroxbuster"):
+            self.record_status("stage3_feroxbuster", 0, 0.0, "disabled")
+            return
+        ferox_bin = self._pd_binary("feroxbuster")
+        if not ferox_bin:
+            self.record_status("stage3_feroxbuster", 0, 0.0, "feroxbuster missing (optional)")
+            return
+        t0 = time.monotonic()
+        # Targets: origin first, then discovered /api hosts (first-party only)
+        targets: list[str] = [self.origin]
+        api_hosts: list[str] = []
+        for u in sorted(self.discovered_routes):
+            try:
+                p = urlparse(u)
+            except Exception:  # noqa: BLE001
+                continue
+            if p.path.startswith("/api") and p.netloc and p.netloc.lower() not in api_hosts:
+                if hu.is_first_party(u, self.exact_host, self.scope_apex):
+                    api_hosts.append(p.netloc.lower())
+        for h in api_hosts[:3]:
+            o = f"https://{h}"
+            if o not in targets:
+                targets.append(o)
+        words = self._ferox_wordlist()
+        word_file = self.target_dir / "ferox_words.txt"
+        word_file.write_text("\n".join(words) + "\n", encoding="utf-8")
+        depth = max(1, min(3, int(self.settings.get("ferox_depth", 2))))
+        threads = max(5, min(100, int(self.settings.get("ferox_threads", 50))))
+        total_found = 0
+        degraded = False
+        for idx, target in enumerate(targets[:4]):
+            remaining = deadline - time.monotonic()
+            if remaining < 25 or self.timer.stopped():
+                break
+            per_target = int(max(15, min(int(self.settings.get("ferox_timeout", 120)), remaining - 10)))
+            rc, out_text = hu.run_cmd(
+                [
+                    ferox_bin, "-u", target, "-w", str(word_file),
+                    "--depth", str(depth), "--threads", str(threads),
+                    "--time-limit", str(max(10, per_target - 10)),
+                    "--json", "-q",
+                ],
+                self.logs_dir / "feroxbuster.log",
+                timeout=self.timer.cap(per_target + 10, deadline),
+                stop_event=self.timer.stop_event,
+                read_stdout=True,
+                max_rss_mb=1800,
+            )
+            if rc == 124:
+                degraded = True
+            for line in (out_text or "").splitlines():
+                s = line.strip()
+                if not s.startswith("{"):
+                    continue
+                try:
+                    obj = json.loads(s)
+                except Exception:  # noqa: BLE001
+                    continue
+                u = str(obj.get("url") or "")
+                try:
+                    sc = int(obj.get("status") or 0)
+                except Exception:  # noqa: BLE001
+                    sc = 0
+                if u and sc in hu.STATUS_WIN:
+                    self.ferox_findings.append({"url": u, "status": sc, "target": target})
+                    total_found += 1
+                    self._add_route(u)
+            if idx == 0 and rc == 2:
+                # Flag incompatibility on this build: record degraded and stop (no retry storm)
+                degraded = True
+                break
+        if degraded:
+            self.record_status("stage3_feroxbuster", 0, time.monotonic() - t0, f"degraded(rc=124/2): targets={len(targets)} found200={total_found}")
+        else:
+            self.record_status("stage3_feroxbuster", 0, time.monotonic() - t0, f"targets={len(targets)} found200={total_found}")
+
     def _stage3_httpx(self, deadline: float) -> None:
         """Bulk live-status pass over discovered URLs (optional; own prober still fetches bodies).
 
@@ -1343,15 +1606,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
         if not self.enabled("enable_httpx"):
             self.record_status("stage3_httpx", 0, 0.0, "disabled")
             return
-        candidates_bin: list[Path] = []
-        env_bin = (os.environ.get("TOOLS_BIN") or "").strip()
-        if env_bin:
-            candidates_bin.append(Path(env_bin) / "httpx")
-        candidates_bin.append(Path.home() / "tools" / "bin" / "httpx")
-        which_bin = hu.which("httpx")
-        if which_bin:
-            candidates_bin.append(Path(which_bin))
-        bin_path = next((str(c) for c in candidates_bin if c.is_file()), None)
+        bin_path = self._pd_binary("httpx")
         if not bin_path:
             self.record_status("stage3_httpx", 0, 0.0, "httpx missing (optional)")
             return
@@ -1871,6 +2126,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "webcrack_outputs": self.webcrack_count,
             "trufflehog_findings": self.trufflehog_findings[:50],
             "httpx_live": self.httpx_live[:100],
+            "ferox_findings": self.ferox_findings[:100],
+            "brute_subs_new": self.brute_subs_count,
+            "alterx_subs_new": self.alterx_subs_count,
         }
 
         leaks_payload = {
@@ -1897,6 +2155,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 "trufflehog_findings": len(self.trufflehog_findings),
                 "httpx_live": len(self.httpx_live),
                 "manifest_entries": len(self.manifest),
+                "ferox_findings": len(self.ferox_findings),
+                "brute_subs_new": self.brute_subs_count,
+                "alterx_subs_new": self.alterx_subs_count,
             },
             "tier1_elite": tier1,
             "tier2_high": tier2,
@@ -2002,6 +2263,10 @@ with open(out_path, "w", encoding="utf-8") as fh:
             deep_lines.append(f"- TruffleHog offline scan ({len(self.trufflehog_findings)} findings, redacted; detectors: {detectors})")
         if self.httpx_live:
             deep_lines.append(f"- httpx live-200 verified: `{len(self.httpx_live)}` URLs (`httpx.jsonl`)")
+        if self.ferox_findings:
+            deep_lines.append(f"- Feroxbuster unlinked-path hits (200): `{len(self.ferox_findings)}` (`ferox_words.txt` mined+curated)")
+        if self.brute_subs_count or self.alterx_subs_count:
+            deep_lines.append(f"- Subdomain brute/alterx new: brute=`{self.brute_subs_count}` alterx=`{self.alterx_subs_count}` (dnsx-resolved pool in `subdomains_all.txt`)")
         if self.manifest:
             deep_lines.append(f"- Provenance/raw graph: `{len(self.manifest)}` entries (`chunk_manifest.jsonl`, `raw_responses/` in artifact)")
         if deep_lines:
@@ -2051,6 +2316,9 @@ with open(out_path, "w", encoding="utf-8") as fh:
             "unpacked_sources": self.unpacked_count,
             "webcrack_outputs": self.webcrack_count,
             "trufflehog_findings": len(self.trufflehog_findings),
+            "ferox_findings": len(self.ferox_findings),
+            "brute_subs_new": self.brute_subs_count,
+            "alterx_subs_new": self.alterx_subs_count,
             "nuclei": 0,
             "duration_seconds": round(total_duration, 1),
         }
@@ -2132,6 +2400,7 @@ with open(out_path, "w", encoding="utf-8") as fh:
                 hu.log(f"STAGE 3 (Active Smart Prober) on {len(self.discovered_routes)} routes")
                 self._detect_soft_404()
                 self._stage3_httpx(s3_dl)
+                self._stage3_feroxbuster(s3_dl)
                 flag_replays = self._stage3_replay_flag_sdks(ast_data, s3_dl)
                 live_json_hits, auth_gated_routes, host_swap_hits = self._stage3_probe_swaps_and_routes(s3_dl)
                 stage_timings["Stage 3 (Active Prober)"] = time.monotonic() - s3_t0
