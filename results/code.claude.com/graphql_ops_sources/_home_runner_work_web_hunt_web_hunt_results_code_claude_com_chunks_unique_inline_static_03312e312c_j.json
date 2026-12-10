@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "subscription {\n  name\n}",
+    "name": "Anonymous",
+    "variables": {},
+    "source": "/home/runner/work/web-hunt/web-hunt/results/code.claude.com/chunks_unique/inline_static_03312e312c.js",
+    "origin": "/home/runner/work/web-hunt/web-hunt/results/code.claude.com/chunks_unique/inline_static_03312e312c.js",
+    "context": "raw_code"
+  }
+]

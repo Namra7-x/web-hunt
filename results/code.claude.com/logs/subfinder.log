@@ -1,0 +1,2 @@
+$ subfinder -d claude.com -silent -max-time 1 -timeout 5 -o results/code.claude.com/subfinder_raw.txt
+exit=0

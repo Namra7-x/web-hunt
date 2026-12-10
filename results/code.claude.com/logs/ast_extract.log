@@ -1,0 +1,8 @@
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/code.claude.com/chunks_unique results/code.claude.com/ast_findings.json --max-bytes 4194304
+exit=2
+acorn package not found
+
+$ node /home/runner/work/web-hunt/web-hunt/scripts/ast_extract.mjs results/code.claude.com/chunks_unique results/code.claude.com/ast_findings.json --max-bytes 4194304
+exit=2
+acorn package not found
+
